@@ -146,7 +146,7 @@ export default function GoldCalculatorPage() {
             </div>
             
             <div className="calculator-footer">
-                <p>© 2024 AMAN JEWELLERS. ALL CALCULATIONS ARE APPROXIMATE.</p>
+                <p>ALL CALCULATIONS ARE APPROXIMATE.</p>
             </div>
         </div>
     );

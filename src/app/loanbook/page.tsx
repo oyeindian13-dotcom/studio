@@ -489,9 +489,6 @@ export default function LoanbookPage() {
                 <Button variant="outline" onClick={() => window.print()}><Printer /> Print Form</Button>
             </div>
         </div>
-        <footer>
-            <p>© 2025 Aman Jewellers. All rights reserved.</p>
-        </footer>
         </div>
       )}
     </div>

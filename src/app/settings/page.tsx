@@ -384,9 +384,6 @@ export default function SettingsPage() {
             </CardContent>
         </Card>
         
-        <footer className="text-center text-sm text-muted-foreground py-4">
-            <p>© 2024 Aman Jewellers. All Rights Reserved.</p>
-        </footer>
     </div>
   );
 }
