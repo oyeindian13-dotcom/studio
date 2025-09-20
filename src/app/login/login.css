@@ -186,37 +186,6 @@
   color: hsl(var(--muted-foreground));
 }
 
-.password-container {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.password-container .input-with-icon {
-  flex-grow: 1;
-}
-
-.toggle-password {
-  background: hsl(var(--input));
-  border: 1px solid hsl(var(--input));
-  color: var(--primary-gold);
-  cursor: pointer;
-  padding: 0;
-  margin: 0;
-  height: 40px;
-  width: 40px;
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: all 0.2s ease;
-}
-
-.toggle-password:hover {
-    background: hsl(var(--muted));
-}
-
 .auth-form button {
   padding: 14px;
   width: 100%;

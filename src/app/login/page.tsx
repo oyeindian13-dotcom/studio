@@ -83,29 +83,28 @@ export default function LoginPage() {
                     </Select>
                 </div>
             </div>
-            <div className="form-group">
+            {signupRole !== 'Admin' && <div className="form-group">
               <InputWithIcon icon={<User />} type="text" placeholder="Full Name" value={signupFullName} onChange={e => setSignupFullName(e.target.value)} />
-            </div>
-            {signupRole === 'Customer' ? (
-                <>
+            </div>}
+            
+            {(signupRole === 'Customer' || signupRole === 'Agent') && (
                 <div className="form-group">
                     <InputWithIcon icon={<Smartphone />} type="tel" placeholder="Mobile Number" value={signupMobile} onChange={e => setSignupMobile(e.target.value)} />
                 </div>
+            )}
+
+            {(signupRole === 'Customer' || signupRole === 'Admin') && (
                  <div className="form-group">
                     <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
                 </div>
-                </>
-            ) : null}
-             {(signupRole === 'Agent') && (
+            )}
+
+             {signupRole === 'Agent' && (
               <div className="form-group admin-code-group">
                 <InputWithIcon icon={<Shield />} type="password" placeholder="Admin Authorization Code" value={signupAdminCode} onChange={(e) => setSignupAdminCode(e.target.value)} />
               </div>
             )}
-             {signupRole === 'Admin' ? (
-                 <div className="form-group">
-                    <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
-                </div>
-            ) : null}
+
             {signupRole === 'Admin' ? (
                  <div className="security-hints-group">
                     <p className="hints-label">Set Your 3 Security Hints</p>
@@ -121,7 +120,7 @@ export default function LoginPage() {
                  </div>
             ) : (
                 <div className="form-group">
-                    <PasswordInput placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
+                    <InputWithIcon icon={<Lock />} type="password" placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
                 </div>
             )}
             <button>Create Account</button>
@@ -182,7 +181,7 @@ export default function LoginPage() {
                     </div>
                 ) : (
                     <div className="form-group">
-                        <PasswordInput placeholder="Password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} required />
+                        <InputWithIcon icon={<Lock />} type="password" placeholder="Password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} required />
                     </div>
                 )}
                 <div className="form-toggle">
@@ -236,16 +235,3 @@ const InputWithIcon = ({ icon, ...props }: React.InputHTMLAttributes<HTMLInputEl
         <input {...props} />
     </div>
 );
-
-
-const PasswordInput = (props: React.InputHTMLAttributes<HTMLInputElement>) => {
-    const [show, setShow] = useState(false);
-    return (
-        <div className="password-container">
-            <InputWithIcon icon={<Lock />} type={show ? "text" : "password"} {...props} />
-            <button type="button" className="toggle-password" onClick={() => setShow(!show)}>
-                <Eye size={14} />
-            </button>
-        </div>
-    );
-};
