@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from 'react';
-import { PlusCircle, DollarSign, Landmark, FileText, CheckCircle, Clock, ArrowLeft, Upload, Paperclip, Printer, Send, Sparkles } from 'lucide-react';
+import { PlusCircle, DollarSign, Landmark, FileText, CheckCircle, Clock, ArrowLeft, Upload, Paperclip, Printer, Send, Sparkles, ShieldCheck } from 'lucide-react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import LoanApplicationsTable from '@/components/loan-applications-table';
@@ -171,7 +171,7 @@ export default function LoanbookPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="text-2xl font-bold">
-                        Rs {totalLoanAmount.toLocaleString('en-IN')}
+                        ₹ {totalLoanAmount.toLocaleString('en-IN')}
                     </div>
                     <p className="text-xs text-muted-foreground">Sum of all loans</p>
                 </CardContent>
@@ -349,6 +349,12 @@ export default function LoanbookPage() {
 
             <div className="form-section">
                 <h2>Document Upload</h2>
+                 <div className="mb-6">
+                    <Button className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold">
+                        <ShieldCheck className="mr-2" /> Verify with DigiLocker
+                    </Button>
+                    <p className="text-center text-xs text-muted-foreground mt-2">Fast, Secure, and Digital Verification</p>
+                </div>
                  <p className="file-size-limit">Maximum file size: 20MB per image</p>
                  {renderUploadArea("PAN Card (Front & Back)", "Upload clear images of both sides of your PAN card", panImages, setPanImages, true, "panInput")}
                  

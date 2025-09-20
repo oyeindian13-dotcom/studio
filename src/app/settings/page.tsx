@@ -307,6 +307,19 @@ export default function SettingsPage() {
                         </div>
                     </div>
                 </div>
+                 <div className="api-section">
+                    <h4 className="api-title flex items-center gap-2"><KeyRound /> DigiLocker API</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="digilocker-client-id">Client ID</Label>
+                            <Input id="digilocker-client-id" placeholder="Enter your DigiLocker Client ID" type="password" />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="digilocker-client-secret">Client Secret</Label>
+                            <Input id="digilocker-client-secret" placeholder="Enter your DigiLocker Client Secret" type="password" />
+                        </div>
+                    </div>
+                </div>
                 <div className="api-section">
                     <h4 className="api-title">eNACH Service API</h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
