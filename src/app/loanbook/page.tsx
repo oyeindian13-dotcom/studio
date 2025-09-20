@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from 'react';
-import { PlusCircle, DollarSign, Landmark, FileText, CheckCircle, Clock, ArrowLeft, Upload, Paperclip, Printer, Send } from 'lucide-react';
+import { useState, useTransition } from 'react';
+import { PlusCircle, DollarSign, Landmark, FileText, CheckCircle, Clock, ArrowLeft, Upload, Paperclip, Printer, Send, Sparkles } from 'lucide-react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import LoanApplicationsTable from '@/components/loan-applications-table';
@@ -14,6 +14,14 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
+import DocumentVerifier from '@/components/document-verifier';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
 
 
 type UploadState = {
@@ -343,9 +351,39 @@ export default function LoanbookPage() {
                 <h2>Document Upload</h2>
                  <p className="file-size-limit">Maximum file size: 20MB per image</p>
                  {renderUploadArea("PAN Card (Front & Back)", "Upload clear images of both sides of your PAN card", panImages, setPanImages, true, "panInput")}
-                 {renderUploadArea("Aadhaar Card (Front)", "Upload a clear image of the front of your Aadhaar card", aadhaarFront, setAadhaarFront, false, "aadhaarFrontInput")}
-                 {renderUploadArea("Aadhaar Card (Back)", "Upload a clear image of the back of your Aadhaar card", aadhaarBack, setAadhaarBack, false, "aadhaarBackInput")}
-                 {renderUploadArea("Gold Items Images", "Upload clear images from multiple angles", goodsImages, setGoodsImages, true, "goodsInput")}
+                 
+                 <div className="my-4">
+                     {renderUploadArea("Aadhaar Card (Front)", "Upload a clear image of the front of your Aadhaar card", aadhaarFront, setAadhaarFront, false, "aadhaarFrontInput")}
+                 </div>
+
+                 <div className="my-4">
+                    {renderUploadArea("Aadhaar Card (Back)", "Upload a clear image of the back of your Aadhaar card", aadhaarBack, setAadhaarBack, false, "aadhaarBackInput")}
+                 </div>
+                 
+                 <Dialog>
+                    <DialogTrigger asChild>
+                        <Button 
+                            className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                            disabled={aadhaarFront.previews.length === 0 || aadhaarBack.previews.length === 0}
+                        >
+                            <Sparkles className="mr-2" /> Verify Aadhaar with AI
+                        </Button>
+                    </DialogTrigger>
+                    <DialogContent className="sm:max-w-md">
+                        <DialogHeader>
+                            <DialogTitle>Aadhaar AI Verification</DialogTitle>
+                        </DialogHeader>
+                        <div className="space-y-4">
+                            <p className="text-sm text-muted-foreground">The AI is verifying the uploaded Aadhaar documents.</p>
+                            {aadhaarFront.previews[0] && <DocumentVerifier documentDataUri={aadhaarFront.previews[0]} />}
+                            {aadhaarBack.previews[0] && <DocumentVerifier documentDataUri={aadhaarBack.previews[0]} />}
+                        </div>
+                    </DialogContent>
+                </Dialog>
+
+                 <div className="mt-6">
+                    {renderUploadArea("Gold Items Images", "Upload clear images from multiple angles", goodsImages, setGoodsImages, true, "goodsInput")}
+                 </div>
             </div>
 
             <div className="form-section">

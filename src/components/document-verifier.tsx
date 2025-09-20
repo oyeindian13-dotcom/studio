@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from 'react';
+import { useState, useTransition, useEffect } from 'react';
 import Image from 'next/image';
 import { AlertCircle, CheckCircle2, FileUp, Loader2, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -11,12 +11,24 @@ import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { Card, CardContent } from '@/components/ui/card';
 
-export default function DocumentVerifier() {
+interface DocumentVerifierProps {
+  documentDataUri?: string;
+}
+
+export default function DocumentVerifier({ documentDataUri }: DocumentVerifierProps) {
   const [file, setFile] = useState<File | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(documentDataUri || null);
   const [result, setResult] = useState<VerifyDocumentOutput | null>(null);
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
+
+  useEffect(() => {
+    if (documentDataUri) {
+      setPreviewUrl(documentDataUri);
+      handleVerify(documentDataUri);
+    }
+  }, [documentDataUri]);
+
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = event.target.files?.[0];
@@ -31,8 +43,8 @@ export default function DocumentVerifier() {
     }
   };
 
-  const handleVerify = () => {
-    if (!file || !previewUrl) {
+  const handleVerify = (dataUri: string) => {
+    if (!dataUri) {
       toast({
         variant: 'destructive',
         title: 'No file selected',
@@ -43,7 +55,7 @@ export default function DocumentVerifier() {
 
     startTransition(async () => {
       try {
-        const output = await verifyDocument({ documentDataUri: previewUrl });
+        const output = await verifyDocument({ documentDataUri: dataUri });
         setResult(output);
       } catch (error) {
         console.error(error);
@@ -55,6 +67,39 @@ export default function DocumentVerifier() {
       }
     });
   };
+
+  if (documentDataUri) {
+    return (
+        <div className="space-y-4">
+             {previewUrl && (
+                <div className="relative aspect-video w-full mx-auto rounded-md overflow-hidden border">
+                    <Image src={previewUrl} alt="Document preview" layout="fill" objectFit="contain" />
+                </div>
+            )}
+            {isPending && (
+                <div className="flex items-center justify-center p-4">
+                    <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                    <span className="ml-2">Verifying...</span>
+                </div>
+            )}
+            {result && (
+                <Alert variant={result.isValid ? 'default' : 'destructive'} className={cn(result.isValid ? "bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800" : "")}>
+                {result.isValid ? (
+                    <CheckCircle2 className="h-5 w-5 text-green-500" />
+                ) : (
+                    <AlertCircle className="h-5 w-5" />
+                )}
+                <AlertTitle className={cn("font-headline", result.isValid ? "text-green-700 dark:text-green-300" : "")}>
+                    {result.isValid ? 'Document is Valid' : 'Document is Invalid'}
+                </AlertTitle>
+                <AlertDescription>
+                    <p>{result.recommendations}</p>
+                </AlertDescription>
+                </Alert>
+            )}
+        </div>
+    )
+  }
 
   return (
     <div className="space-y-6">
@@ -97,7 +142,7 @@ export default function DocumentVerifier() {
             </CardContent>
           </Card>
 
-          <Button onClick={handleVerify} disabled={isPending} className="w-full">
+          <Button onClick={() => handleVerify(previewUrl)} disabled={isPending} className="w-full">
             {isPending ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
