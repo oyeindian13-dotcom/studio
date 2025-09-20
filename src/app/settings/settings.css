@@ -119,49 +119,6 @@
     color: hsl(var(--primary));
 }
 
-.bank-details-card {
-    background: hsl(var(--background));
-    border: 1px solid hsl(var(--border));
-    border-radius: var(--radius);
-    padding: 1.5rem;
-}
-
-.bank-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid hsl(var(--border));
-}
-
-.bank-header h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: hsl(var(--primary));
-}
-
-.bank-info-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-}
-
-.bank-info-item {
-    font-size: 0.9rem;
-}
-
-.bank-info-item strong {
-    color: hsl(var(--muted-foreground));
-    margin-right: 0.5rem;
-}
-
-.bank-info-item span {
-    font-weight: 500;
-    color: hsl(var(--foreground));
-}
-
 .api-section {
     padding: 1.5rem;
     background-color: hsl(var(--muted) / 0.4);
@@ -178,7 +135,7 @@
 }
 
 @media (max-width: 768px) {
-    .store-info-grid, .action-grid, .social-links-grid, .bank-info-grid {
+    .store-info-grid, .action-grid, .social-links-grid {
         grid-template-columns: 1fr;
     }
     .col-span-2 {
