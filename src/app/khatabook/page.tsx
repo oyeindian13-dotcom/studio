@@ -12,7 +12,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function KhatabookPage() {
   const [customers, setCustomers] = useState<Customer[]>(initialCustomers);
-  const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(customers[0] || null);
+  const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
 
   const userAvatar = PlaceHolderImages.find(p => p.id === 'user-avatar');
 
@@ -213,7 +213,7 @@ export default function KhatabookPage() {
             </Card>
         ) : (
           <Card className="flex items-center justify-center h-full">
-            <CardContent className="text-center">
+            <CardContent className="text-center p-6">
               <p className="text-muted-foreground">Select a customer to see their transactions.</p>
             </CardContent>
           </Card>
