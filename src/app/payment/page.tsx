@@ -7,8 +7,10 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Landmark, Fingerprint, Banknote } from 'lucide-react';
+import { Landmark, Fingerprint, Banknote, Calendar as CalendarIcon, User, PlusCircle } from 'lucide-react';
 import './payment.css';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 export default function PaymentPage() {
     const [amount, setAmount] = useState('');
@@ -124,11 +126,73 @@ export default function PaymentPage() {
                 <TabsContent value="enach">
                      <Card>
                         <CardHeader>
-                            <CardTitle>eNACH Service</CardTitle>
-                            <CardDescription>Manage electronic mandates for recurring payments.</CardDescription>
+                            <CardTitle>eNACH Mandate Management</CardTitle>
+                            <CardDescription>Create and manage electronic mandates for recurring payments.</CardDescription>
                         </CardHeader>
-                        <CardContent className="flex items-center justify-center h-48">
-                            <p className="text-muted-foreground">eNACH service functionality will be here.</p>
+                        <CardContent className="space-y-6">
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle className="text-lg">Create New Mandate</CardTitle>
+                                </CardHeader>
+                                <CardContent className="grid md:grid-cols-2 gap-4">
+                                    <div className="space-y-2">
+                                        <Label htmlFor="customer-name">Customer Name</Label>
+                                        <Input id="customer-name" placeholder="Enter customer's full name" />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <Label htmlFor="bank-account">Bank Account Number</Label>
+                                        <Input id="bank-account" placeholder="Enter account number" />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <Label htmlFor="mandate-amount">Amount (₹)</Label>
+                                        <Input id="mandate-amount" type="number" placeholder="Enter recurring amount" />
+                                    </div>
+                                     <div className="space-y-2">
+                                        <Label htmlFor="frequency">Frequency</Label>
+                                        <Select>
+                                            <SelectTrigger id="frequency">
+                                                <SelectValue placeholder="Select frequency" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectItem value="monthly">Monthly</SelectItem>
+                                                <SelectItem value="quarterly">Quarterly</SelectItem>
+                                                <SelectItem value="yearly">Yearly</SelectItem>
+                                            </SelectContent>
+                                        </Select>
+                                    </div>
+                                    <div className="space-y-2">
+                                        <Label htmlFor="start-date">Start Date</Label>
+                                        <Input id="start-date" type="date" />
+                                    </div>
+                                    <div className="md:col-span-2 flex justify-end items-end">
+                                        <Button><PlusCircle className="mr-2"/> Create Mandate</Button>
+                                    </div>
+                                </CardContent>
+                            </Card>
+
+                            <div>
+                                <h3 className="text-lg font-medium mb-2">Existing Mandates</h3>
+                                <div className="border rounded-lg">
+                                    <Table>
+                                        <TableHeader>
+                                            <TableRow>
+                                                <TableHead>Customer</TableHead>
+                                                <TableHead>Amount</TableHead>
+                                                <TableHead>Frequency</TableHead>
+                                                <TableHead>Status</TableHead>
+                                                <TableHead>Actions</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody>
+                                            <TableRow>
+                                                <TableCell colSpan={5} className="text-center text-muted-foreground">
+                                                    No mandates created yet.
+                                                </TableCell>
+                                            </TableRow>
+                                        </TableBody>
+                                    </Table>
+                                </div>
+                            </div>
                         </CardContent>
                     </Card>
                 </TabsContent>

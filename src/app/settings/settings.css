@@ -1,254 +1,187 @@
-
-.container-settings {
-    max-width: 800px;
+.container-settings-page {
+    max-width: 900px;
     margin: 0 auto;
-    padding: 25px;
-    background-color: #fff;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
-    border-radius: 10px;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    border: 1px solid #e0e0e0;
-    color: #333;
 }
 
-.container-settings header {
-    text-align: center;
-    padding-bottom: 20px;
-    border-bottom: 3px solid #d4af37;
-    margin-bottom: 25px;
+.store-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
 }
 
-.container-settings h1 {
-    color: #d4af37;
-    font-size: 2.8rem;
-    margin-bottom: 5px;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: hsl(var(--muted) / 0.5);
+    border-radius: var(--radius);
+    border-left: 4px solid hsl(var(--primary));
 }
 
-.container-settings h2 {
-    color: #333;
-    font-size: 1.8rem;
-    margin-bottom: 15px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #eee;
+.info-item svg {
+    color: hsl(var(--primary));
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
 }
 
-.container-settings h3 {
-    color: #d4af37;
-    text-align: center;
-    margin-bottom: 15px;
-    font-size: 1.5rem;
+.info-item h4 {
+    font-weight: 600;
+    color: hsl(var(--foreground));
 }
 
-.container-settings .contact-info {
-    margin-bottom: 25px;
+.info-item p {
+    font-size: 0.9rem;
+    color: hsl(var(--muted-foreground));
 }
 
-.container-settings .contact-info p {
-    margin-bottom: 10px;
+.col-span-2 {
+    grid-column: span 2 / span 2;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.action-button {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
 }
 
-.container-settings .contact-info svg {
-    color: #d4af37;
-    width: 20px;
-    height: 20px;
+.review-button {
+    background-color: #4285F4;
+    color: white;
 }
 
-.container-settings .address {
-    background-color: #f9f9f9;
-    padding: 18px;
-    border-radius: 8px;
-    margin-bottom: 25px;
+.review-button:hover {
+    background-color: #3367D6;
+    transform: translateY(-2px);
+}
+
+.map-button {
+    background-color: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+}
+
+.map-button:hover {
+    background-color: hsl(var(--accent) / 0.9);
+    transform: translateY(-2px);
+}
+
+.section-title {
     text-align: center;
-    border-left: 4px solid #d4af37;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: hsl(var(--foreground));
+    margin-top: 2.5rem;
+    margin-bottom: 1.5rem;
 }
 
-.container-settings .timings {
-    background-color: #fffae6;
-    padding: 18px;
-    border-radius: 8px;
-    margin-bottom: 25px;
-    text-align: center;
-    border-left: 4px solid #d4af37;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
+.social-links-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
 }
 
-.container-settings .social-links {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 25px;
-    flex-wrap: wrap;
-}
-
-.container-settings .social-link {
+.social-link-card {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: 10px 15px;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    background-color: hsl(var(--muted) / 0.5);
+    border-radius: var(--radius);
     text-decoration: none;
-    color: #333;
-    transition: transform 0.3s;
-}
-
-.container-settings .social-link:hover {
-    transform: translateY(-5px);
-}
-
-.container-settings .social-icon {
-    width: 60px;
-    height: 60px;
-    background: linear-gradient(145deg, #d4af37, #f9d75a);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 10px;
-    color: white;
-    font-size: 1.8rem;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-}
-
-.container-settings .bank-details {
-    background: linear-gradient(to bottom, #f8f8f8, #f0f0f0);
-    padding: 25px;
-    border-radius: 8px;
-    margin-bottom: 25px;
-    border: 1px solid #e0e0e0;
-}
-
-.container-settings .bank-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 20px;
-}
-
-.container-settings .sbi-svg-logo {
-    width: 80px;
-    height: 80px;
-    margin-right: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.container-settings .bank-info {
-    margin-bottom: 15px;
-    display: flex;
-    align-items: flex-start;
-}
-
-.container-settings .bank-info strong {
-    display: inline-block;
-    width: 140px;
-    color: #555;
-    font-size: 1.1rem;
-}
-
-.container-settings .bank-info span {
-    flex: 1;
+    color: hsl(var(--foreground));
     font-weight: 500;
-    color: #004687;
+    transition: all 0.2s ease-in-out;
 }
 
-.container-settings .map-container {
-    margin-bottom: 25px;
-    text-align: center;
+.social-link-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    background-color: hsl(var(--muted));
 }
 
-.container-settings .map-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 14px 30px;
-    background: linear-gradient(to right, #d4af37, #c19b2e);
-    color: white;
-    text-decoration: none;
-    border-radius: 5px;
-    font-weight: bold;
-    transition: all 0.3s;
-    margin-top: 15px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+.social-link-card svg {
+    color: hsl(var(--primary));
 }
 
-.container-settings .map-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+.bank-details-card {
+    background: hsl(var(--background));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    padding: 1.5rem;
 }
 
-.container-settings .review-button {
+.bank-header {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    text-align: center;
-    padding: 15px;
-    background: linear-gradient(to right, #4285f4, #3367d6);
-    color: white;
-    text-decoration: none;
-    border-radius: 5px;
-    font-weight: bold;
-    transition: all 0.3s;
-    margin-bottom: 25px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid hsl(var(--border));
 }
 
-.container-settings .review-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+.bank-header h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: hsl(var(--primary));
 }
 
-.container-settings footer {
-    text-align: center;
-    margin-top: 30px;
-    color: #777;
-    font-size: 0.95rem;
-    padding-top: 20px;
-    border-top: 1px solid #eee;
+.bank-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
 }
 
-@media (max-width: 650px) {
-    .container-settings {
-        padding: 20px;
-        margin: 10px;
+.bank-info-item {
+    font-size: 0.9rem;
+}
+
+.bank-info-item strong {
+    color: hsl(var(--muted-foreground));
+    margin-right: 0.5rem;
+}
+
+.bank-info-item span {
+    font-weight: 500;
+    color: hsl(var(--foreground));
+}
+
+.api-section {
+    padding: 1.5rem;
+    background-color: hsl(var(--muted) / 0.4);
+    border-radius: var(--radius);
+}
+
+.api-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .store-info-grid, .action-grid, .social-links-grid, .bank-info-grid {
+        grid-template-columns: 1fr;
     }
-    
-    .container-settings h1 {
-        font-size: 2.2rem;
-    }
-    
-    .container-settings h2 {
-        font-size: 1.5rem;
-    }
-    
-    .container-settings .social-links {
-        flex-direction: column;
-        align-items: center;
-    }
-    
-    .container-settings .social-link {
-        margin: 12px 0;
-    }
-    
-    .container-settings .bank-info {
-        flex-direction: column;
-    }
-    
-    .container-settings .bank-info strong {
-        width: 100%;
-        margin-bottom: 5px;
+    .col-span-2 {
+        grid-column: span 1 / span 1;
     }
 }
