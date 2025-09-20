@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import Image from 'next/image';
-import { Wand2, Loader2, Image as ImageIcon } from 'lucide-react';
+import { Wand2, Loader2, Image as ImageIcon, FileCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -14,8 +14,10 @@ import {
   type GenerateModelImageOutput,
 } from '@/ai/flows/generate-model-image-flow';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import DocumentVerifier from '@/components/document-verifier';
 
-export default function AiModelsPage() {
+function AiModelGenerator() {
   const [prompt, setPrompt] = useState('A graceful model floating in a sea of clouds at sunset');
   const [gender, setGender] = useState<'male' | 'female'>('female');
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
@@ -54,12 +56,11 @@ export default function AiModelsPage() {
   };
 
   return (
-    <div className="container mx-auto py-10">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div>
           <Card>
             <CardHeader>
-              <CardTitle className="font-headline text-2xl flex items-center gap-2">
+              <CardTitle className="font-headline text-xl flex items-center gap-2">
                 <Wand2 /> AI Model Image Generator
               </CardTitle>
               <CardDescription>
@@ -119,7 +120,7 @@ export default function AiModelsPage() {
                     </div>
                 ) : generatedImage ? (
                     <div className="relative w-full h-full rounded-md overflow-hidden">
-                        <Image src={generatedImage} alt="Generated AI model" layout="fill" objectFit="cover" />
+                        <Image src={generatedImage} alt="Generated AI model" fill objectFit="cover" />
                     </div>
                 ) : (
                     <div className="flex flex-col items-center gap-4 text-muted-foreground text-center p-4">
@@ -131,6 +132,40 @@ export default function AiModelsPage() {
             </Card>
         </div>
       </div>
-    </div>
   );
+}
+
+
+export default function AiAssistantPage() {
+    return (
+        <div className="container mx-auto py-10">
+             <div className="flex items-center justify-between mb-6">
+                <h1 className="text-3xl font-headline font-bold">
+                AI Assistant
+                </h1>
+            </div>
+            <Tabs defaultValue="document-verifier" className="w-full">
+                <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger value="document-verifier"><FileCheck className="mr-2" /> Document Verifier</TabsTrigger>
+                    <TabsTrigger value="model-generator"><Wand2 className="mr-2" /> AI Model Generator</TabsTrigger>
+                </TabsList>
+                <TabsContent value="document-verifier">
+                     <Card>
+                        <CardHeader>
+                            <CardTitle>AI Document Verification</CardTitle>
+                            <CardDescription>
+                                Use our AI-powered tool to verify the validity of uploaded documents for loan applications.
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                        <DocumentVerifier />
+                        </CardContent>
+                    </Card>
+                </TabsContent>
+                <TabsContent value="model-generator">
+                    <AiModelGenerator />
+                </TabsContent>
+            </Tabs>
+        </div>
+    );
 }

@@ -28,7 +28,7 @@ const allMenuItems: MenuItem[] = [
   { href: '/reports', label: 'Reports', icon: BarChart2, featureId: 'reports' },
   { href: '/payment', label: 'Payments', icon: CreditCard, featureId: 'payment' },
   { href: '/verify', label: 'Verify Document', icon: FileQuestion, featureId: 'verify' },
-  { href: '/ai-models', label: 'AI Models', icon: Wand2, featureId: 'aiModels' },
+  { href: '/ai-assistant', label: 'AI Assistant', icon: Wand2, featureId: 'aiAssistant' },
   { href: '/settings', label: 'Settings', icon: Settings, featureId: 'settings' },
   { href: '/permissions', label: 'Permissions', icon: ShieldCheck, featureId: 'permissions' },
 ];
