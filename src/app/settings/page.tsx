@@ -228,6 +228,13 @@ export default function SettingsPage() {
         });
     };
 
+    const handleSaveApi = (serviceName: string) => {
+        toast({
+            title: `${serviceName} API Saved`,
+            description: `Your ${serviceName} API settings have been updated.`,
+        });
+    }
+
   return (
     <div className="container-settings-page space-y-8">
         <Card>
@@ -301,7 +308,7 @@ export default function SettingsPage() {
 
          <Card>
             <CardHeader>
-                <CardTitle className="text-2xl font-headline">Theme & Appearance</CardTitle>
+                <CardTitle className="text-2xl font-headline">Theme &amp; Appearance</CardTitle>
                 <CardDescription>Customize the look and feel of your application.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -411,7 +418,7 @@ export default function SettingsPage() {
         
         <Card>
             <CardHeader>
-                <CardTitle className="text-2xl font-headline">API & Service Settings</CardTitle>
+                <CardTitle className="text-2xl font-headline">API &amp; Service Settings</CardTitle>
                 <CardDescription>Manage UPI ID and third-party API credentials.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -444,10 +451,13 @@ export default function SettingsPage() {
                             <Input id="otp-sender-id" placeholder="Enter Sender ID (e.g., a 6-character string)" />
                         </div>
                     </div>
+                     <div className="flex justify-end mt-4">
+                        <Button onClick={() => handleSaveApi('SMS/OTP')}><Save className="mr-2"/>Save</Button>
+                    </div>
                 </div>
                  <div className="api-section">
                     <h4 className="api-title flex items-center gap-2"><Gem /> Metal Rates API</h4>
-                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-2">
                             <Label htmlFor="rates-api-url">API URL</Label>
                             <Input id="rates-api-url" placeholder="Enter your Metal Rates API URL" />
@@ -457,10 +467,13 @@ export default function SettingsPage() {
                             <Input id="rates-api-key" placeholder="Enter your Metal Rates API Key" type="password" />
                         </div>
                     </div>
+                    <div className="flex justify-end mt-4">
+                        <Button onClick={() => handleSaveApi('Metal Rates')}><Save className="mr-2"/>Save</Button>
+                    </div>
                 </div>
                 <div className="api-section">
                     <h4 className="api-title flex items-center gap-2"><Server /> Authentication API</h4>
-                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-2">
                             <Label htmlFor="auth-api-url">API URL</Label>
                             <Input id="auth-api-url" placeholder="Enter Authentication API URL" />
@@ -470,10 +483,13 @@ export default function SettingsPage() {
                             <Input id="auth-api-key" placeholder="Enter Authentication API Key" type="password" />
                         </div>
                     </div>
+                    <div className="flex justify-end mt-4">
+                        <Button onClick={() => handleSaveApi('Authentication')}><Save className="mr-2"/>Save</Button>
+                    </div>
                 </div>
                  <div className="api-section">
                     <h4 className="api-title flex items-center gap-2"><KeyRound /> DigiLocker API</h4>
-                    <div className="grid grid-cols-1 md:grid-cols-2">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-2">
                             <Label htmlFor="digilocker-client-id">Client ID</Label>
                             <Input id="digilocker-client-id" placeholder="Enter your DigiLocker Client ID" type="password" />
@@ -482,6 +498,9 @@ export default function SettingsPage() {
                             <Label htmlFor="digilocker-client-secret">Client Secret</Label>
                             <Input id="digilocker-client-secret" placeholder="Enter your DigiLocker Client Secret" type="password" />
                         </div>
+                    </div>
+                     <div className="flex justify-end mt-4">
+                        <Button onClick={() => handleSaveApi('DigiLocker')}><Save className="mr-2"/>Save</Button>
                     </div>
                 </div>
                 <div className="api-section">
@@ -494,6 +513,9 @@ export default function SettingsPage() {
                         <div className="space-y-2">
                             <Label htmlFor="enach-api-secret">API Secret</Label>                            <Input id="enach-api-secret" placeholder="Enter your eNACH API Secret" type="password" />
                         </div>
+                    </div>
+                     <div className="flex justify-end mt-4">
+                        <Button onClick={() => handleSaveApi('eNACH')}><Save className="mr-2"/>Save</Button>
                     </div>
                 </div>
                  <div className="api-section">
@@ -508,12 +530,9 @@ export default function SettingsPage() {
                             <Input id="aeps-api-secret" placeholder="Enter your AEPS API Secret" type="password" />
                         </div>
                     </div>
-                </div>
-                 <div className="flex justify-end">
-                    <Button>
-                        <Save className="mr-2" />
-                        Save All API Settings
-                    </Button>
+                     <div className="flex justify-end mt-4">
+                        <Button onClick={() => handleSaveApi('AEPS')}><Save className="mr-2"/>Save</Button>
+                    </div>
                 </div>
             </CardContent>
         </Card>
