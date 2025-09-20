@@ -20,6 +20,10 @@ export default function LoginPage() {
   const [isLoginLoading, setIsLoginLoading] = useState(false);
 
   // Signup states
+  const [signupFullName, setSignupFullName] = useState('');
+  const [signupMobile, setSignupMobile] = useState('');
+  const [signupEmail, setSignupEmail] = useState('');
+  const [signupPassword, setSignupPassword] = useState('');
   const [signupRole, setSignupRole] = useState('Customer');
   const [signupAdminCode, setSignupAdminCode] = useState('');
   const [signupHint1, setSignupHint1] = useState('');
@@ -80,17 +84,17 @@ export default function LoginPage() {
                 </div>
             </div>
             <div className="form-group">
-              <InputWithIcon icon={<User />} type="text" placeholder="Full Name" />
+              <InputWithIcon icon={<User />} type="text" placeholder="Full Name" value={signupFullName} onChange={e => setSignupFullName(e.target.value)} />
             </div>
              {signupRole === 'Customer' && (
                 <div className="form-group">
-                    <InputWithIcon icon={<Smartphone />} type="tel" placeholder="Mobile Number" />
+                    <InputWithIcon icon={<Smartphone />} type="tel" placeholder="Mobile Number" value={signupMobile} onChange={e => setSignupMobile(e.target.value)} />
                 </div>
             )}
             <div className="form-group">
-              <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" />
+              <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
             </div>
-             {(signupRole === 'Agent') && (
+             {(signupRole === 'Agent' || signupRole === 'Admin') && (
               <div className="form-group admin-code-group">
                 <InputWithIcon icon={<Shield />} type="password" placeholder="Admin Authorization Code" value={signupAdminCode} onChange={(e) => setSignupAdminCode(e.target.value)} />
               </div>
@@ -110,7 +114,7 @@ export default function LoginPage() {
                  </div>
             ) : (
                 <div className="form-group">
-                    <PasswordInput placeholder="Create Password" />
+                    <PasswordInput placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
                 </div>
             )}
             <button>Create Account</button>
@@ -233,7 +237,7 @@ const PasswordInput = (props: React.InputHTMLAttributes<HTMLInputElement>) => {
         <div className="password-container">
             <InputWithIcon icon={<Lock />} type={show ? "text" : "password"} {...props} />
             <button type="button" className="toggle-password" onClick={() => setShow(!show)}>
-                <Eye size={18} />
+                <Eye size={16} />
             </button>
         </div>
     );
