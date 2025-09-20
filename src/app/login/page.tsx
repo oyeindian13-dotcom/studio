@@ -4,8 +4,10 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import './login.css';
-import { Gem, Key, User, Mail, Smartphone, Lock, UserCheck, Shield } from 'lucide-react';
+import { Gem, Key, User, Mail, Smartphone, Lock, UserCheck, Shield, MessageSquare, Hash } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+
+const OTP_RESET_LIMIT = 5;
 
 export default function LoginPage() {
   const [activeForm, setActiveForm] = useState('login');
@@ -35,7 +37,10 @@ export default function LoginPage() {
   const [resetHint1, setResetHint1] = useState('');
   const [resetHint2, setResetHint2] = useState('');
   const [resetHint3, setResetHint3] = useState('');
+  const [resetAdminAuthCode, setResetAdminAuthCode] = useState('');
+  const [resetOtp, setResetOtp] = useState('');
   const [resetStep, setResetStep] = useState(1);
+  const [resetResponse, setResetResponse] = useState({ message: '', isError: false, show: false });
   
   const router = useRouter();
 
@@ -94,20 +99,51 @@ export default function LoginPage() {
 
   const handleResetIdentifierSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (resetRole === 'Admin') {
-      // For admin, proceed to hint verification step
-      setResetStep(2);
-    } else {
-      // For other roles, you might send a reset link via email/SMS
-      console.log(`Password reset initiated for ${resetIdentifier}`);
+    setResetResponse({ message: '', isError: false, show: false });
+
+    if (resetRole === 'Customer') {
+        const today = new Date().toISOString().split('T')[0];
+        const attemptsData = JSON.parse(localStorage.getItem('otpAttempts') || '{}');
+        if (attemptsData.date === today && attemptsData.count >= OTP_RESET_LIMIT) {
+            setResetResponse({ message: 'You have reached the daily limit for password resets.', isError: true, show: true });
+            return;
+        }
+        // In a real app, send OTP here.
+        console.log(`Sending OTP to ${resetIdentifier}`);
     }
+    
+    setResetStep(2);
   };
 
-  const handleResetHintsSubmit = (e: React.FormEvent) => {
+  const handleResetVerificationSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Here you would verify the hints against the stored values
-    console.log('Verifying security hints for admin...');
-    // On success, you would show a "New Password" form.
+    setResetResponse({ message: '', isError: false, show: false });
+    
+    // In a real app, you would verify the hints/code/OTP against the backend.
+    if (resetRole === 'Customer') {
+      if (resetOtp !== '123456') { // Dummy OTP
+        setResetResponse({ message: 'Invalid OTP.', isError: true, show: true });
+        const today = new Date().toISOString().split('T')[0];
+        const attemptsData = JSON.parse(localStorage.getItem('otpAttempts') || '{"count":0}');
+        const newCount = attemptsData.date === today ? attemptsData.count + 1 : 1;
+        localStorage.setItem('otpAttempts', JSON.stringify({ date: today, count: newCount }));
+        return;
+      }
+    }
+    
+    console.log('Verification successful for', resetRole);
+    setResetStep(3); // Move to new password step
+  };
+
+  const handleNewPasswordSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setResetResponse({ message: 'Password has been reset successfully!', isError: false, show: true });
+    // In a real app, update the password in the backend.
+    setTimeout(() => {
+        setActiveForm('login');
+        setResetStep(1);
+        setResetResponse({ message: '', isError: false, show: false });
+    }, 2000);
   };
 
   const renderForm = (formType: string) => {
@@ -202,7 +238,12 @@ export default function LoginPage() {
         return (
           <div className="auth-form">
             <h2>Reset Your Password</h2>
-            {resetStep === 1 ? (
+             {resetResponse.show && (
+                <div className={`response mb-4 ${resetResponse.isError ? 'error' : 'success'}`}>
+                    {resetResponse.message}
+                </div>
+            )}
+            {resetStep === 1 && (
               <form onSubmit={handleResetIdentifierSubmit}>
                 <div className="form-group">
                   <div className="input-with-icon">
@@ -228,23 +269,58 @@ export default function LoginPage() {
                 </div>
                 <button type="submit">Continue</button>
               </form>
-            ) : (
-              <form onSubmit={handleResetHintsSubmit}>
-                <h3>Admin Security Verification</h3>
-                <p className="password-hint mb-4">Enter the three security hints you created during registration.</p>
-                <div className="form-group">
-                  <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 1" value={resetHint1} onChange={(e) => setResetHint1(e.target.value)} required />
-                </div>
-                <div className="form-group">
-                  <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 2" value={resetHint2} onChange={(e) => setResetHint2(e.target.value)} required />
-                </div>
-                <div className="form-group">
-                  <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 3" value={resetHint3} onChange={(e) => setResetHint3(e.target.value)} required />
-                </div>
+            )}
+            {resetStep === 2 && (
+              <form onSubmit={handleResetVerificationSubmit}>
+                {resetRole === 'Admin' && (
+                  <>
+                    <h3>Admin Security Verification</h3>
+                    <p className="password-hint mb-4">Enter the three security hints you created during registration.</p>
+                    <div className="form-group">
+                        <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 1" value={resetHint1} onChange={(e) => setResetHint1(e.target.value)} required />
+                    </div>
+                    <div className="form-group">
+                        <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 2" value={resetHint2} onChange={(e) => setResetHint2(e.target.value)} required />
+                    </div>
+                    <div className="form-group">
+                        <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 3" value={resetHint3} onChange={(e) => setResetHint3(e.target.value)} required />
+                    </div>
+                  </>
+                )}
+                {(resetRole === 'Manager' || resetRole === 'Employee') && (
+                    <>
+                        <h3>Authentication Required</h3>
+                        <p className="password-hint mb-4">Please enter the authentication code provided by the administrator.</p>
+                         <div className="form-group">
+                            <InputWithIcon icon={<Shield />} type="password" placeholder="Admin Authentication Code" value={resetAdminAuthCode} onChange={e => setResetAdminAuthCode(e.target.value)} required />
+                        </div>
+                    </>
+                )}
+                {resetRole === 'Customer' && (
+                    <>
+                        <h3>OTP Verification</h3>
+                        <p className="password-hint mb-4">An OTP has been sent to {resetIdentifier}.</p>
+                        <div className="form-group">
+                            <InputWithIcon icon={<MessageSquare />} type="text" placeholder="Enter 6-digit OTP" value={resetOtp} onChange={e => setResetOtp(e.target.value)} required />
+                        </div>
+                    </>
+                )}
                  <div className="form-toggle">
                   <a onClick={() => setResetStep(1)}>Back</a>
                 </div>
-                <button type="submit">Verify Hints</button>
+                <button type="submit">Verify</button>
+              </form>
+            )}
+             {resetStep === 3 && (
+              <form onSubmit={handleNewPasswordSubmit}>
+                <h3>Create New Password</h3>
+                 <div className="form-group">
+                    <InputWithIcon icon={<Lock />} type="password" placeholder="Enter New Password" required />
+                </div>
+                 <div className="form-group">
+                    <InputWithIcon icon={<Lock />} type="password" placeholder="Confirm New Password" required />
+                </div>
+                <button type="submit">Reset Password</button>
               </form>
             )}
           </div>
