@@ -13,12 +13,18 @@ export default function LoginPage() {
   const [loginIdentifier, setLoginIdentifier] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [loginRole, setLoginRole] = useState('Customer');
+  const [loginHint1, setLoginHint1] = useState('');
+  const [loginHint2, setLoginHint2] = useState('');
+  const [loginHint3, setLoginHint3] = useState('');
   const [loginResponse, setLoginResponse] = useState({ message: '', isSuccess: false, show: false });
   const [isLoginLoading, setIsLoginLoading] = useState(false);
 
   // Signup states
   const [signupRole, setSignupRole] = useState('Customer');
   const [signupAdminCode, setSignupAdminCode] = useState('');
+  const [signupHint1, setSignupHint1] = useState('');
+  const [signupHint2, setSignupHint2] = useState('');
+  const [signupHint3, setSignupHint3] = useState('');
   
   const router = useRouter();
 
@@ -28,10 +34,18 @@ export default function LoginPage() {
     setLoginResponse({ message: '', isSuccess: false, show: false });
 
     // Dummy validation
-    if (!loginIdentifier || !loginPassword || !loginRole) {
-      setLoginResponse({ message: 'All fields are required', isSuccess: false, show: true });
-      setIsLoginLoading(false);
-      return;
+    if (loginRole === 'Admin') {
+        if (!loginIdentifier || !loginHint1 || !loginHint2 || !loginHint3) {
+            setLoginResponse({ message: 'All fields are required', isSuccess: false, show: true });
+            setIsLoginLoading(false);
+            return;
+        }
+    } else {
+        if (!loginIdentifier || !loginPassword || !loginRole) {
+            setLoginResponse({ message: 'All fields are required', isSuccess: false, show: true });
+            setIsLoginLoading(false);
+            return;
+        }
     }
     
     // Simulate API call
@@ -76,9 +90,24 @@ export default function LoginPage() {
                 <InputWithIcon icon={<Shield />} type="password" placeholder="Admin Authorization Code" value={signupAdminCode} onChange={(e) => setSignupAdminCode(e.target.value)} />
               </div>
             )}
-            <div className="form-group">
-              <PasswordInput placeholder="Create Password" />
-            </div>
+            {signupRole === 'Admin' ? (
+                 <div className="security-hints-group">
+                    <p className="hints-label">Set Your 3 Security Hints</p>
+                    <div className="form-group">
+                        <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 1" value={signupHint1} onChange={(e) => setSignupHint1(e.target.value)} />
+                    </div>
+                    <div className="form-group">
+                        <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 2" value={signupHint2} onChange={(e) => setSignupHint2(e.target.value)} />
+                    </div>
+                    <div className="form-group">
+                        <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 3" value={signupHint3} onChange={(e) => setSignupHint3(e.target.value)} />
+                    </div>
+                 </div>
+            ) : (
+                <div className="form-group">
+                    <PasswordInput placeholder="Create Password" />
+                </div>
+            )}
             <button>Create Account</button>
             <div className="form-toggle">
               Already have an account? <a onClick={() => setActiveForm('login')}>Sign In</a>
@@ -122,9 +151,24 @@ export default function LoginPage() {
                 <div className="form-group">
                     <InputWithIcon icon={<User />} type="text" placeholder="Email or Mobile" value={loginIdentifier} onChange={(e) => setLoginIdentifier(e.target.value)} required />
                 </div>
-                <div className="form-group">
-                    <PasswordInput placeholder="Password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} required />
-                </div>
+                {loginRole === 'Admin' ? (
+                     <div className="security-hints-group">
+                        <p className="hints-label">Enter Your 3 Security Hints</p>
+                        <div className="form-group">
+                            <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 1" value={loginHint1} onChange={(e) => setLoginHint1(e.target.value)} required />
+                        </div>
+                        <div className="form-group">
+                            <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 2" value={loginHint2} onChange={(e) => setLoginHint2(e.target.value)} required />
+                        </div>
+                        <div className="form-group">
+                            <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 3" value={loginHint3} onChange={(e) => setLoginHint3(e.target.value)} required />
+                        </div>
+                    </div>
+                ) : (
+                    <div className="form-group">
+                        <PasswordInput placeholder="Password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} required />
+                    </div>
+                )}
                 <div className="form-toggle">
                 <a onClick={() => setActiveForm('reset')}>Forgot Password?</a>
                 </div>

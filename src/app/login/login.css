@@ -127,6 +127,21 @@
   animation: slide-down 0.3s ease-out;
 }
 
+.security-hints-group {
+  border-left: 3px solid var(--primary-gold);
+  padding-left: 10px;
+  margin-top: 1rem;
+  animation: slide-down 0.3s ease-out;
+}
+
+.hints-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--light-gold);
+    margin-bottom: 1rem;
+}
+
+
 @keyframes slide-down {
     from {
         opacity: 0;
