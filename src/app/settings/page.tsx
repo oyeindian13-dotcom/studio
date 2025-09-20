@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Phone, Mail, MapPin, Clock, Star, Map, MessageSquare, Instagram, Globe, KeyRound, Save, UserCog, ExternalLink, ShieldCheck, CreditCard, Gem, Server, Palette, Users } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Star, Map, MessageSquare, Instagram, Globe, KeyRound, Save, UserCog, ExternalLink, ShieldCheck, CreditCard, Gem, Server, Palette, Users, Cloud, Share2 } from 'lucide-react';
 import './settings.css';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -61,10 +61,11 @@ export default function SettingsPage() {
 
     // State for store info
     const [appTitle, setAppTitle] = useState('Aman Jewellers');
-    const [contactNumbers, setContactNumbers] useState('+91-8858874858, 9336785250');
+    const [contactNumbers, setContactNumbers] = useState('+91-8858874858, 9336785250');
     const [emailAddress, setEmailAddress] = useState('info@amansonar.in');
     const [address, setAddress] = useState('Dhoomanganj, Prayagraj, Uttar Pradesh 211011');
     const [openHours, setOpenHours] = useState('Every day 10:00 AM to 7:00 PM');
+    const [googleAccount, setGoogleAccount] = useState('');
 
     useEffect(() => {
         const storedTitle = localStorage.getItem('appTitle');
@@ -81,6 +82,9 @@ export default function SettingsPage() {
 
         const storedHours = localStorage.getItem('store_openHours');
         if (storedHours) setOpenHours(storedHours);
+        
+        const storedGoogleAccount = localStorage.getItem('googleDriveAccount');
+        if(storedGoogleAccount) setGoogleAccount(storedGoogleAccount);
     }, []);
 
     const handleSaveStoreInfo = () => {
@@ -102,6 +106,26 @@ export default function SettingsPage() {
         toast({
             title: "UPI ID Saved",
             description: `The new UPI ID "${upiId}" has been saved.`,
+        });
+    };
+    
+    const handleConnectGoogleDrive = () => {
+        // Placeholder for OAuth flow
+        const dummyEmail = "user@example.com";
+        localStorage.setItem('googleDriveAccount', dummyEmail);
+        setGoogleAccount(dummyEmail);
+        toast({
+            title: "Google Drive Connected",
+            description: `Successfully connected to ${dummyEmail}.`,
+        });
+    };
+
+    const handleDisconnectGoogleDrive = () => {
+        localStorage.removeItem('googleDriveAccount');
+        setGoogleAccount('');
+        toast({
+            title: "Google Drive Disconnected",
+            description: "Your account has been disconnected.",
         });
     };
 
@@ -298,6 +322,35 @@ export default function SettingsPage() {
                 </div>
             </CardContent>
         </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle className="text-2xl font-headline">Data Backup &amp; Integrations</CardTitle>
+                <CardDescription>Connect to third-party services to backup your data.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+                <div className="api-section">
+                    <h4 className="api-title flex items-center gap-2"><Cloud /> Google Drive Sync</h4>
+                    {googleAccount ? (
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <p className="text-sm font-medium">Connected as:</p>
+                                <p className="text-sm text-muted-foreground">{googleAccount}</p>
+                            </div>
+                            <Button variant="destructive" onClick={handleDisconnectGoogleDrive}>Disconnect</Button>
+                        </div>
+                    ) : (
+                        <div className="flex flex-col items-start gap-2">
+                            <p className="text-sm text-muted-foreground">Automatically backup your data to Google Drive.</p>
+                            <Button onClick={handleConnectGoogleDrive}>
+                                <Share2 className="mr-2"/> Connect Google Drive
+                            </Button>
+                        </div>
+                    )}
+                </div>
+            </CardContent>
+        </Card>
+
 
         <Card>
             <CardHeader>
