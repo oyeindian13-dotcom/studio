@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import './login.css';
-import { Gem, Eye, Key, User, Mail, Smartphone, Lock, UserCheck, ShieldKey } from 'lucide-react';
+import { Gem, Eye, Key, User, Mail, Smartphone, Lock, UserCheck, Shield } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function LoginPage() {
@@ -73,7 +73,7 @@ export default function LoginPage() {
             </div>
              {signupRole === 'Agent' && (
               <div className="form-group admin-code-group">
-                <InputWithIcon icon={<ShieldKey />} type="password" placeholder="Admin Authorization Code" value={signupAdminCode} onChange={(e) => setSignupAdminCode(e.target.value)} />
+                <InputWithIcon icon={<Shield />} type="password" placeholder="Admin Authorization Code" value={signupAdminCode} onChange={(e) => setSignupAdminCode(e.target.value)} />
               </div>
             )}
             <div className="form-group">
