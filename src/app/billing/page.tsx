@@ -196,8 +196,8 @@ export default function BillingPage() {
                             <tr>
                                 <td>${item.description}</td>
                                 <td>${item.weight.toFixed(2)}</td>
-                                <td>${item.rate.toFixed(2)}</td>
-                                <td>${item.amount.toFixed(2)}</td>
+                                <td>₹${item.rate.toFixed(2)}</td>
+                                <td>₹${item.amount.toFixed(2)}</td>
                             </tr>
                         `).join('')}
                     </tbody>
@@ -323,8 +323,8 @@ export default function BillingPage() {
                                   <TableRow key={item.id}>
                                       <TableCell>{item.description}</TableCell>
                                       <TableCell>{item.weight.toFixed(2)}</TableCell>
-                                      <TableCell>{item.rate.toFixed(2)}</TableCell>
-                                      <TableCell>{item.amount.toFixed(2)}</TableCell>
+                                      <TableCell>₹{item.rate.toFixed(2)}</TableCell>
+                                      <TableCell>₹{item.amount.toFixed(2)}</TableCell>
                                       <TableCell>
                                           <Button variant="destructive" size="sm" onClick={() => deleteBillItem(item.id)}><Trash2 size={16} /> Delete</Button>
                                       </TableCell>
