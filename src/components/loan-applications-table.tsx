@@ -70,15 +70,15 @@ export default function LoanApplicationsTable({ loans, userRole }: { loans: Loan
               <TableRow key={loan.id}>
                 {isLender && <TableCell className="font-medium">{loan.applicantName}</TableCell>}
                 <TableCell>
-                  {new Intl.NumberFormat('en-US', {
+                  {new Intl.NumberFormat('en-IN', {
                     style: 'currency',
-                    currency: 'USD',
+                    currency: 'INR',
                   }).format(loan.loanAmount)}
                 </TableCell>
                 <TableCell>
-                  {new Intl.NumberFormat('en-US', {
+                  {new Intl.NumberFormat('en-IN', {
                     style: 'currency',
-                    currency: 'USD',
+                    currency: 'INR',
                   }).format(loan.collateralValue)}
                 </TableCell>
                 <TableCell>
