@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useTransition } from 'react';
-import { PlusCircle, DollarSign, Landmark, FileText, CheckCircle, Clock, ArrowLeft, Upload, Paperclip, Printer, Send, Sparkles, ShieldCheck } from 'lucide-react';
+import { useState, useTransition, useMemo } from 'react';
+import { PlusCircle, DollarSign, Landmark, FileText, CheckCircle, Clock, ArrowLeft, Upload, Paperclip, Printer, Send, Sparkles, ShieldCheck, Search } from 'lucide-react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import LoanApplicationsTable from '@/components/loan-applications-table';
@@ -29,9 +29,15 @@ type UploadState = {
     previews: string[];
 };
 
+const generateLoanId = () => `LN-${Math.floor(10000 + Math.random() * 90000)}`;
+
 export default function LoanbookPage() {
   const [view, setView] = useState<'dashboard' | 'form'>('dashboard');
   const [loans, setLoans] = useState<Loan[]>(initialLoans);
+  const [newLoanId, setNewLoanId] = useState(generateLoanId());
+
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchBy, setSearchBy] = useState('applicantName');
 
     const [panImages, setPanImages] = useState<UploadState>({ files: [], previews: [] });
     const [aadhaarFront, setAadhaarFront] = useState<UploadState>({ files: [], previews: [] });
@@ -64,6 +70,27 @@ export default function LoanbookPage() {
             return { files: newFiles, previews: newPreviews };
         });
     };
+    
+  const filteredLoans = useMemo(() => {
+    if (!searchQuery) {
+      return loans;
+    }
+    return loans.filter(loan => {
+      const query = searchQuery.toLowerCase();
+      switch (searchBy) {
+        case 'id':
+          return loan.id.toLowerCase().includes(query);
+        case 'applicantName':
+          return loan.applicantName.toLowerCase().includes(query);
+        case 'loanAmount':
+          return loan.loanAmount.toString().includes(query);
+        case 'mobile':
+          return loan.mobile?.toLowerCase().includes(query) ?? false;
+        default:
+          return true;
+      }
+    });
+  }, [loans, searchQuery, searchBy]);
 
   // In a real app, user role would come from an auth context
   const userRole = 'lender'; 
@@ -143,11 +170,14 @@ export default function LoanbookPage() {
     <div className="space-y-6">
       {view === 'dashboard' && (
         <>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <h1 className="text-3xl font-headline font-bold">
               LoanBook Dashboard
             </h1>
-            <Button onClick={() => setView('form')} className="bg-primary hover:bg-primary/90 text-primary-foreground">
+            <Button onClick={() => {
+                setNewLoanId(generateLoanId());
+                setView('form');
+                }} className="bg-primary hover:bg-primary/90 text-primary-foreground">
               <PlusCircle className="mr-2 h-5 w-5" />
               New Loan Application
             </Button>
@@ -206,9 +236,31 @@ export default function LoanbookPage() {
                      <CardDescription>
                         View and manage all loan applications.
                     </CardDescription>
+                    <div className="flex items-center gap-2 pt-4">
+                        <div className="relative flex-1">
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <Input 
+                                placeholder="Search loans..." 
+                                className="pl-10"
+                                value={searchQuery}
+                                onChange={e => setSearchQuery(e.target.value)}
+                            />
+                        </div>
+                        <Select value={searchBy} onValueChange={setSearchBy}>
+                            <SelectTrigger className="w-[180px]">
+                                <SelectValue placeholder="Search by" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="id">Loan ID</SelectItem>
+                                <SelectItem value="applicantName">Name</SelectItem>
+                                <SelectItem value="loanAmount">Amount</SelectItem>
+                                <SelectItem value="mobile">Mobile</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
                 </CardHeader>
                 <CardContent className="pl-2">
-                     <LoanApplicationsTable loans={loans} userRole={userRole} />
+                     <LoanApplicationsTable loans={filteredLoans} userRole={userRole} />
                 </CardContent>
             </Card>
             <Card className="lg:col-span-3">
@@ -257,9 +309,9 @@ export default function LoanbookPage() {
             <div className="form-section">
                 <h2>Item Details</h2>
                 <div className="form-row">
-                    <div className="form-group">
-                        <label htmlFor="productName">Product Name</label>
-                        <Input type="text" id="productName" placeholder="Enter product name" />
+                     <div className="form-group">
+                        <label htmlFor="loanId">Loan ID</label>
+                        <Input type="text" id="loanId" value={newLoanId} readOnly className="bg-muted" />
                     </div>
                     <div className="form-group">
                         <label htmlFor="productCode">Product Code</label>
@@ -445,5 +497,3 @@ export default function LoanbookPage() {
     </div>
   );
 }
-
-    

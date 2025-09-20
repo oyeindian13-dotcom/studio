@@ -56,6 +56,7 @@ export default function LoanApplicationsTable({ loans, userRole }: { loans: Loan
           <TableHeader>
             <TableRow>
               {isLender && <TableHead>Applicant</TableHead>}
+              <TableHead>Loan ID</TableHead>
               <TableHead>Loan Amount</TableHead>
               <TableHead>Collateral Value</TableHead>
               <TableHead>Status</TableHead>
@@ -69,6 +70,7 @@ export default function LoanApplicationsTable({ loans, userRole }: { loans: Loan
             {loans.map((loan) => (
               <TableRow key={loan.id}>
                 {isLender && <TableCell className="font-medium">{loan.applicantName}</TableCell>}
+                <TableCell className="font-mono text-xs">{loan.id}</TableCell>
                 <TableCell>
                   ₹ {loan.loanAmount.toLocaleString('en-IN')}
                 </TableCell>

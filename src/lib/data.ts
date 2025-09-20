@@ -1,6 +1,7 @@
 export type Loan = {
   id: string;
   applicantName: string;
+  mobile?: string;
   loanAmount: number;
   collateralValue: number;
   status: 'Pending' | 'Approved' | 'Rejected' | 'Overdue';
