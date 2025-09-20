@@ -7,7 +7,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
-import { FileCheck2, LayoutDashboard, Handshake } from 'lucide-react';
+import { LayoutDashboard } from 'lucide-react';
 import Link from 'next/link';
 
 const menuItems = [
@@ -15,16 +15,6 @@ const menuItems = [
     href: '/',
     label: 'Dashboard',
     icon: LayoutDashboard,
-  },
-  {
-    href: '/verify',
-    label: 'Verify Document',
-    icon: FileCheck2,
-  },
-  {
-    href: '/agreement',
-    label: 'Loan Agreement',
-    icon: Handshake,
   },
 ];
 

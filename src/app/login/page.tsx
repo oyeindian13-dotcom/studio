@@ -14,7 +14,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Landmark, User } from 'lucide-react';
+import { Gem, User } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -34,10 +34,10 @@ export default function LoginPage() {
         <CardHeader className="text-center">
             <div className="flex items-center justify-center gap-3 mb-4">
                 <div className="p-3 rounded-lg bg-primary">
-                    <Landmark className="text-primary-foreground h-7 w-7" />
+                    <Gem className="text-primary-foreground h-7 w-7" />
                 </div>
             </div>
-          <CardTitle className="text-2xl font-headline">Welcome to GoldenSafe</CardTitle>
+          <CardTitle className="text-2xl font-headline">Welcome to Aman Jewellers</CardTitle>
           <CardDescription>Select your role and sign in to continue.</CardDescription>
         </CardHeader>
         <form onSubmit={handleLogin}>
@@ -74,8 +74,8 @@ export default function LoginPage() {
                     htmlFor="lender"
                     className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
                   >
-                    <Landmark className="mb-3 h-6 w-6" />
-                    Lender
+                    <Gem className="mb-3 h-6 w-6" />
+                    Admin
                   </Label>
                 </div>
               </RadioGroup>

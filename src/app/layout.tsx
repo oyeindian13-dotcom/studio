@@ -4,15 +4,15 @@ import { SidebarProvider, Sidebar, SidebarInset, SidebarTrigger, SidebarHeader }
 import { MainNav } from '@/components/main-nav';
 import { Toaster } from '@/components/ui/toaster';
 import { Button } from '@/components/ui/button';
-import { Landmark, LogOut, UserCircle } from 'lucide-react';
+import { Gem, LogOut, UserCircle } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'GoldenSafe',
-  description: 'Secure Gold Loan Management',
+  title: 'Aman Jewellers',
+  description: 'Jewellery Management Software',
 };
 
 export default function RootLayout({
@@ -23,7 +23,7 @@ export default function RootLayout({
   const userAvatar = PlaceHolderImages.find(p => p.id === 'user-avatar');
   // This is a placeholder for a real auth context.
   // In a real app, you would get this from a context provider.
-  const user = { role: 'lender', name: 'Lender' };
+  const user = { role: 'lender', name: 'Admin' };
 
   return (
     <html lang="en" className="dark">
@@ -38,9 +38,9 @@ export default function RootLayout({
             <SidebarHeader className="p-4">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-accent">
-                  <Landmark className="text-accent-foreground" />
+                  <Gem className="text-accent-foreground" />
                 </div>
-                <h1 className="text-2xl font-headline font-semibold text-sidebar-primary">GoldenSafe</h1>
+                <h1 className="text-2xl font-headline font-semibold text-sidebar-primary">Aman Jewellers</h1>
               </div>
             </SidebarHeader>
             <MainNav />
