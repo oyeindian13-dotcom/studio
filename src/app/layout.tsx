@@ -23,7 +23,7 @@ export default function RootLayout({
   const userAvatar = PlaceHolderImages.find(p => p.id === 'user-avatar');
   // This is a placeholder for a real auth context.
   // In a real app, you would get this from a context provider.
-  const user = { role: 'lender', name: 'Admin' };
+  const user = { role: 'Admin', name: 'Admin' };
 
   return (
     <html lang="en" className="dark">
@@ -43,7 +43,7 @@ export default function RootLayout({
                 <h1 className="text-2xl font-headline font-semibold text-sidebar-primary">Aman Jewellers</h1>
               </div>
             </SidebarHeader>
-            <MainNav />
+            <MainNav userRole={user.role} />
           </Sidebar>
           <SidebarInset className="flex flex-col">
             <header className="flex h-14 items-center justify-between gap-4 border-b bg-card/50 px-4 sm:px-6">

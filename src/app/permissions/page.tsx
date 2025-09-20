@@ -7,70 +7,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from '@/components/ui/button';
 import { Save, ShieldCheck } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-
-const roles = ['Admin', 'Manager', 'Employee', 'Customer'];
-const permissions = [
-  { id: 'viewDashboard', label: 'View Dashboard' },
-  { id: 'manageBilling', label: 'Manage Billing' },
-  { id: 'manageInventory', label: 'Manage Inventory' },
-  { id: 'manageLoans', label: 'Manage Loans' },
-  { id: 'manageKhata', label: 'Manage Khatabook' },
-  { id: 'viewReports', label: 'View Reports' },
-  { id: 'managePayments', label: 'Manage Payments' },
-  { id: 'manageSettings', label: 'Manage Settings' },
-  { id: 'managePermissions', label: 'Manage Permissions' },
-];
-
-const initialPermissionsState = {
-  Admin: {
-    viewDashboard: true,
-    manageBilling: true,
-    manageInventory: true,
-    manageLoans: true,
-    manageKhata: true,
-    viewReports: true,
-    managePayments: true,
-    manageSettings: true,
-    managePermissions: true,
-  },
-  Manager: {
-    viewDashboard: true,
-    manageBilling: true,
-    manageInventory: true,
-    manageLoans: true,
-    manageKhata: true,
-    viewReports: true,
-    managePayments: true,
-    manageSettings: false,
-    managePermissions: false,
-  },
-  Employee: {
-    viewDashboard: true,
-    manageBilling: true,
-    manageInventory: false,
-    manageLoans: false,
-    manageKhata: true,
-    viewReports: false,
-    managePayments: true,
-    manageSettings: false,
-    managePermissions: false,
-  },
-  Customer: {
-    viewDashboard: true,
-    manageBilling: false,
-    manageInventory: false,
-    manageLoans: false,
-    manageKhata: false,
-    viewReports: false,
-    managePayments: true,
-    manageSettings: false,
-    managePermissions: false,
-  },
-};
+import { roles, permissions, initialPermissionsState, type Permission } from '@/lib/permissions';
 
 type Role = keyof typeof initialPermissionsState;
-type Permission = keyof typeof initialPermissionsState.Admin;
-
 
 export default function PermissionsPage() {
     const [rolePermissions, setRolePermissions] = useState(initialPermissionsState);
