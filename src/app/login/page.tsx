@@ -13,9 +13,6 @@ export default function LoginPage() {
   const [loginIdentifier, setLoginIdentifier] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [loginRole, setLoginRole] = useState('Customer');
-  const [loginHint1, setLoginHint1] = useState('');
-  const [loginHint2, setLoginHint2] = useState('');
-  const [loginHint3, setLoginHint3] = useState('');
   const [loginResponse, setLoginResponse] = useState({ message: '', isSuccess: false, show: false });
   const [isLoginLoading, setIsLoginLoading] = useState(false);
 
@@ -56,6 +53,8 @@ export default function LoginPage() {
     setTimeout(() => {
         setLoginResponse({ message: 'Login successful!', isSuccess: true, show: true });
         setIsLoginLoading(false);
+        // Store user role in localStorage
+        localStorage.setItem('userRole', loginRole);
         setTimeout(() => {
             router.push('/');
         }, 1000);
@@ -123,6 +122,15 @@ export default function LoginPage() {
             {signupRole === 'Admin' ? (
                  <>
                     <div className="form-group">
+                        <InputWithIcon icon={<User />} type="text" placeholder="Full Name" value={signupFullName} onChange={e => setSignupFullName(e.target.value)} />
+                    </div>
+                     <div className="form-group">
+                        <InputWithIcon icon={<Smartphone />} type="tel" placeholder="Mobile Number" value={signupMobile} onChange={e => setSignupMobile(e.target.value)} />
+                    </div>
+                    <div className="form-group">
+                        <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
+                    </div>
+                    <div className="form-group">
                         <InputWithIcon icon={<Lock />} type="password" placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
                         <div className="password-strength-meter">
                             <div className="strength-bar" style={{ width: `${(passwordStrength / 5) * 100}%`, backgroundColor: strengthColor }}></div>
@@ -145,6 +153,12 @@ export default function LoginPage() {
                         </div>
                     </div>
                  </>
+            ) : signupRole === 'Customer' ? (
+                <>
+                  <div className="form-group">
+                      <InputWithIcon icon={<Lock />} type="password" placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
+                  </div>
+                </>
             ) : (
                 <div className="form-group">
                     <InputWithIcon icon={<Lock />} type="password" placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
@@ -185,7 +199,8 @@ export default function LoginPage() {
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="Admin">Admin</SelectItem>
-                                <SelectItem value="Agent">Agent</SelectItem>
+                                <SelectItem value="Manager">Manager</SelectItem>
+                                <SelectItem value="Employee">Employee</SelectItem>
                                 <SelectItem value="Customer">Customer</SelectItem>
                             </SelectContent>
                         </Select>

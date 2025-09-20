@@ -13,18 +13,28 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 import { useIdleLogout } from '@/hooks/use-idle-logout';
 import { usePathname, useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 // AppLayout needs to be a client component to use the useIdleLogout hook.
 function AppLayout({ children }: { children: React.ReactNode }) {
   useIdleLogout(5 * 60 * 1000); // 5 minutes
   const userAvatar = PlaceHolderImages.find(p => p.id === 'user-avatar');
-  // This is a placeholder for a real auth context.
-  // In a real app, you would get this from a context provider.
-  const user = { role: 'Admin', name: 'Admin' };
   const router = useRouter();
+  const [user, setUser] = useState({ role: 'Customer', name: 'Customer' });
+
+  useEffect(() => {
+    const storedRole = localStorage.getItem('userRole');
+    if (storedRole) {
+      setUser({ role: storedRole, name: storedRole });
+    } else {
+      // If no role, redirect to login
+      router.push('/login');
+    }
+  }, [router]);
 
   const handleLogout = () => {
     // In a real app, you'd clear the user session here
+    localStorage.removeItem('userRole');
     router.push('/login');
   };
 
