@@ -86,7 +86,7 @@ export default function LoginPage() {
             <div className="form-group">
               <InputWithIcon icon={<User />} type="text" placeholder="Full Name" value={signupFullName} onChange={e => setSignupFullName(e.target.value)} />
             </div>
-             {signupRole === 'Customer' && (
+            {signupRole === 'Customer' ? (
                 <>
                 <div className="form-group">
                     <InputWithIcon icon={<Smartphone />} type="tel" placeholder="Mobile Number" value={signupMobile} onChange={e => setSignupMobile(e.target.value)} />
@@ -95,17 +95,17 @@ export default function LoginPage() {
                     <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
                 </div>
                 </>
-            )}
+            ) : null}
              {(signupRole === 'Agent') && (
               <div className="form-group admin-code-group">
                 <InputWithIcon icon={<Shield />} type="password" placeholder="Admin Authorization Code" value={signupAdminCode} onChange={(e) => setSignupAdminCode(e.target.value)} />
               </div>
             )}
-             {signupRole === 'Admin' && (
+             {signupRole === 'Admin' ? (
                  <div className="form-group">
                     <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
                 </div>
-            )}
+            ) : null}
             {signupRole === 'Admin' ? (
                  <div className="security-hints-group">
                     <p className="hints-label">Set Your 3 Security Hints</p>
@@ -244,7 +244,7 @@ const PasswordInput = (props: React.InputHTMLAttributes<HTMLInputElement>) => {
         <div className="password-container">
             <InputWithIcon icon={<Lock />} type={show ? "text" : "password"} {...props} />
             <button type="button" className="toggle-password" onClick={() => setShow(!show)}>
-                <Eye size={16} />
+                <Eye size={14} />
             </button>
         </div>
     );
