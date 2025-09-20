@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import './login.css';
-import { Gem, Eye, Key, User, Mail, Smartphone, Lock, UserCheck, Shield } from 'lucide-react';
+import { Gem, Key, User, Mail, Smartphone, Lock, UserCheck, Shield } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function LoginPage() {
@@ -26,9 +26,6 @@ export default function LoginPage() {
   const [signupPassword, setSignupPassword] = useState('');
   const [signupRole, setSignupRole] = useState('Customer');
   const [signupAdminCode, setSignupAdminCode] = useState('');
-  const [signupHint1, setSignupHint1] = useState('');
-  const [signupHint2, setSignupHint2] = useState('');
-  const [signupHint3, setSignupHint3] = useState('');
   
   const router = useRouter();
 
@@ -61,6 +58,21 @@ export default function LoginPage() {
         }, 1000);
     }, 1500);
   };
+  
+    const checkPasswordStrength = (password: string) => {
+        let score = 0;
+        if (password.length >= 16) score++;
+        if (/[a-z]/.test(password)) score++;
+        if (/[A-Z]/.test(password)) score++;
+        if (/[0-9]/.test(password)) score++;
+        if (/[^a-zA-Z0-9]/.test(password)) score++;
+        return score;
+    };
+
+    const passwordStrength = checkPasswordStrength(signupPassword);
+    const strengthLabel = ['Very Weak', 'Weak', 'Weak', 'Medium', 'Strong', 'Very Strong'][passwordStrength];
+    const strengthColor = ['#dc3545', '#dc3545', '#ffc107', '#ffc107', '#28a745', '#28a745'][passwordStrength];
+
 
   const renderForm = (formType: string) => {
     switch (formType) {
@@ -83,46 +95,46 @@ export default function LoginPage() {
                     </Select>
                 </div>
             </div>
-            {signupRole !== 'Admin' && <div className="form-group">
-              <InputWithIcon icon={<User />} type="text" placeholder="Full Name" value={signupFullName} onChange={e => setSignupFullName(e.target.value)} />
-            </div>}
             
-            {(signupRole === 'Customer' || signupRole === 'Agent') && (
+            {(signupRole !== 'Admin') && <div className="form-group">
+                <InputWithIcon icon={<User />} type="text" placeholder="Full Name" value={signupFullName} onChange={e => setSignupFullName(e.target.value)} />
+            </div>}
+
+            {signupRole === 'Customer' && (
                 <div className="form-group">
                     <InputWithIcon icon={<Smartphone />} type="tel" placeholder="Mobile Number" value={signupMobile} onChange={e => setSignupMobile(e.target.value)} />
                 </div>
             )}
+            
+            <div className="form-group">
+                <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
+            </div>
 
-            {(signupRole === 'Customer' || signupRole === 'Admin') && (
-                 <div className="form-group">
-                    <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
-                </div>
-            )}
-
-             {signupRole === 'Agent' && (
+             {(signupRole === 'Agent') && (
               <div className="form-group admin-code-group">
                 <InputWithIcon icon={<Shield />} type="password" placeholder="Admin Authorization Code" value={signupAdminCode} onChange={(e) => setSignupAdminCode(e.target.value)} />
               </div>
             )}
-
+            
             {signupRole === 'Admin' ? (
-                 <div className="security-hints-group">
-                    <p className="hints-label">Set Your 3 Security Hints</p>
-                    <div className="form-group">
-                        <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 1" value={signupHint1} onChange={(e) => setSignupHint1(e.target.value)} />
+                 <div className="form-group">
+                    <InputWithIcon icon={<Lock />} type="password" placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
+                    <div className="password-strength-meter">
+                        <div className="strength-bar" style={{ width: `${(passwordStrength / 5) * 100}%`, backgroundColor: strengthColor }}></div>
                     </div>
-                    <div className="form-group">
-                        <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 2" value={signupHint2} onChange={(e) => setSignupHint2(e.target.value)} />
+                    <div className="strength-label" style={{ color: strengthColor }}>
+                        Strength: {strengthLabel}
                     </div>
-                    <div className="form-group">
-                        <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 3" value={signupHint3} onChange={(e) => setSignupHint3(e.target.value)} />
-                    </div>
+                    <p className="password-hint">Min 16 chars, with uppercase, lowercase, numbers, and symbols.</p>
                  </div>
             ) : (
-                <div className="form-group">
-                    <InputWithIcon icon={<Lock />} type="password" placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
-                </div>
+                 signupRole !== 'Admin' && (
+                    <div className="form-group">
+                        <InputWithIcon icon={<Lock />} type="password" placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
+                    </div>
+                )
             )}
+
             <button>Create Account</button>
             <div className="form-toggle">
               Already have an account? <a onClick={() => setActiveForm('login')}>Sign In</a>

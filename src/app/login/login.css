@@ -276,3 +276,30 @@
   color: var(--error-color);
   border: 1px solid hsla(var(--destructive), 0.3);
 }
+
+.password-strength-meter {
+    height: 6px;
+    width: 100%;
+    background-color: #e0e0e0;
+    border-radius: 3px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.strength-bar {
+    height: 100%;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.strength-label {
+    font-size: 0.8rem;
+    margin-top: 4px;
+    text-align: right;
+    font-weight: 500;
+}
+
+.password-hint {
+    font-size: 0.75rem;
+    color: hsl(var(--muted-foreground));
+    margin-top: 6px;
+}
