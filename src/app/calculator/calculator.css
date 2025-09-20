@@ -1,9 +1,9 @@
 :root {
     --calc-primary-bg-start: hsl(var(--primary));
-    --calc-primary-bg-end: #004e92;
+    --calc-primary-bg-end: hsl(var(--primary) / 0.8);
     --calc-text-light: hsl(var(--primary-foreground));
     --calc-accent-start: hsl(var(--accent));
-    --calc-accent-end: #FFA500;
+    --calc-accent-end: hsl(var(--accent) / 0.8);
 }
 
 .calculator-container {
@@ -128,7 +128,7 @@
 
 .print-btn {
     background: linear-gradient(135deg, var(--calc-accent-start) 0%, var(--calc-accent-end) 100%) !important;
-    color: #000 !important;
+    color: hsl(var(--accent-foreground)) !important;
 }
 
 .calculator-footer {

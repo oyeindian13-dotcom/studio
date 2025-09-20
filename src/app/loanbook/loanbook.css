@@ -1,10 +1,10 @@
 :root {
-    --brand-primary: #D4AF37;
-    --brand-secondary: #B8860B;
-    --background-gradient-start: #f5f7fa;
-    --background-gradient-end: #e4e8f0;
-    --text-primary: #333;
-    --text-secondary: #555;
+    --brand-primary: hsl(var(--primary));
+    --brand-secondary: hsl(var(--accent));
+    --background-gradient-start: hsl(var(--background));
+    --background-gradient-end: hsl(var(--background) / 0.9);
+    --text-primary: hsl(var(--foreground));
+    --text-secondary: hsl(var(--muted-foreground));
 }
 
 .container-agreement * {
@@ -17,7 +17,7 @@
 .container-agreement {
     max-width: 1000px;
     margin: 20px auto;
-    background: white;
+    background: hsl(var(--card));
     border-radius: 10px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     overflow: hidden;
@@ -27,7 +27,7 @@
 
 .container-agreement header {
     background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
-    color: white;
+    color: hsl(var(--primary-foreground));
     padding: 25px;
     text-align: center;
 }
@@ -54,7 +54,7 @@
 .container-agreement h2 {
     color: var(--brand-secondary);
     padding-bottom: 10px;
-    border-bottom: 2px solid #f0f0f0;
+    border-bottom: 2px solid hsl(var(--border));
     margin-bottom: 20px;
     font-size: 20px;
 }
@@ -80,17 +80,17 @@
 .container-agreement input, .container-agreement select, .container-agreement textarea {
     width: 100%;
     padding: 12px 15px;
-    border: 1px solid #ddd;
+    border: 1px solid hsl(var(--input));
     border-radius: 6px;
     font-size: 16px;
     transition: border-color 0.3s;
-    background-color: #fff;
+    background-color: hsl(var(--background));
 }
 
 .container-agreement input:focus, .container-agreement select:focus, .container-agreement textarea:focus {
     border-color: var(--brand-primary);
     outline: none;
-    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    box-shadow: 0 0 0 2px hsl(var(--ring) / 0.2);
 }
 
 .container-agreement .full-width {
@@ -102,7 +102,7 @@
     border-radius: 8px;
     padding: 15px;
     text-align: center;
-    background: #fcf8e9;
+    background: hsl(var(--muted));
     cursor: pointer;
     position: relative;
     min-height: 180px;
@@ -114,11 +114,11 @@
 }
 
 .container-agreement .image-upload:hover {
-    background: #faf2d5;
+    background: hsl(var(--muted) / 0.8);
 }
 
 .container-agreement .image-upload.dragover {
-    background: #f5e8b3;
+    background: hsl(var(--accent) / 0.2);
     border-color: var(--brand-secondary);
 }
 
@@ -141,7 +141,7 @@
     overflow: hidden;
     position: relative;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    border: 1px solid #e9e9e9;
+    border: 1px solid hsl(var(--border));
     transition: transform 0.2s;
 }
 
@@ -168,10 +168,10 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    color: #ff0000;
+    color: hsl(var(--destructive));
     font-size: 18px;
     line-height: 1;
-    border: 1px solid #eee;
+    border: 1px solid hsl(var(--border));
     box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
 
@@ -200,7 +200,7 @@
 }
 
 .container-agreement .error-message {
-    color: #ff0000;
+    color: hsl(var(--destructive));
     font-size: 13px;
     margin-top: 5px;
     display: none;
@@ -208,11 +208,11 @@
 }
 
 .container-agreement .terms-container {
-    border: 1px solid #ddd;
+    border: 1px solid hsl(var(--border));
     border-radius: 8px;
     padding: 20px;
     margin-top: 20px;
-    background: #f9f9f9;
+    background: hsl(var(--muted));
     max-height: 300px;
     overflow-y: auto;
 }
@@ -262,8 +262,8 @@
     padding: 20px;
     color: #777;
     font-size: 14px;
-    background: #f9f9f9;
-    border-top: 1px solid #eee;
+    background: hsl(var(--muted));
+    border-top: 1px solid hsl(var(--border));
 }
 
 .container-agreement .document-type {

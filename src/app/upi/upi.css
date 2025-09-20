@@ -1,13 +1,13 @@
 :root {
-    --brand-primary-upi: #D4AF37;
-    --brand-secondary-upi: #FFD700;
-    --text-primary-upi: #1a237e;
-    --background-gradient-start-upi: #f5f7fa;
-    --background-gradient-end-upi: #e4e8f0;
+    --brand-primary-upi: hsl(var(--accent));
+    --brand-secondary-upi: hsl(var(--accent) / 0.8);
+    --text-primary-upi: hsl(var(--primary));
+    --background-gradient-start-upi: hsl(var(--background));
+    --background-gradient-end-upi: hsl(var(--background) / 0.9);
 }
 
 .container-upi {
-    background: white;
+    background: hsl(var(--card));
     border-radius: 15px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     width: 100%;
@@ -19,7 +19,7 @@
     background: linear-gradient(135deg, var(--brand-primary-upi) 0%, var(--brand-secondary-upi) 100%);
     padding: 25px 20px;
     text-align: center;
-    color: var(--text-primary-upi);
+    color: hsl(var(--accent-foreground));
 }
 
 .header-upi h1 {
@@ -45,16 +45,18 @@
     display: block;
     margin-bottom: 8px;
     font-weight: 500;
-    color: #333;
+    color: hsl(var(--foreground));
 }
 
 .input-group-upi input {
     width: 100%;
     padding: 14px;
-    border: 2px solid #e1e5eb;
+    border: 2px solid hsl(var(--border));
     border-radius: 8px;
     font-size: 16px;
     transition: border-color 0.3s;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
 }
 
 .input-group-upi input:focus {
@@ -68,7 +70,7 @@
     background: linear-gradient(135deg, var(--brand-primary-upi) 0%, var(--brand-secondary-upi) 100%);
     border: none;
     border-radius: 8px;
-    color: var(--text-primary-upi);
+    color: hsl(var(--accent-foreground));
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
@@ -77,7 +79,7 @@
 
 .form-container-upi button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+    box-shadow: 0 5px 15px hsla(var(--accent), 0.3);
 }
 
 .qr-container-upi {
@@ -87,7 +89,7 @@
 
 .qr-container-upi h2 {
     font-size: 22px;
-    color: #333;
+    color: hsl(var(--foreground));
 }
 
 #qrcode-wrapper {
@@ -101,7 +103,7 @@
 
 .qr-details-upi {
     margin-top: 20px;
-    background: #f8f9fa;
+    background: hsl(var(--muted));
     padding: 15px;
     border-radius: 10px;
     text-align: center;
@@ -109,13 +111,13 @@
 
 .qr-details-upi p {
     margin: 5px 0;
-    color: #333;
+    color: hsl(var(--muted-foreground));
 }
 
 .instructions-upi {
     margin-top: 25px;
     padding: 15px;
-    background: #e8f4ff;
+    background: hsl(var(--primary) / 0.1);
     border-radius: 10px;
     font-size: 14px;
     text-align: left;
@@ -137,7 +139,7 @@
 .support-upi {
     text-align: center;
     padding: 15px;
-    background: #fff8e1;
+    background: hsl(var(--accent) / 0.1);
     border-radius: 10px;
     margin-top: 20px;
 }
@@ -151,9 +153,9 @@
 .footer-upi {
     text-align: center;
     padding: 20px;
-    color: #666;
+    color: hsl(var(--muted-foreground));
     font-size: 12px;
-    border-top: 1px solid #eee;
+    border-top: 1px solid hsl(var(--border));
 }
 
 @media (max-width: 480px) {
