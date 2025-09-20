@@ -3,8 +3,8 @@ import { Gem, Coins } from "lucide-react";
 
 export default function DashboardPage() {
   // Placeholder values - in a real app, these would come from an API
-  const liveGoldRate = 72500;
-  const liveSilverRate = 91000;
+  const liveGoldRate = 0;
+  const liveSilverRate = 0;
 
   return (
     <div className="space-y-6">
@@ -22,7 +22,7 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent>
                 <div className="text-2xl font-bold">
-                    Rs {liveGoldRate.toLocaleString('en-IN')}
+                    {liveGoldRate > 0 ? `₹ ${liveGoldRate.toLocaleString('en-IN')}` : 'Loading...'}
                 </div>
                 <p className="text-xs text-muted-foreground">per 10 grams (24K)</p>
             </CardContent>
@@ -35,7 +35,7 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent>
                 <div className="text-2xl font-bold">
-                    Rs {liveSilverRate.toLocaleString('en-IN')}
+                    {liveSilverRate > 0 ? `₹ ${liveSilverRate.toLocaleString('en-IN')}` : 'Loading...'}
                 </div>
                 <p className="text-xs text-muted-foreground">per 1 kg</p>
             </CardContent>

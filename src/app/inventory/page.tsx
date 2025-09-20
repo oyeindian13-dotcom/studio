@@ -16,9 +16,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 // In a real app, you would fetch this from your auth context
 const useUser = () => ({ user: { role: 'Admin' } });
 
-// Placeholder rates, in a real app these would come from an API
-const LIVE_GOLD_RATE_PER_10G = 72500;
-const LIVE_SILVER_RATE_PER_KG = 91000;
+// In a real app, these would come from an API
+const LIVE_GOLD_RATE_PER_10G = 0;
+const LIVE_SILVER_RATE_PER_KG = 0;
 
 const goldRatePerGram = LIVE_GOLD_RATE_PER_10G / 10;
 const silverRatePerGram = LIVE_SILVER_RATE_PER_KG / 1000;
@@ -166,7 +166,7 @@ export default function InventoryPage() {
                  <div className="space-y-2">
                     <Label>Calculated Price</Label>
                     <div className="flex h-10 w-full items-center rounded-md border border-input bg-muted px-3 py-2 text-sm">
-                        Rs {calculatedPrice.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                        ₹ {calculatedPrice.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </div>
                 </div>
 
@@ -228,7 +228,7 @@ export default function InventoryPage() {
                     <span className="font-medium flex items-center gap-1"><Weight className="h-3 w-3" /> {item.weight}g</span>
                   </div>
                 )}
-                <p className="text-xl font-bold text-primary">Rs {item.price.toLocaleString('en-IN')}</p>
+                <p className="text-xl font-bold text-primary">₹ {item.price.toLocaleString('en-IN')}</p>
               </CardContent>
             </Card>
           ))}
