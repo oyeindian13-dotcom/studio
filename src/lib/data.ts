@@ -51,40 +51,7 @@ export const customers: Customer[] = [];
 
 export const transactions: Transaction[] = [];
 
-export const users: User[] = [
-    {
-        id: 'user-1',
-        name: 'Aman Verma',
-        email: 'admin@amansonar.in',
-        mobile: '8858874858',
-        role: 'Admin',
-        status: 'Active',
-    },
-    {
-        id: 'user-2',
-        name: 'Rajesh Kumar',
-        email: 'manager@example.com',
-        mobile: '9876543210',
-        role: 'Manager',
-        status: 'Active',
-    },
-    {
-        id: 'user-3',
-        name: 'Sunita Sharma',
-        email: 'employee@example.com',
-        mobile: '8765432109',
-        role: 'Employee',
-        status: 'Active',
-    },
-    {
-        id: 'user-4',
-        name: 'Vijay Singh',
-        email: 'customer@example.com',
-        mobile: '7654321098',
-        role: 'Customer',
-        status: 'Inactive',
-    },
-];
+export const users: User[] = [];
 
 export const inventoryItems: InventoryItem[] = [
     {
