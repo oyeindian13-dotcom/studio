@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -178,7 +177,7 @@ export default function KhatabookPage() {
                             "text-3xl font-bold",
                             getCustomerBalance() >= 0 ? "text-green-600" : "text-red-600"
                         )}>
-                            ₹{getCustomerBalance().toFixed(2)}
+                            ₹{getCustomerBalance().toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </p>
                     </div>
                 </CardHeader>
@@ -204,7 +203,7 @@ export default function KhatabookPage() {
                                 <TableCell>{t.date}</TableCell>
                                 <TableCell>{t.description}</TableCell>
                                 <TableCell className={cn("text-right font-medium", t.type === 'credit' ? 'text-green-600' : 'text-red-600')}>
-                                {t.type === 'credit' ? '+' : '-'} ₹{t.amount.toFixed(2)}
+                                {t.type === 'credit' ? '+' : '-'} ₹{t.amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </TableCell>
                             </TableRow>
                             ))}
