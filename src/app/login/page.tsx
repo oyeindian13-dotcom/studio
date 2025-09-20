@@ -26,6 +26,9 @@ export default function LoginPage() {
   const [signupPassword, setSignupPassword] = useState('');
   const [signupRole, setSignupRole] = useState('Customer');
   const [signupAdminCode, setSignupAdminCode] = useState('');
+  const [signupHint1, setSignupHint1] = useState('');
+  const [signupHint2, setSignupHint2] = useState('');
+  const [signupHint3, setSignupHint3] = useState('');
   
   const router = useRouter();
 
@@ -96,14 +99,15 @@ export default function LoginPage() {
                 </div>
             </div>
             
-            {(signupRole !== 'Admin') && <div className="form-group">
-                <InputWithIcon icon={<User />} type="text" placeholder="Full Name" value={signupFullName} onChange={e => setSignupFullName(e.target.value)} />
-            </div>}
-
-            {signupRole === 'Customer' && (
+            {(signupRole === 'Admin' || signupRole === 'Customer') && (
+              <>
+                <div className="form-group">
+                    <InputWithIcon icon={<User />} type="text" placeholder="Full Name" value={signupFullName} onChange={e => setSignupFullName(e.target.value)} />
+                </div>
                 <div className="form-group">
                     <InputWithIcon icon={<Smartphone />} type="tel" placeholder="Mobile Number" value={signupMobile} onChange={e => setSignupMobile(e.target.value)} />
                 </div>
+              </>
             )}
             
             <div className="form-group">
@@ -117,16 +121,30 @@ export default function LoginPage() {
             )}
             
             {signupRole === 'Admin' ? (
-                 <div className="form-group">
-                    <InputWithIcon icon={<Lock />} type="password" placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
-                    <div className="password-strength-meter">
-                        <div className="strength-bar" style={{ width: `${(passwordStrength / 5) * 100}%`, backgroundColor: strengthColor }}></div>
+                 <>
+                    <div className="form-group">
+                        <InputWithIcon icon={<Lock />} type="password" placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
+                        <div className="password-strength-meter">
+                            <div className="strength-bar" style={{ width: `${(passwordStrength / 5) * 100}%`, backgroundColor: strengthColor }}></div>
+                        </div>
+                        <div className="strength-label" style={{ color: strengthColor }}>
+                            Strength: {strengthLabel}
+                        </div>
+                        <p className="password-hint">Min 16 chars, with uppercase, lowercase, numbers, and symbols.</p>
                     </div>
-                    <div className="strength-label" style={{ color: strengthColor }}>
-                        Strength: {strengthLabel}
+                    <div className="security-hints-group">
+                        <p className="hints-label">Create 3 Security Hints</p>
+                        <div className="form-group">
+                            <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 1" value={signupHint1} onChange={(e) => setSignupHint1(e.target.value)} required />
+                        </div>
+                        <div className="form-group">
+                            <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 2" value={signupHint2} onChange={(e) => setSignupHint2(e.target.value)} required />
+                        </div>
+                        <div className="form-group">
+                            <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 3" value={signupHint3} onChange={(e) => setSignupHint3(e.target.value)} required />
+                        </div>
                     </div>
-                    <p className="password-hint">Min 16 chars, with uppercase, lowercase, numbers, and symbols.</p>
-                 </div>
+                 </>
             ) : (
                  signupRole !== 'Admin' && (
                     <div className="form-group">
