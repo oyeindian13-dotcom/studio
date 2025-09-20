@@ -29,7 +29,7 @@ type UploadState = {
     previews: string[];
 };
 
-const generateLoanId = () => `LN-${Math.floor(10000 + Math.random() * 90000)}`;
+const generateLoanId = () => `LN-${Math.floor(1000 + Math.random() * 9000)}`;
 
 export default function LoanbookPage() {
   const [view, setView] = useState<'dashboard' | 'form'>('dashboard');
