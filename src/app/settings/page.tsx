@@ -1,6 +1,6 @@
 "use client";
 
-import { Phone, Mail, MapPin, Clock, Star, Map, MessageSquare, Instagram, Globe, KeyRound, Save, UserCog, ExternalLink, ShieldCheck, CreditCard, Gem, Server, Palette } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Star, Map, MessageSquare, Instagram, Globe, KeyRound, Save, UserCog, ExternalLink, ShieldCheck, CreditCard, Gem, Server, Palette, Users } from 'lucide-react';
 import './settings.css';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -256,6 +256,22 @@ export default function SettingsPage() {
                         Save Theme
                     </Button>
                 </div>
+            </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle className="text-2xl font-headline">User Management</CardTitle>
+                <CardDescription>View all active Admin, Manager, Employee, and Customer accounts.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-col items-center text-center">
+                 <Users className="w-16 h-16 text-primary mb-4" />
+                <p className="mb-4 text-muted-foreground">View and manage all registered users in the system.</p>
+                <Button asChild>
+                    <Link href="/users">
+                       Manage Users <ExternalLink className="ml-2 h-4 w-4" />
+                    </Link>
+                </Button>
             </CardContent>
         </Card>
 

@@ -14,6 +14,7 @@ export const features = [
   { id: 'aiAssistant', label: 'AI Assistant' },
   { id: 'settings', label: 'Settings' },
   { id: 'permissions', label: 'Permissions' },
+  { id: 'users', label: 'Users' },
 ];
 
 export type Action = 'view' | 'edit';
@@ -54,6 +55,7 @@ export const initialPermissionsState: Record<string, Record<Permission, boolean>
     viewAiAssistant: true, editAiAssistant: true,
     viewSettings: true, editSettings: false,
     viewPermissions: false, editPermissions: false,
+    viewUsers: true, editUsers: true,
   },
   Employee: {
     viewDashboard: true, editDashboard: false,
@@ -68,6 +70,7 @@ export const initialPermissionsState: Record<string, Record<Permission, boolean>
     viewAiAssistant: true, editAiAssistant: false,
     viewSettings: false, editSettings: false,
     viewPermissions: false, editPermissions: false,
+    viewUsers: false, editUsers: false,
   },
   Customer: {
     viewDashboard: true, editDashboard: false,
@@ -82,5 +85,6 @@ export const initialPermissionsState: Record<string, Record<Permission, boolean>
     viewAiAssistant: false, editAiAssistant: false,
     viewSettings: false, editSettings: false,
     viewPermissions: false, editPermissions: false,
+    viewUsers: false, editUsers: false,
   },
 };
