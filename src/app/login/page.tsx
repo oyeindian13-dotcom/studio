@@ -100,14 +100,14 @@ export default function LoginPage() {
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="Admin">Admin</SelectItem>
-                            <SelectItem value="Agent">Agent</SelectItem>
+                            <SelectItem value="Employee">Employee</SelectItem>
                             <SelectItem value="Customer">Customer</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>
             </div>
             
-            {(signupRole === 'Customer') && (
+            {(signupRole === 'Customer' || signupRole === 'Employee') && (
               <>
                 <div className="form-group">
                     <InputWithIcon icon={<User />} type="text" placeholder="Full Name" value={signupFullName} onChange={e => setSignupFullName(e.target.value)} />
@@ -122,20 +122,6 @@ export default function LoginPage() {
                     <InputWithIcon icon={<Lock />} type="password" placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
                 </div>
               </>
-            )}
-            
-             {(signupRole === 'Agent') && (
-                <>
-                <div className="form-group">
-                    <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
-                </div>
-                <div className="form-group admin-code-group">
-                    <InputWithIcon icon={<Shield />} type="password" placeholder="Admin Authorization Code" value={signupAdminCode} onChange={(e) => setSignupAdminCode(e.target.value)} />
-                </div>
-                <div className="form-group">
-                    <InputWithIcon icon={<Lock />} type="password" placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
-                </div>
-                </>
             )}
             
             {signupRole === 'Admin' && (
