@@ -11,7 +11,7 @@ export default function LoginPage() {
   const [activeForm, setActiveForm] = useState('login');
   
   // Login states
-  const [loginIdentifier, setLoginIdentifier] useState('');
+  const [loginIdentifier, setLoginIdentifier] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [loginRole, setLoginRole] = useState('Customer');
   const [loginResponse, setLoginResponse] = useState({ message: '', isSuccess: false, show: false });
@@ -141,13 +141,13 @@ export default function LoginPage() {
             {signupRole === 'Admin' && (
                  <>
                     <div className="form-group">
-                        <InputWithIcon icon={<User />} type="text" placeholder="Full Name" value={signupFullName} onChange={e => setSignupFullName(e.target.value)} />
+                        <InputWithIcon icon={<User />} type="text" placeholder="Full Name" value={signupFullName} onChange={(e) => setSignupFullName(e.target.value)} />
                     </div>
                      <div className="form-group">
-                        <InputWithIcon icon={<Smartphone />} type="tel" placeholder="Mobile Number" value={signupMobile} onChange={e => setSignupMobile(e.target.value)} />
+                        <InputWithIcon icon={<Smartphone />} type="tel" placeholder="Mobile Number" value={signupMobile} onChange={(e) => setSignupMobile(e.target.value)} />
                     </div>
                     <div className="form-group">
-                        <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
+                        <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" value={signupEmail} onChange={(e) => setSignupEmail(e.target.value)} />
                     </div>
                     <div className="form-group">
                         <InputWithIcon icon={<Lock />} type="password" placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
