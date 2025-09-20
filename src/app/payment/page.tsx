@@ -93,7 +93,7 @@ export default function PaymentPage() {
                              <div className="container-upi">
                                 <div className="form-container-upi">
                                     <div className="input-group-upi">
-                                        <Label htmlFor="amount">Enter Amount (₹)</Label>
+                                        <Label htmlFor="amount">Enter Amount (Rs)</Label>
                                         <Input
                                             type="number"
                                             id="amount"
@@ -118,7 +118,7 @@ export default function PaymentPage() {
                                         <div className="qr-details-upi">
                                             <p><strong>Merchant:</strong> {appTitle.toUpperCase()}</p>
                                             <p><strong>UPI ID:</strong> {upiId}</p>
-                                            <p><strong>Amount:</strong> ₹ <span id="displayAmount">{amount}</span></p>
+                                            <p><strong>Amount:</strong> Rs <span id="displayAmount">{amount}</span></p>
                                         </div>
 
                                         <div className="support-upi">
@@ -162,7 +162,7 @@ export default function PaymentPage() {
                                         <Input id="bank-account" placeholder="Enter account number" />
                                     </div>
                                     <div className="space-y-2">
-                                        <Label htmlFor="mandate-amount">Amount (₹)</Label>
+                                        <Label htmlFor="mandate-amount">Amount (Rs)</Label>
                                         <Input id="mandate-amount" type="number" placeholder="Enter recurring amount" />
                                     </div>
                                      <div className="space-y-2">
@@ -228,7 +228,7 @@ export default function PaymentPage() {
                                         <Input id="aeps-aadhaar" placeholder="Enter 12-digit Aadhaar number" />
                                     </div>
                                      <div className="space-y-2">
-                                        <Label htmlFor="aeps-amount">Amount (₹)</Label>
+                                        <Label htmlFor="aeps-amount">Amount (Rs)</Label>
                                         <Input id="aeps-amount" type="number" placeholder="Enter amount for withdrawal" />
                                     </div>
                                      <div className="space-y-2">
@@ -296,3 +296,5 @@ export default function PaymentPage() {
         </div>
     );
 }
+
+    

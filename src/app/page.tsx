@@ -34,7 +34,7 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent>
                 <div className="text-2xl font-bold">
-                    {liveGoldRate > 0 ? `₹ ${liveGoldRate.toLocaleString('en-IN')}` : 'Loading...'}
+                    {liveGoldRate > 0 ? `Rs ${liveGoldRate.toLocaleString('en-IN')}` : 'Loading...'}
                 </div>
                 <p className="text-xs text-muted-foreground">per 10 grams (24K)</p>
             </CardContent>
@@ -47,7 +47,7 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent>
                 <div className="text-2xl font-bold">
-                    {liveSilverRate > 0 ? `₹ ${liveSilverRate.toLocaleString('en-IN')}` : 'Loading...'}
+                    {liveSilverRate > 0 ? `Rs ${liveSilverRate.toLocaleString('en-IN')}` : 'Loading...'}
                 </div>
                 <p className="text-xs text-muted-foreground">per 1 kg</p>
             </CardContent>
@@ -56,3 +56,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    

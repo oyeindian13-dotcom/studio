@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -166,7 +167,7 @@ export default function InventoryPage() {
                  <div className="space-y-2">
                     <Label>Calculated Price</Label>
                     <div className="flex h-10 w-full items-center rounded-md border border-input bg-muted px-3 py-2 text-sm">
-                        ₹ {calculatedPrice.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                        Rs {calculatedPrice.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </div>
                 </div>
 
@@ -228,7 +229,7 @@ export default function InventoryPage() {
                     <span className="font-medium flex items-center gap-1"><Weight className="h-3 w-3" /> {item.weight}g</span>
                   </div>
                 )}
-                <p className="text-xl font-bold text-primary">₹ {item.price.toLocaleString('en-IN')}</p>
+                <p className="text-xl font-bold text-primary">Rs {item.price.toLocaleString('en-IN')}</p>
               </CardContent>
             </Card>
           ))}
@@ -244,5 +245,7 @@ export default function InventoryPage() {
     </div>
   );
 }
+
+    
 
     

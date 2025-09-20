@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useTransition, useMemo } from 'react';
@@ -201,7 +202,7 @@ export default function LoanbookPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="text-2xl font-bold">
-                        ₹ {totalLoanAmount.toLocaleString('en-IN')}
+                        Rs {totalLoanAmount.toLocaleString('en-IN')}
                     </div>
                     <p className="text-xs text-muted-foreground">Sum of all loans</p>
                 </CardContent>
@@ -494,3 +495,5 @@ export default function LoanbookPage() {
     </div>
   );
 }
+
+    

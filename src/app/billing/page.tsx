@@ -196,8 +196,8 @@ export default function BillingPage() {
                         <tr>
                             <th>Description</th>
                             <th>Weight (g)</th>
-                            <th>Rate (₹)</th>
-                            <th>Amount (₹)</th>
+                            <th>Rate (Rs)</th>
+                            <th>Amount (Rs)</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -205,16 +205,16 @@ export default function BillingPage() {
                             <tr>
                                 <td>${item.description}</td>
                                 <td>${item.weight.toFixed(2)}</td>
-                                <td>₹ ${item.rate.toFixed(2)}</td>
-                                <td>₹ ${item.amount.toFixed(2)}</td>
+                                <td>Rs ${item.rate.toFixed(2)}</td>
+                                <td>Rs ${item.amount.toFixed(2)}</td>
                             </tr>
                         `).join('')}
                     </tbody>
                 </table>
                 <div class="bill-summary">
-                     <div>Subtotal: ₹ ${(billTotal - billGst).toFixed(2)}</div>
-                    <div>GST: ₹ ${billGst.toFixed(2)}</div>
-                    <div><strong>Total: ₹ ${billTotal.toFixed(2)}</strong></div>
+                     <div>Subtotal: Rs ${(billTotal - billGst).toFixed(2)}</div>
+                    <div>GST: Rs ${billGst.toFixed(2)}</div>
+                    <div><strong>Total: Rs ${billTotal.toFixed(2)}</strong></div>
                 </div>
                 <div class="thank-you">
                     Thank you for your business!<br>
@@ -275,12 +275,12 @@ export default function BillingPage() {
                     
                     <div className="calc-result">
                         <h3>Calculation Result</h3>
-                        <div className="result-row"><span>Gold Value:</span> <span id="goldValue">₹ {calcResult.goldValue.toFixed(2)}</span></div>
-                        <div className="result-row"><span>Making Charge:</span> <span id="makingValue">₹ {calcResult.makingValue.toFixed(2)}</span></div>
-                        <div className="result-row"><span>Wastage Charge:</span> <span id="wastageValue">₹ {calcResult.wastageValue.toFixed(2)}</span></div>
-                        <div className="result-row"><span>Total before GST:</span> <span id="totalBeforeGst">₹ {calcResult.totalBeforeGst.toFixed(2)}</span></div>
-                        <div className="result-row"><span>GST Amount:</span> <span id="gstAmount">₹ {calcResult.gstAmount.toFixed(2)}</span></div>
-                        <div className="result-row total"><span>Total Amount:</span> <span id="totalAmount">₹ {calcResult.totalAmount.toFixed(2)}</span></div>
+                        <div className="result-row"><span>Gold Value:</span> <span id="goldValue">Rs {calcResult.goldValue.toFixed(2)}</span></div>
+                        <div className="result-row"><span>Making Charge:</span> <span id="makingValue">Rs {calcResult.makingValue.toFixed(2)}</span></div>
+                        <div className="result-row"><span>Wastage Charge:</span> <span id="wastageValue">Rs {calcResult.wastageValue.toFixed(2)}</span></div>
+                        <div className="result-row"><span>Total before GST:</span> <span id="totalBeforeGst">Rs {calcResult.totalBeforeGst.toFixed(2)}</span></div>
+                        <div className="result-row"><span>GST Amount:</span> <span id="gstAmount">Rs {calcResult.gstAmount.toFixed(2)}</span></div>
+                        <div className="result-row total"><span>Total Amount:</span> <span id="totalAmount">Rs {calcResult.totalAmount.toFixed(2)}</span></div>
                     </div>
 
                     <div className="camera-section">
@@ -322,8 +322,8 @@ export default function BillingPage() {
                               <TableRow>
                                   <TableHead>Description</TableHead>
                                   <TableHead>Weight (g)</TableHead>
-                                  <TableHead>Rate (₹)</TableHead>
-                                  <TableHead>Amount (₹)</TableHead>
+                                  <TableHead>Rate (Rs)</TableHead>
+                                  <TableHead>Amount (Rs)</TableHead>
                                   <TableHead>Action</TableHead>
                               </TableRow>
                           </TableHeader>
@@ -332,8 +332,8 @@ export default function BillingPage() {
                                   <TableRow key={item.id}>
                                       <TableCell>{item.description}</TableCell>
                                       <TableCell>{item.weight.toFixed(2)}</TableCell>
-                                      <TableCell>₹ {item.rate.toFixed(2)}</TableCell>
-                                      <TableCell>₹ {item.amount.toFixed(2)}</TableCell>
+                                      <TableCell>Rs {item.rate.toFixed(2)}</TableCell>
+                                      <TableCell>Rs {item.amount.toFixed(2)}</TableCell>
                                       <TableCell>
                                           <Button variant="destructive" size="sm" onClick={() => deleteBillItem(item.id)}><Trash2 size={16} /> Delete</Button>
                                       </TableCell>
@@ -345,9 +345,9 @@ export default function BillingPage() {
                     
                     <div className="bill-summary">
                         <h3>Bill Summary</h3>
-                        <div className="result-row"><span>Subtotal:</span> <span>₹ {(billTotal - billGst).toFixed(2)}</span></div>
-                        <div className="result-row"><span>GST:</span> <span>₹ {billGst.toFixed(2)}</span></div>
-                        <div className="result-row total"><span>Total:</span> <span>₹ {billTotal.toFixed(2)}</span></div>
+                        <div className="result-row"><span>Subtotal:</span> <span>Rs {(billTotal - billGst).toFixed(2)}</span></div>
+                        <div className="result-row"><span>GST:</span> <span>Rs {billGst.toFixed(2)}</span></div>
+                        <div className="result-row total"><span>Total:</span> <span>Rs {billTotal.toFixed(2)}</span></div>
                     </div>
                     
                     <div className="action-buttons">
@@ -359,3 +359,5 @@ export default function BillingPage() {
         </div>
     );
 }
+
+    

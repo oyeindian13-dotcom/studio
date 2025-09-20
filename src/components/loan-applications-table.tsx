@@ -1,3 +1,4 @@
+
 "use client";
 
 import { MoreHorizontal } from 'lucide-react';
@@ -72,10 +73,10 @@ export default function LoanApplicationsTable({ loans, userRole }: { loans: Loan
                 {isLender && <TableCell className="font-medium">{loan.applicantName}</TableCell>}
                 <TableCell className="font-mono text-xs">{loan.id}</TableCell>
                 <TableCell>
-                  ₹ {loan.loanAmount.toLocaleString('en-IN')}
+                  Rs {loan.loanAmount.toLocaleString('en-IN')}
                 </TableCell>
                 <TableCell>
-                  ₹ {loan.collateralValue.toLocaleString('en-IN')}
+                  Rs {loan.collateralValue.toLocaleString('en-IN')}
                 </TableCell>
                 <TableCell>
                   <Badge variant="outline" className={cn(statusStyles[loan.status], darkStatusStyles[loan.status])}>
@@ -114,3 +115,5 @@ export default function LoanApplicationsTable({ loans, userRole }: { loans: Loan
     </Card>
   );
 }
+
+    
