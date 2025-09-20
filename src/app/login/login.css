@@ -104,6 +104,9 @@
 
 .input-with-icon {
     position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
 }
 
 .input-icon {
@@ -113,6 +116,7 @@
     transform: translateY(-50%);
     color: var(--primary-gold);
     opacity: 0.7;
+    pointer-events: none;
 }
 
 .input-with-icon input {
@@ -183,20 +187,34 @@
 }
 
 .password-container {
-  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.password-container .input-with-icon {
+  flex-grow: 1;
 }
 
 .toggle-password {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: transparent;
-  border: none;
+  background: hsl(var(--input));
+  border: 1px solid hsl(var(--input));
   color: var(--primary-gold);
   cursor: pointer;
   padding: 0;
   margin: 0;
+  height: 46px; /* Match input height */
+  width: 46px; /* Match input height for a square button */
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.toggle-password:hover {
+    background: hsl(var(--muted));
 }
 
 .auth-form button {

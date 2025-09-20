@@ -87,17 +87,24 @@ export default function LoginPage() {
               <InputWithIcon icon={<User />} type="text" placeholder="Full Name" value={signupFullName} onChange={e => setSignupFullName(e.target.value)} />
             </div>
              {signupRole === 'Customer' && (
+                <>
                 <div className="form-group">
                     <InputWithIcon icon={<Smartphone />} type="tel" placeholder="Mobile Number" value={signupMobile} onChange={e => setSignupMobile(e.target.value)} />
                 </div>
+                 <div className="form-group">
+                    <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
+                </div>
+                </>
             )}
-            <div className="form-group">
-              <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
-            </div>
              {(signupRole === 'Agent') && (
               <div className="form-group admin-code-group">
                 <InputWithIcon icon={<Shield />} type="password" placeholder="Admin Authorization Code" value={signupAdminCode} onChange={(e) => setSignupAdminCode(e.target.value)} />
               </div>
+            )}
+             {signupRole === 'Admin' && (
+                 <div className="form-group">
+                    <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
+                </div>
             )}
             {signupRole === 'Admin' ? (
                  <div className="security-hints-group">
