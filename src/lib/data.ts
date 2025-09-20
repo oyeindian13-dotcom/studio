@@ -33,6 +33,8 @@ export type InventoryItem = {
     price: number;
     imageUrl: string;
     imageHint: string;
+    weight?: number;
+    metal?: 'gold' | 'silver';
 };
 
 export const customers: Customer[] = [];
@@ -46,7 +48,9 @@ export const inventoryItems: InventoryItem[] = [
         description: 'A timeless 22K gold bangle, perfect for any occasion.',
         price: 75000,
         imageUrl: 'https://picsum.photos/seed/gold-bangle/400/400',
-        imageHint: 'gold bangle'
+        imageHint: 'gold bangle',
+        weight: 10.3,
+        metal: 'gold',
     },
     {
         id: 'item-2',
@@ -54,7 +58,9 @@ export const inventoryItems: InventoryItem[] = [
         description: 'Elegant diamond studs set in 18K white gold.',
         price: 45000,
         imageUrl: 'https://picsum.photos/seed/diamond-earrings/400/400',
-        imageHint: 'diamond earrings'
+        imageHint: 'diamond earrings',
+        weight: 2.5,
+        metal: 'gold',
     },
     {
         id: 'item-3',
@@ -62,7 +68,9 @@ export const inventoryItems: InventoryItem[] = [
         description: 'Exquisite antique design necklace with matching earrings.',
         price: 180000,
         imageUrl: 'https://picsum.photos/seed/necklace-set/400/400',
-        imageHint: 'necklace set'
+        imageHint: 'necklace set',
+        weight: 25,
+        metal: 'gold',
     },
     {
         id: 'item-4',
@@ -70,6 +78,10 @@ export const inventoryItems: InventoryItem[] = [
         description: 'Traditional silver anklet with intricate ghungroo details.',
         price: 8500,
         imageUrl: 'https://picsum.photos/seed/silver-anklet/400/400',
-        imageHint: 'silver anklet'
+        imageHint: 'silver anklet',
+        weight: 93.4,
+        metal: 'silver',
     }
 ];
+
+    
