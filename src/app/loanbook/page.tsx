@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import LoanApplicationsTable from '@/components/loan-applications-table';
 import NewApplicationSheet from '@/components/new-application-sheet';
 import { loans as initialLoans, type Loan } from '@/lib/data';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
 import { PieChart, Pie, Cell } from "recharts"
 
