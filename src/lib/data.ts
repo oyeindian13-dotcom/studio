@@ -1,4 +1,3 @@
-
 export type Loan = {
   id: string;
   applicantName: string;
@@ -27,6 +26,50 @@ export type Transaction = {
   type: 'credit' | 'debit';
 };
 
+export type InventoryItem = {
+    id: string;
+    name: string;
+    description: string;
+    price: number;
+    imageUrl: string;
+    imageHint: string;
+};
+
 export const customers: Customer[] = [];
 
 export const transactions: Transaction[] = [];
+
+export const inventoryItems: InventoryItem[] = [
+    {
+        id: 'item-1',
+        name: 'Classic Gold Bangle',
+        description: 'A timeless 22K gold bangle, perfect for any occasion.',
+        price: 75000,
+        imageUrl: 'https://picsum.photos/seed/gold-bangle/400/400',
+        imageHint: 'gold bangle'
+    },
+    {
+        id: 'item-2',
+        name: 'Diamond Stud Earrings',
+        description: 'Elegant diamond studs set in 18K white gold.',
+        price: 45000,
+        imageUrl: 'https://picsum.photos/seed/diamond-earrings/400/400',
+        imageHint: 'diamond earrings'
+    },
+    {
+        id: 'item-3',
+        name: 'Antique Necklace Set',
+        description: 'Exquisite antique design necklace with matching earrings.',
+        price: 180000,
+        imageUrl: 'https://picsum.photos/seed/necklace-set/400/400',
+        imageHint: 'necklace set'
+    },
+    {
+        id: 'item-4',
+        name: 'Silver Payal (Anklet)',
+        description: 'Traditional silver anklet with intricate ghungroo details.',
+        price: 8500,
+        imageUrl: 'https://picsum.photos/seed/silver-anklet/400/400',
+        imageHint: 'silver anklet'
+    }
+];
