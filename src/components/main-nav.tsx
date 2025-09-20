@@ -7,7 +7,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
-import { LayoutDashboard, Receipt, Boxes, BookCopy, BookUser, BarChart2, Settings, QrCode, Calculator, FileQuestion, Building } from 'lucide-react';
+import { LayoutDashboard, Receipt, Boxes, BookCopy, BookUser, BarChart2, Settings, CreditCard, Calculator, FileQuestion, Building } from 'lucide-react';
 import Link from 'next/link';
 
 const menuItems = [
@@ -47,9 +47,9 @@ const menuItems = [
     icon: BarChart2,
   },
   {
-    href: '/upi',
-    label: 'UPI Payment',
-    icon: QrCode,
+    href: '/payment',
+    label: 'Payments',
+    icon: CreditCard,
   },
   {
     href: '/settings',
