@@ -123,6 +123,7 @@
     padding: 1.5rem;
     background-color: hsl(var(--muted) / 0.4);
     border-radius: var(--radius);
+    border: 1px solid hsl(var(--border));
 }
 
 .api-title {

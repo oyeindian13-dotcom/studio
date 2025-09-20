@@ -1,6 +1,6 @@
 "use client";
 
-import { Phone, Mail, MapPin, Clock, Star, Map, MessageSquare, Instagram, Globe, KeyRound, Save, UserCog, ExternalLink, ShieldCheck, CreditCard } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Star, Map, MessageSquare, Instagram, Globe, KeyRound, Save, UserCog, ExternalLink, ShieldCheck, CreditCard, Gem } from 'lucide-react';
 import './settings.css';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -105,7 +105,7 @@ export default function SettingsPage() {
         
         <Card>
             <CardHeader>
-                <CardTitle className="text-2xl font-headline">UPI & Payment Settings</CardTitle>
+                <CardTitle className="text-2xl font-headline">API & Service Settings</CardTitle>
                 <CardDescription>Manage UPI ID and third-party API credentials.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -120,6 +120,15 @@ export default function SettingsPage() {
                             <Save className="mr-2" />
                             Save UPI ID
                         </Button>
+                    </div>
+                </div>
+                 <div className="api-section">
+                    <h4 className="api-title flex items-center gap-2"><Gem /> Metal Rates API</h4>
+                     <div className="grid md:grid-cols-2 gap-4 items-end">
+                        <div className="space-y-2">
+                            <Label htmlFor="rates-api-key">API Key</Label>
+                            <Input id="rates-api-key" placeholder="Enter your Metal Rates API Key" type="password" />
+                        </div>
                     </div>
                 </div>
                 <div className="api-section">
@@ -151,7 +160,7 @@ export default function SettingsPage() {
                  <div className="flex justify-end">
                     <Button>
                         <Save className="mr-2" />
-                        Save API Settings
+                        Save All API Settings
                     </Button>
                 </div>
             </CardContent>
