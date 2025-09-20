@@ -23,6 +23,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const [user, setUser] = useState<{ role: string; name: string } | null>(null);
   const [appTitle, setAppTitle] = useState('Aman Jewellers');
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const storedRole = localStorage.getItem('userRole');
@@ -38,6 +39,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
       setAppTitle(storedTitle);
       document.title = storedTitle;
     }
+    setIsLoading(false);
   }, [router]);
 
   const handleLogout = () => {
@@ -47,11 +49,10 @@ function AppLayout({ children }: { children: React.ReactNode }) {
     router.push('/login');
   };
 
-  if (!user) {
+  if (isLoading || !user) {
     return (
         <div className="flex h-screen items-center justify-center">
-            {/* You can add a loader here */}
-            <p>Loading...</p>
+            {/* You can add a more sophisticated loader here */}
         </div>
     );
   }
