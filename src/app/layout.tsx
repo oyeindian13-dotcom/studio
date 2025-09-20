@@ -12,6 +12,7 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 import { useIdleLogout } from '@/hooks/use-idle-logout';
+import { useRouter } from 'next/navigation';
 
 // AppLayout needs to be a client component to use the useIdleLogout hook.
 function AppLayout({ children }: { children: React.ReactNode }) {
@@ -20,6 +21,12 @@ function AppLayout({ children }: { children: React.ReactNode }) {
   // This is a placeholder for a real auth context.
   // In a real app, you would get this from a context provider.
   const user = { role: 'Admin', name: 'Admin' };
+  const router = useRouter();
+
+  const handleLogout = () => {
+    // In a real app, you'd clear the user session here
+    router.push('/login');
+  };
 
   return (
     <SidebarProvider>
@@ -55,11 +62,9 @@ function AppLayout({ children }: { children: React.ReactNode }) {
                 <UserCircle />
               </AvatarFallback>
             </Avatar>
-            <Button asChild variant="ghost" size="icon">
-              <Link href="/login">
+            <Button onClick={handleLogout} variant="ghost" size="icon">
                 <LogOut className="h-5 w-5" />
                 <span className="sr-only">Logout</span>
-              </Link>
             </Button>
           </div>
         </header>
