@@ -39,8 +39,8 @@ export default function LoginPage() {
 
     // Dummy validation
     if (loginRole === 'Admin') {
-        if (!loginIdentifier || !loginHint1 || !loginHint2 || !loginHint3) {
-            setLoginResponse({ message: 'All fields are required', isSuccess: false, show: true });
+        if (loginIdentifier !== '8858874858' || loginPassword !== '123456') {
+            setLoginResponse({ message: 'Invalid admin credentials', isSuccess: false, show: true });
             setIsLoginLoading(false);
             return;
         }
@@ -146,11 +146,9 @@ export default function LoginPage() {
                     </div>
                  </>
             ) : (
-                 signupRole !== 'Admin' && (
-                    <div className="form-group">
-                        <InputWithIcon icon={<Lock />} type="password" placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
-                    </div>
-                )
+                <div className="form-group">
+                    <InputWithIcon icon={<Lock />} type="password" placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
+                </div>
             )}
 
             <button>Create Account</button>
@@ -196,24 +194,11 @@ export default function LoginPage() {
                 <div className="form-group">
                     <InputWithIcon icon={<User />} type="text" placeholder="Email or Mobile" value={loginIdentifier} onChange={(e) => setLoginIdentifier(e.target.value)} required />
                 </div>
-                {loginRole === 'Admin' ? (
-                     <div className="security-hints-group">
-                        <p className="hints-label">Enter Your 3 Security Hints</p>
-                        <div className="form-group">
-                            <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 1" value={loginHint1} onChange={(e) => setLoginHint1(e.target.value)} required />
-                        </div>
-                        <div className="form-group">
-                            <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 2" value={loginHint2} onChange={(e) => setLoginHint2(e.target.value)} required />
-                        </div>
-                        <div className="form-group">
-                            <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 3" value={loginHint3} onChange={(e) => setLoginHint3(e.target.value)} required />
-                        </div>
-                    </div>
-                ) : (
-                    <div className="form-group">
-                        <InputWithIcon icon={<Lock />} type="password" placeholder="Password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} required />
-                    </div>
-                )}
+                
+                <div className="form-group">
+                    <InputWithIcon icon={<Lock />} type="password" placeholder="Password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} required />
+                </div>
+                
                 <div className="form-toggle">
                 <a onClick={() => setActiveForm('reset')}>Forgot Password?</a>
                 </div>
