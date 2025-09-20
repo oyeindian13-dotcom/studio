@@ -9,20 +9,27 @@ import {
 } from '@/components/ui/sidebar';
 import { LayoutDashboard, Receipt, Boxes, BookCopy, BookUser, BarChart2, Settings, CreditCard, Calculator, FileQuestion, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
-import { initialPermissionsState, type Permission } from '@/lib/permissions';
+import { initialPermissionsState, type Permission, features, FeatureId } from '@/lib/permissions';
 
-const allMenuItems = [
-  { href: '/', label: 'Dashboard', icon: LayoutDashboard, permission: 'viewDashboard' as Permission },
-  { href: '/billing', label: 'Billing', icon: Receipt, permission: 'manageBilling' as Permission },
-  { href: '/calculator', label: 'Calculator', icon: Calculator, permission: 'manageCalculator' as Permission },
-  { href: '/inventory', label: 'Inventory', icon: Boxes, permission: 'manageInventory' as Permission },
-  { href: '/loanbook', label: 'LoanBook', icon: BookCopy, permission: 'manageLoans' as Permission },
-  { href: '/khatabook', label: 'Khatabook', icon: BookUser, permission: 'manageKhata' as Permission },
-  { href: '/reports', label: 'Reports', icon: BarChart2, permission: 'viewReports' as Permission },
-  { href: '/payment', label: 'Payments', icon: CreditCard, permission: 'managePayments' as Permission },
-  { href: '/verify', label: 'Verify Document', icon: FileQuestion, permission: 'verifyDocuments' as Permission },
-  { href: '/settings', label: 'Settings', icon: Settings, permission: 'manageSettings' as Permission },
-  { href: '/permissions', label: 'Permissions', icon: ShieldCheck, permission: 'managePermissions' as Permission },
+type MenuItem = {
+  href: string;
+  label: string;
+  icon: React.ElementType;
+  featureId: FeatureId;
+};
+
+const allMenuItems: MenuItem[] = [
+  { href: '/', label: 'Dashboard', icon: LayoutDashboard, featureId: 'dashboard' },
+  { href: '/billing', label: 'Billing', icon: Receipt, featureId: 'billing' },
+  { href: '/calculator', label: 'Calculator', icon: Calculator, featureId: 'calculator' },
+  { href: '/inventory', label: 'Inventory', icon: Boxes, featureId: 'inventory' },
+  { href: '/loanbook', label: 'LoanBook', icon: BookCopy, featureId: 'loanbook' },
+  { href: '/khatabook', label: 'Khatabook', icon: BookUser, featureId: 'khatabook' },
+  { href: '/reports', label: 'Reports', icon: BarChart2, featureId: 'reports' },
+  { href: '/payment', label: 'Payments', icon: CreditCard, featureId: 'payment' },
+  { href: '/verify', label: 'Verify Document', icon: FileQuestion, featureId: 'verify' },
+  { href: '/settings', label: 'Settings', icon: Settings, featureId: 'settings' },
+  { href: '/permissions', label: 'Permissions', icon: ShieldCheck, featureId: 'permissions' },
 ];
 
 export function MainNav({ userRole }: { userRole: string }) {
@@ -30,7 +37,10 @@ export function MainNav({ userRole }: { userRole: string }) {
 
   const userPermissions = initialPermissionsState[userRole] || initialPermissionsState['Customer'];
 
-  const menuItems = allMenuItems.filter(item => userPermissions[item.permission]);
+  const menuItems = allMenuItems.filter(item => {
+    const viewPermission = `view${item.featureId.charAt(0).toUpperCase() + item.featureId.slice(1)}` as Permission;
+    return userPermissions[viewPermission];
+  });
 
   return (
     <SidebarContent>

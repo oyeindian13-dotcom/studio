@@ -7,7 +7,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from '@/components/ui/button';
 import { Save, ShieldCheck } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { roles, permissions, initialPermissionsState, type Permission } from '@/lib/permissions';
+import { roles, initialPermissionsState, type Permission, features, FeatureId } from '@/lib/permissions';
 
 type Role = keyof typeof initialPermissionsState;
 
@@ -16,7 +16,6 @@ export default function PermissionsPage() {
     const { toast } = useToast();
 
     const handlePermissionChange = (role: Role, permissionId: Permission) => {
-        // Admin permissions cannot be changed
         if (role === 'Admin') {
             toast({
                 variant: 'destructive',
@@ -36,12 +35,15 @@ export default function PermissionsPage() {
     };
 
     const handleSaveChanges = () => {
-        // In a real app, you would save this to your backend.
         console.log("Saving permissions:", rolePermissions);
         toast({
             title: "Permissions Saved",
             description: "User role permissions have been updated successfully.",
         });
+    }
+
+    const getPermissionId = (featureId: FeatureId, action: 'view' | 'edit'): Permission => {
+        return `${action}${featureId.charAt(0).toUpperCase() + featureId.slice(1)}` as Permission;
     }
 
   return (
@@ -61,26 +63,48 @@ export default function PermissionsPage() {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead className="font-bold min-w-[150px]">Permission</TableHead>
+                                <TableHead rowSpan={2} className="font-bold min-w-[150px] align-bottom pb-3">Permission</TableHead>
                                 {roles.map(role => (
-                                    <TableHead key={role} className="text-center font-bold">{role}</TableHead>
+                                    <TableHead key={role} colSpan={2} className="text-center font-bold">{role}</TableHead>
+                                ))}
+                            </TableRow>
+                             <TableRow>
+                                {roles.map(role => (
+                                    <React.Fragment key={role}>
+                                        <TableHead className="text-center">View</TableHead>
+                                        <TableHead className="text-center">Edit</TableHead>
+                                    </React.Fragment>
                                 ))}
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {permissions.map(permission => (
-                                <TableRow key={permission.id}>
-                                    <TableCell className="font-medium">{permission.label}</TableCell>
-                                    {roles.map(role => (
-                                        <TableCell key={role} className="text-center">
-                                            <Checkbox
-                                                checked={rolePermissions[role as Role][permission.id as Permission]}
-                                                onCheckedChange={() => handlePermissionChange(role as Role, permission.id as Permission)}
-                                                disabled={role === 'Admin'}
-                                                aria-label={`${role} ${permission.label}`}
-                                            />
-                                        </TableCell>
-                                    ))}
+                            {features.map(feature => (
+                                <TableRow key={feature.id}>
+                                    <TableCell className="font-medium">{feature.label}</TableCell>
+                                    {roles.map(role => {
+                                       const viewPermissionId = getPermissionId(feature.id, 'view');
+                                       const editPermissionId = getPermissionId(feature.id, 'edit');
+                                       return (
+                                        <React.Fragment key={role}>
+                                            <TableCell className="text-center">
+                                                <Checkbox
+                                                    checked={rolePermissions[role as Role][viewPermissionId]}
+                                                    onCheckedChange={() => handlePermissionChange(role as Role, viewPermissionId)}
+                                                    disabled={role === 'Admin'}
+                                                    aria-label={`${role} View ${feature.label}`}
+                                                />
+                                            </TableCell>
+                                             <TableCell className="text-center">
+                                                <Checkbox
+                                                    checked={rolePermissions[role as Role][editPermissionId]}
+                                                    onCheckedChange={() => handlePermissionChange(role as Role, editPermissionId)}
+                                                    disabled={role === 'Admin'}
+                                                    aria-label={`${role} Edit ${feature.label}`}
+                                                />
+                                            </TableCell>
+                                        </React.Fragment>
+                                       )
+                                    })}
                                 </TableRow>
                             ))}
                         </TableBody>

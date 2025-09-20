@@ -1,75 +1,82 @@
 
 export const roles = ['Admin', 'Manager', 'Employee', 'Customer'];
 
-export const permissionsMap = {
-  viewDashboard: 'Dashboard',
-  manageBilling: 'Billing',
-  manageCalculator: 'Calculator',
-  manageInventory: 'Inventory',
-  manageLoans: 'LoanBook',
-  manageKhata: 'Khatabook',
-  viewReports: 'Reports',
-  managePayments: 'Payments',
-  verifyDocuments: 'Verify Document',
-  manageSettings: 'Settings',
-  managePermissions: 'Permissions',
-};
+export const features = [
+  { id: 'dashboard', label: 'Dashboard' },
+  { id: 'billing', label: 'Billing' },
+  { id: 'calculator', label: 'Calculator' },
+  { id: 'inventory', label: 'Inventory' },
+  { id: 'loanbook', label: 'LoanBook' },
+  { id: 'khatabook', label: 'Khatabook' },
+  { id: 'reports', label: 'Reports' },
+  { id: 'payment', label: 'Payments' },
+  { id: 'verify', label: 'Verify Document' },
+  { id: 'settings', label: 'Settings' },
+  { id: 'permissions', label: 'Permissions' },
+];
 
-export type Permission = keyof typeof permissionsMap;
+export type Action = 'view' | 'edit';
+export type FeatureId = typeof features[number]['id'];
+export type Permission = `${Action}${Capitalize<FeatureId>}`;
 
-export const permissions: { id: Permission; label: string }[] = Object.entries(permissionsMap).map(([id, label]) => ({ id: id as Permission, label }));
+function capitalize<T extends string>(s: T): Capitalize<T> {
+  return (s.charAt(0).toUpperCase() + s.slice(1)) as Capitalize<T>;
+}
+
+export const permissionsMap: Record<Permission, string> = {} as any;
+export const allPermissions: { id: Permission; label: string; feature: FeatureId; action: Action }[] = [];
+
+features.forEach(feature => {
+  const viewPermission: Permission = `view${capitalize(feature.id)}`;
+  const editPermission: Permission = `edit${capitalize(feature.id)}`;
+
+  permissionsMap[viewPermission] = `View ${feature.label}`;
+  permissionsMap[editPermission] = `Edit ${feature.label}`;
+
+  allPermissions.push({ id: viewPermission, label: `View ${feature.label}`, feature: feature.id, action: 'view' });
+  allPermissions.push({ id: editPermission, label: `Edit ${feature.label}`, feature: feature.id, action: 'edit' });
+});
+
 
 export const initialPermissionsState: Record<string, Record<Permission, boolean>> = {
-  Admin: {
-    viewDashboard: true,
-    manageBilling: true,
-    manageCalculator: true,
-    manageInventory: true,
-    manageLoans: true,
-    manageKhata: true,
-    viewReports: true,
-    managePayments: true,
-    verifyDocuments: true,
-    manageSettings: true,
-    managePermissions: true,
-  },
+  Admin: Object.keys(permissionsMap).reduce((acc, key) => ({ ...acc, [key]: true }), {}),
   Manager: {
-    viewDashboard: true,
-    manageBilling: true,
-    manageCalculator: true,
-    manageInventory: true,
-    manageLoans: true,
-    manageKhata: true,
-    viewReports: true,
-    managePayments: true,
-    verifyDocuments: true,
-    manageSettings: false,
-    managePermissions: false,
+    viewDashboard: true, editDashboard: true,
+    viewBilling: true, editBilling: true,
+    viewCalculator: true, editCalculator: true,
+    viewInventory: true, editInventory: true,
+    viewLoanbook: true, editLoanbook: true,
+    viewKhatabook: true, editKhatabook: true,
+    viewReports: true, editReports: false,
+    viewPayment: true, editPayment: true,
+    viewVerify: true, editVerify: true,
+    viewSettings: true, editSettings: false,
+    viewPermissions: false, editPermissions: false,
   },
   Employee: {
-    viewDashboard: true,
-    manageBilling: true,
-    manageCalculator: true,
-    manageInventory: false,
-    manageLoans: false,
-    manageKhata: true,
-    viewReports: false,
-    managePayments: true,
-    verifyDocuments: false,
-    manageSettings: false,
-    managePermissions: false,
+    viewDashboard: true, editDashboard: false,
+    viewBilling: true, editBilling: true,
+    viewCalculator: true, editCalculator: true,
+    viewInventory: false, editInventory: false,
+    viewLoanbook: false, editLoanbook: false,
+    viewKhatabook: true, editKhatabook: true,
+    viewReports: false, editReports: false,
+    viewPayment: true, editPayment: false,
+    viewVerify: false, editVerify: false,
+    viewSettings: false, editSettings: false,
+    viewPermissions: false, editPermissions: false,
   },
   Customer: {
-    viewDashboard: true,
-    manageBilling: false,
-    manageCalculator: false,
-    manageInventory: false,
-    manageLoans: false,
-    manageKhata: false,
-    viewReports: false,
-    managePayments: true,
-    verifyDocuments: false,
-    manageSettings: false,
-    managePermissions: false,
+    viewDashboard: true, editDashboard: false,
+    viewBilling: false, editBilling: false,
+    viewCalculator: false, editCalculator: false,
+    viewInventory: false, editInventory: false,
+    viewLoanbook: false, editLoanbook: false,
+    viewKhatabook: false, editKhatabook: false,
+    viewReports: false, editReports: false,
+    viewPayment: true, editPayment: false,
+    viewVerify: false, editVerify: false,
+    viewSettings: false, editSettings: false,
+    viewPermissions: false, editPermissions: false,
   },
 };
