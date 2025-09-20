@@ -191,7 +191,7 @@
   right: 12px;
   top: 50%;
   transform: translateY(-50%);
-  background: none;
+  background: transparent;
   border: none;
   color: var(--primary-gold);
   cursor: pointer;
