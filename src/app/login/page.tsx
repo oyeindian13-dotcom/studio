@@ -28,6 +28,14 @@ export default function LoginPage() {
   const [signupHint2, setSignupHint2] = useState('');
   const [signupHint3, setSignupHint3] = useState('');
   const [appTitle, setAppTitle] = useState('Aman Jewellers');
+
+  // Reset Password states
+  const [resetIdentifier, setResetIdentifier] = useState('');
+  const [resetRole, setResetRole] = useState('Customer');
+  const [resetHint1, setResetHint1] = useState('');
+  const [resetHint2, setResetHint2] = useState('');
+  const [resetHint3, setResetHint3] = useState('');
+  const [resetStep, setResetStep] = useState(1);
   
   const router = useRouter();
 
@@ -84,6 +92,23 @@ export default function LoginPage() {
     const strengthLabel = ['Very Weak', 'Weak', 'Weak', 'Medium', 'Strong', 'Very Strong'][passwordStrength];
     const strengthColor = ['#dc3545', '#dc3545', '#ffc107', '#ffc107', '#28a745', '#28a745'][passwordStrength];
 
+  const handleResetIdentifierSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (resetRole === 'Admin') {
+      // For admin, proceed to hint verification step
+      setResetStep(2);
+    } else {
+      // For other roles, you might send a reset link via email/SMS
+      console.log(`Password reset initiated for ${resetIdentifier}`);
+    }
+  };
+
+  const handleResetHintsSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Here you would verify the hints against the stored values
+    console.log('Verifying security hints for admin...');
+    // On success, you would show a "New Password" form.
+  };
 
   const renderForm = (formType: string) => {
     switch (formType) {
@@ -177,13 +202,51 @@ export default function LoginPage() {
         return (
           <div className="auth-form">
             <h2>Reset Your Password</h2>
-            <div className="form-group">
-              <InputWithIcon icon={<Mail />} type="email" placeholder="Enter your email" />
-            </div>
-             <div className="form-toggle">
-              <a onClick={() => setActiveForm('login')}>Back to Login</a>
-            </div>
-            <button>Send Reset Link</button>
+            {resetStep === 1 ? (
+              <form onSubmit={handleResetIdentifierSubmit}>
+                <div className="form-group">
+                  <div className="input-with-icon">
+                    <span className="input-icon"><UserCheck /></span>
+                    <Select value={resetRole} onValueChange={setResetRole}>
+                      <SelectTrigger className="pl-11">
+                        <SelectValue placeholder="Select your role" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Admin">Admin</SelectItem>
+                        <SelectItem value="Manager">Manager</SelectItem>
+                        <SelectItem value="Employee">Employee</SelectItem>
+                        <SelectItem value="Customer">Customer</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                <div className="form-group">
+                  <InputWithIcon icon={<User />} type="text" placeholder="Email or Mobile" value={resetIdentifier} onChange={(e) => setResetIdentifier(e.target.value)} required />
+                </div>
+                <div className="form-toggle">
+                  <a onClick={() => setActiveForm('login')}>Back to Login</a>
+                </div>
+                <button type="submit">Continue</button>
+              </form>
+            ) : (
+              <form onSubmit={handleResetHintsSubmit}>
+                <h3>Admin Security Verification</h3>
+                <p className="password-hint mb-4">Enter the three security hints you created during registration.</p>
+                <div className="form-group">
+                  <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 1" value={resetHint1} onChange={(e) => setResetHint1(e.target.value)} required />
+                </div>
+                <div className="form-group">
+                  <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 2" value={resetHint2} onChange={(e) => setResetHint2(e.target.value)} required />
+                </div>
+                <div className="form-group">
+                  <InputWithIcon icon={<Key />} type="password" placeholder="Security Hint 3" value={resetHint3} onChange={(e) => setResetHint3(e.target.value)} required />
+                </div>
+                 <div className="form-toggle">
+                  <a onClick={() => setResetStep(1)}>Back</a>
+                </div>
+                <button type="submit">Verify Hints</button>
+              </form>
+            )}
           </div>
         );
       case 'login':
@@ -217,7 +280,7 @@ export default function LoginPage() {
                 </div>
                 
                 <div className="form-toggle">
-                <a onClick={() => setActiveForm('reset')}>Forgot Password?</a>
+                <a onClick={() => { setActiveForm('reset'); setResetStep(1); }}>Forgot Password?</a>
                 </div>
                 <button type="submit" disabled={isLoginLoading}>
                     {isLoginLoading && <div className="spinner"></div>}
@@ -267,3 +330,5 @@ const InputWithIcon = ({ icon, ...props }: React.InputHTMLAttributes<HTMLInputEl
         <input {...props} />
     </div>
 );
+
+    
