@@ -104,7 +104,7 @@ export default function KhatabookPage() {
   };
 
   return (
-    <div className="grid md:grid-cols-3 gap-6 h-full">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 h-full">
       {/* Customer List */}
       <div className="md:col-span-1 flex flex-col">
         <Card className="flex-1 flex flex-col">

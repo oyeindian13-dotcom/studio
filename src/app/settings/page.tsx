@@ -111,7 +111,7 @@ export default function SettingsPage() {
             <CardContent className="space-y-6">
                 <div className="api-section">
                     <h4 className="api-title flex items-center gap-2"><CreditCard /> UPI Settings</h4>
-                     <div className="grid md:grid-cols-2 gap-4 items-end">
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
                         <div className="space-y-2">
                             <Label htmlFor="upi-id">Your UPI ID</Label>
                             <Input id="upi-id" placeholder="Enter your UPI ID" value={upiId} onChange={(e) => setUpiId(e.target.value)} />
@@ -124,7 +124,7 @@ export default function SettingsPage() {
                 </div>
                  <div className="api-section">
                     <h4 className="api-title flex items-center gap-2"><Gem /> Metal Rates API</h4>
-                     <div className="grid md:grid-cols-2 gap-4 items-end">
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
                         <div className="space-y-2">
                             <Label htmlFor="rates-api-url">API URL</Label>
                             <Input id="rates-api-url" placeholder="Enter your Metal Rates API URL" />
@@ -137,7 +137,7 @@ export default function SettingsPage() {
                 </div>
                 <div className="api-section">
                     <h4 className="api-title">eNACH Service API</h4>
-                    <div className="grid md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-2">
                             <Label htmlFor="enach-api-key">API Key</Label>
                             <Input id="enach-api-key" placeholder="Enter your eNACH API Key" type="password" />
@@ -150,7 +150,7 @@ export default function SettingsPage() {
                 </div>
                  <div className="api-section">
                     <h4 className="api-title">AEPS Service API</h4>
-                    <div className="grid md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-2">
                             <Label htmlFor="aeps-api-key">API Key</Label>
                             <Input id="aeps-api-key" placeholder="Enter your AEPS API Key" type="password" />

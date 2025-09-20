@@ -5,8 +5,14 @@
 
 .store-info-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
     gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .store-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 .info-item {
@@ -37,14 +43,26 @@
 }
 
 .col-span-2 {
-    grid-column: span 2 / span 2;
+    grid-column: span 1 / span 1;
+}
+
+@media (min-width: 768px) {
+    .col-span-2 {
+        grid-column: span 2 / span 2;
+    }
 }
 
 .action-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
     gap: 1rem;
     margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+    .action-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 .action-button {
@@ -90,8 +108,14 @@
 
 .social-links-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
     gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .social-links-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 .social-link-card {
@@ -133,13 +157,4 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-}
-
-@media (max-width: 768px) {
-    .store-info-grid, .action-grid, .social-links-grid {
-        grid-template-columns: 1fr;
-    }
-    .col-span-2 {
-        grid-column: span 1 / span 1;
-    }
 }

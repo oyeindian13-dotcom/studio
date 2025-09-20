@@ -140,7 +140,7 @@ export default function PaymentPage() {
                                 <CardHeader>
                                     <CardTitle className="text-lg">Create New Mandate</CardTitle>
                                 </CardHeader>
-                                <CardContent className="grid md:grid-cols-2 gap-4">
+                                <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-2">
                                         <Label htmlFor="customer-name">Customer Name</Label>
                                         <Input id="customer-name" placeholder="Enter customer's full name" />
@@ -209,7 +209,7 @@ export default function PaymentPage() {
                             <CardDescription>Facilitate cash withdrawal and balance enquiry using Aadhaar authentication.</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-6">
-                            <div className="grid md:grid-cols-2 gap-6">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-4">
                                      <div className="space-y-2">
                                         <Label htmlFor="aeps-aadhaar">Customer Aadhaar Number</Label>

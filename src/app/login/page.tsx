@@ -10,7 +10,7 @@ export default function LoginPage() {
   const [resetMethod, setResetMethod] = useState('otp');
   const [loginIdentifier, setLoginIdentifier] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
-  const [loginResponse, setLoginResponse] = useState({ message: '', isSuccess: false, show: false });
+  const [loginResponse, setLoginResponse]_useState({ message: '', isSuccess: false, show: false });
   const [isLoginLoading, setIsLoginLoading] = useState(false);
   
   const router = useRouter();
