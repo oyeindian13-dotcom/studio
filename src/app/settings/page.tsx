@@ -1,14 +1,26 @@
+"use client";
 
-
-import { Phone, Mail, MapPin, Clock, Star, Map, MessageSquare, Instagram, Globe, KeyRound, Save, UserCog, ExternalLink, ShieldCheck } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Star, Map, MessageSquare, Instagram, Globe, KeyRound, Save, UserCog, ExternalLink, ShieldCheck, CreditCard } from 'lucide-react';
 import './settings.css';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { useToast } from '@/hooks/use-toast';
+import { useState } from 'react';
 
 export default function SettingsPage() {
+    const { toast } = useToast();
+    const [upiId, setUpiId] = useState('paidrupees@sbi');
+
+    const handleSaveUpiId = () => {
+        // In a real app, you would save this to a backend/database.
+        toast({
+            title: "UPI ID Saved",
+            description: `The new UPI ID "${upiId}" has been saved.`,
+        });
+    };
   return (
     <div className="container-settings-page space-y-8">
         <Card>
@@ -93,10 +105,23 @@ export default function SettingsPage() {
         
         <Card>
             <CardHeader>
-                <CardTitle className="text-2xl font-headline">API Settings</CardTitle>
-                <CardDescription>Manage third-party API credentials for integrated services.</CardDescription>
+                <CardTitle className="text-2xl font-headline">UPI & Payment Settings</CardTitle>
+                <CardDescription>Manage UPI ID and third-party API credentials.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
+                <div className="api-section">
+                    <h4 className="api-title flex items-center gap-2"><CreditCard /> UPI Settings</h4>
+                     <div className="grid md:grid-cols-2 gap-4 items-end">
+                        <div className="space-y-2">
+                            <Label htmlFor="upi-id">Your UPI ID</Label>
+                            <Input id="upi-id" placeholder="Enter your UPI ID" value={upiId} onChange={(e) => setUpiId(e.target.value)} />
+                        </div>
+                        <Button onClick={handleSaveUpiId}>
+                            <Save className="mr-2" />
+                            Save UPI ID
+                        </Button>
+                    </div>
+                </div>
                 <div className="api-section">
                     <h4 className="api-title">eNACH Service API</h4>
                     <div className="grid md:grid-cols-2 gap-4">

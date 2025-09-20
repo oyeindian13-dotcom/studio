@@ -14,6 +14,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 
 export default function PaymentPage() {
     const [amount, setAmount] = useState('');
+    const [upiId, setUpiId] = useState('paidrupees@sbi'); // Default UPI ID
     const [qrCodeDataUrl, setQrCodeDataUrl] = useState('');
     const [showQr, setShowQr] = useState(false);
     const qrContainerRef = useRef<HTMLDivElement>(null);
@@ -25,7 +26,12 @@ export default function PaymentPage() {
             return;
         }
 
-        const upiString = `upi://pay?pa=paidrupees@sbi&pn=AMAN JEWELLERS&am=${numericAmount}&cu=INR`;
+        if (!upiId) {
+            alert('Please set a UPI ID in settings first.');
+            return;
+        }
+
+        const upiString = `upi://pay?pa=${upiId}&pn=AMAN JEWELLERS&am=${numericAmount}&cu=INR`;
 
         try {
             const dataUrl = await QRCode.toDataURL(upiString, {
@@ -99,7 +105,7 @@ export default function PaymentPage() {
 
                                         <div className="qr-details-upi">
                                             <p><strong>Merchant:</strong> AMAN JEWELLERS</p>
-                                            <p><strong>UPI ID:</strong> paidrupees@sbi</p>
+                                            <p><strong>UPI ID:</strong> {upiId}</p>
                                             <p><strong>Amount:</strong> ₹<span id="displayAmount">{amount}</span></p>
                                         </div>
 
