@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import './login.css';
 import { Gem, Key, User, Mail, Smartphone, Lock, UserCheck, Shield, MessageSquare, Hash } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import SplashScreen from '@/components/splash-screen';
 
 const OTP_RESET_LIMIT = 5;
 
@@ -30,6 +31,7 @@ export default function LoginPage() {
   const [signupHint2, setSignupHint2] = useState('');
   const [signupHint3, setSignupHint3] = useState('');
   const [appTitle, setAppTitle] = useState('Aman Jewellers');
+  const [showSplash, setShowSplash] = useState(true);
 
   // Reset Password states
   const [resetIdentifier, setResetIdentifier] = useState('');
@@ -381,6 +383,10 @@ export default function LoginPage() {
     if (activeForm === 'signup') return 1;
     if (activeForm === 'reset') return 2;
     return 0;
+  }
+
+  if (showSplash) {
+    return <SplashScreen storeName={appTitle} onFinished={() => setShowSplash(false)} />;
   }
 
   return (

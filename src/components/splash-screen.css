@@ -1,0 +1,115 @@
+
+.splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #0c0a09; /* A very dark, near-black color */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    overflow: hidden;
+    perspective: 1000px;
+    animation: fadeInSplashScreen 1s ease-in-out forwards;
+}
+
+@keyframes fadeInSplashScreen {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.splash-content {
+    text-align: center;
+    z-index: 2;
+    animation: popInContent 1.5s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.5s forwards;
+    transform: scale(0);
+}
+
+@keyframes popInContent {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.splash-title {
+    font-size: 2rem;
+    color: #e2e8f0; /* A light gray/blue color */
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+.splash-store-name {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: #ffd700; /* Gold color */
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5), 0 0 20px rgba(255, 215, 0, 0.3);
+    letter-spacing: 3px;
+}
+
+.splash-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.splash-shape {
+    position: absolute;
+    list-style: none;
+    display: block;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 215, 0, 0.15); /* Semi-transparent gold */
+    bottom: -160px;
+    animation: fall 20s infinite linear;
+    border-radius: 50%;
+    transform-style: preserve-3d;
+}
+
+.splash-shape:nth-child(2n) {
+    background-color: rgba(192, 192, 192, 0.15); /* Semi-transparent silver */
+}
+
+.splash-shape:nth-child(1) { left: 10%; animation-duration: 13s; animation-delay: 0s; }
+.splash-shape:nth-child(2) { left: 20%; animation-duration: 15s; animation-delay: 2s; width: 20px; height: 20px; }
+.splash-shape:nth-child(3) { left: 25%; animation-duration: 18s; animation-delay: 1s; }
+.splash-shape:nth-child(4) { left: 30%; animation-duration: 22s; animation-delay: 4s; width: 60px; height: 60px; }
+.splash-shape:nth-child(5) { left: 40%; animation-duration: 12s; animation-delay: 3s; }
+.splash-shape:nth-child(6) { left: 50%; animation-duration: 16s; animation-delay: 5s; width: 30px; height: 30px; }
+.splash-shape:nth-child(7) { left: 55%; animation-duration: 19s; animation-delay: 2s; }
+.splash-shape:nth-child(8) { left: 65%; animation-duration: 14s; animation-delay: 6s; width: 50px; height: 50px; }
+.splash-shape:nth-child(9) { left: 75%; animation-duration: 17s; animation-delay: 4s; }
+.splash-shape:nth-child(10) { left: 85%; animation-duration: 20s; animation-delay: 8s; width: 25px; height: 25px; }
+.splash-shape:nth-child(11) { left: 5%; animation-duration: 16s; animation-delay: 7s; }
+.splash-shape:nth-child(12) { left: 15%; animation-duration: 19s; animation-delay: 9s; width: 35px; height: 35px; }
+.splash-shape:nth-child(13) { left: 35%; animation-duration: 21s; animation-delay: 11s; }
+.splash-shape:nth-child(14) { left: 45%; animation-duration: 13s; animation-delay: 10s; width: 55px; height: 55px; }
+.splash-shape:nth-child(15) { left: 60%; animation-duration: 18s; animation-delay: 12s; }
+.splash-shape:nth-child(16) { left: 70%; animation-duration: 15s; animation-delay: 14s; width: 45px; height: 45px; }
+.splash-shape:nth-child(17) { left: 80%; animation-duration: 20s; animation-delay: 13s; }
+.splash-shape:nth-child(18) { left: 90%; animation-duration: 12s; animation-delay: 15s; width: 20px; height: 20px; }
+.splash-shape:nth-child(19) { left: 95%; animation-duration: 22s; animation-delay: 16s; }
+.splash-shape:nth-child(20) { left: 58%; animation-duration: 17s; animation-delay: 18s; }
+
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-120vh) rotateX(360deg) rotateY(360deg) rotateZ(180deg);
+        opacity: 0;
+    }
+}
