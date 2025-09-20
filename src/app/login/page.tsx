@@ -82,10 +82,15 @@ export default function LoginPage() {
             <div className="form-group">
               <InputWithIcon icon={<User />} type="text" placeholder="Full Name" />
             </div>
+             {signupRole === 'Customer' && (
+                <div className="form-group">
+                    <InputWithIcon icon={<Smartphone />} type="tel" placeholder="Mobile Number" />
+                </div>
+            )}
             <div className="form-group">
               <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" />
             </div>
-             {signupRole === 'Agent' && (
+             {(signupRole === 'Agent') && (
               <div className="form-group admin-code-group">
                 <InputWithIcon icon={<Shield />} type="password" placeholder="Admin Authorization Code" value={signupAdminCode} onChange={(e) => setSignupAdminCode(e.target.value)} />
               </div>
