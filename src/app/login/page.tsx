@@ -3,16 +3,22 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import './login.css';
-import { Gem, Eye, Key, User, Mail, Smartphone, Lock, UserCheck } from 'lucide-react';
+import { Gem, Eye, Key, User, Mail, Smartphone, Lock, UserCheck, ShieldKey } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function LoginPage() {
   const [activeForm, setActiveForm] = useState('login');
+  
+  // Login states
   const [loginIdentifier, setLoginIdentifier] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [loginRole, setLoginRole] = useState('Customer');
   const [loginResponse, setLoginResponse] = useState({ message: '', isSuccess: false, show: false });
   const [isLoginLoading, setIsLoginLoading] = useState(false);
+
+  // Signup states
+  const [signupRole, setSignupRole] = useState('Customer');
+  const [signupAdminCode, setSignupAdminCode] = useState('');
   
   const router = useRouter();
 
@@ -44,15 +50,32 @@ export default function LoginPage() {
         return (
           <div className="auth-form">
             <h2>Create New Account</h2>
+             <div className="form-group">
+                <div className="input-with-icon">
+                    <span className="input-icon"><UserCheck /></span>
+                    <Select value={signupRole} onValueChange={setSignupRole}>
+                        <SelectTrigger className="pl-11">
+                            <SelectValue placeholder="Select your role" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="Customer">Customer</SelectItem>
+                            <SelectItem value="Agent">Agent</SelectItem>
+                            <SelectItem value="Admin" disabled>Admin</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+            </div>
             <div className="form-group">
               <InputWithIcon icon={<User />} type="text" placeholder="Full Name" />
             </div>
             <div className="form-group">
-              <InputWithIcon icon={<Smartphone />} type="text" placeholder="Mobile Number" />
-            </div>
-            <div className="form-group">
               <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" />
             </div>
+             {signupRole === 'Agent' && (
+              <div className="form-group admin-code-group">
+                <InputWithIcon icon={<ShieldKey />} type="password" placeholder="Admin Authorization Code" value={signupAdminCode} onChange={(e) => setSignupAdminCode(e.target.value)} />
+              </div>
+            )}
             <div className="form-group">
               <PasswordInput placeholder="Create Password" />
             </div>
