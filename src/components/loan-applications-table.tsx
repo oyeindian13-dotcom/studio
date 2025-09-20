@@ -37,21 +37,25 @@ const darkStatusStyles: { [key: string]: string } = {
   };
 
 export default function LoanApplicationsTable({ loans, userRole }: { loans: Loan[], userRole: 'lender' | 'customer' }) {
+  const isLender = userRole === 'lender';
+
   return (
     <Card>
-      <CardHeader>
+     {!isLender && (
+       <CardHeader>
         <CardTitle className="font-headline">
-          {userRole === 'lender' ? 'Recent Applications' : 'Your Loan History'}
+          {isLender ? 'Recent Applications' : 'Your Loan History'}
         </CardTitle>
         <CardDescription>
-          {userRole === 'lender' ? 'A list of recent gold loan applications.' : 'Here is the history of your loan applications.'}
+          {isLender ? 'A list of recent gold loan applications.' : 'Here is the history of your loan applications.'}
         </CardDescription>
       </CardHeader>
-      <CardContent>
+     )}
+      <CardContent className={cn(!isLender && "p-6 pt-0")}>
         <Table>
           <TableHeader>
             <TableRow>
-              {userRole === 'lender' && <TableHead>Applicant</TableHead>}
+              {isLender && <TableHead>Applicant</TableHead>}
               <TableHead>Loan Amount</TableHead>
               <TableHead>Collateral Value</TableHead>
               <TableHead>Status</TableHead>
@@ -64,7 +68,7 @@ export default function LoanApplicationsTable({ loans, userRole }: { loans: Loan
           <TableBody>
             {loans.map((loan) => (
               <TableRow key={loan.id}>
-                {userRole === 'lender' && <TableCell className="font-medium">{loan.applicantName}</TableCell>}
+                {isLender && <TableCell className="font-medium">{loan.applicantName}</TableCell>}
                 <TableCell>
                   {new Intl.NumberFormat('en-US', {
                     style: 'currency',
@@ -94,7 +98,7 @@ export default function LoanApplicationsTable({ loans, userRole }: { loans: Loan
                     <DropdownMenuContent align="end">
                       <DropdownMenuLabel>Actions</DropdownMenuLabel>
                       <DropdownMenuItem>View</DropdownMenuItem>
-                      {userRole === 'lender' && (
+                      {isLender && (
                         <>
                           <DropdownMenuItem>Edit</DropdownMenuItem>
                           <DropdownMenuItem>Approve</DropdownMenuItem>
