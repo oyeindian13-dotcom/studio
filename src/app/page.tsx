@@ -1,22 +1,28 @@
-import DashboardClient from "@/components/dashboard-client";
-import { loans } from "@/lib/data";
-
-// This is a placeholder for a real auth check.
-// In a real app, you'd get the user from a session or token.
-const getCurrentUser = () => {
-  // To test different roles, change this value to 'customer' or 'lender'
-  // For a customer, you can also specify their name to filter loans.
-  return { role: 'lender', name: 'Lender' };
-  // return { role: 'customer', name: 'Alice Johnson' };
-};
-
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Gem } from "lucide-react";
 
 export default function DashboardPage() {
-  const user = getCurrentUser();
-
-  const userLoans = user.role === 'customer'
-    ? loans.filter(loan => loan.applicantName === user.name)
-    : loans;
-
-  return <DashboardClient loans={userLoans} userRole={user.role} />;
+  return (
+    <div className="space-y-6">
+       <div className="flex items-center justify-between">
+        <h1 className="text-3xl font-headline font-bold">
+          Welcome to Aman Jewellers
+        </h1>
+      </div>
+      <Card className="max-w-2xl">
+        <CardHeader className="flex flex-row items-center gap-4">
+          <Gem className="w-12 h-12 text-primary" />
+          <div>
+            <CardTitle className="font-headline text-2xl">Jewellery Management Suite</CardTitle>
+            <CardDescription>
+              Use the sidebar to navigate to different modules like Billing, Inventory, and LoanBook.
+            </CardDescription>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <p>This is your central hub for managing all aspects of your jewellery business. Select a module from the left to get started.</p>
+        </CardContent>
+      </Card>
+    </div>
+  );
 }
