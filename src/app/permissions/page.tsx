@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Save, ShieldCheck } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
-const roles = ['Admin', 'Manager', 'Employee'];
+const roles = ['Admin', 'Manager', 'Employee', 'Customer'];
 const permissions = [
   { id: 'viewDashboard', label: 'View Dashboard' },
   { id: 'manageBilling', label: 'Manage Billing' },
@@ -50,6 +50,17 @@ const initialPermissionsState = {
     manageInventory: false,
     manageLoans: false,
     manageKhata: true,
+    viewReports: false,
+    managePayments: true,
+    manageSettings: false,
+    managePermissions: false,
+  },
+  Customer: {
+    viewDashboard: true,
+    manageBilling: false,
+    manageInventory: false,
+    manageLoans: false,
+    manageKhata: false,
     viewReports: false,
     managePayments: true,
     manageSettings: false,
