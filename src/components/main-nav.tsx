@@ -7,7 +7,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
-import { LayoutDashboard, Receipt, Boxes, BookCopy, BookUser, BarChart2, Settings, QrCode, Calculator, FileQuestion } from 'lucide-react';
+import { LayoutDashboard, Receipt, Boxes, BookCopy, BookUser, BarChart2, Settings, QrCode, Calculator, FileQuestion, Building } from 'lucide-react';
 import Link from 'next/link';
 
 const menuItems = [
@@ -58,8 +58,8 @@ const menuItems = [
   },
   {
     href: '/settings',
-    label: 'Settings',
-    icon: Settings,
+    label: 'Store Info',
+    icon: Building,
   },
 ];
 
