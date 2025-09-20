@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, ChangeEvent } from 'react';
 import './agreement.css';
-import { CloudUpload, Paperclip, Print, Send } from 'lucide-react';
+import { CloudUpload, Paperclip, Printer, Send } from 'lucide-react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 
@@ -344,7 +344,7 @@ export default function AgreementPage() {
                     <Send /> Submit Application
                 </Button>
                 <Button variant="secondary" onClick={() => window.print()}>
-                    <Print /> Print Form
+                    <Printer /> Print Form
                 </Button>
             </div>
         </div>
