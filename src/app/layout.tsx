@@ -4,10 +4,11 @@ import { SidebarProvider, Sidebar, SidebarInset, SidebarTrigger, SidebarHeader }
 import { MainNav } from '@/components/main-nav';
 import { Toaster } from '@/components/ui/toaster';
 import { Button } from '@/components/ui/button';
-import { Landmark, UserCircle } from 'lucide-react';
+import { Landmark, LogOut, UserCircle } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'GoldenSafe',
@@ -20,6 +21,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const userAvatar = PlaceHolderImages.find(p => p.id === 'user-avatar');
+  // This is a placeholder for a real auth context.
+  // In a real app, you would get this from a context provider.
+  const user = { role: 'lender', name: 'Lender' };
+
   return (
     <html lang="en" className="dark">
       <head>
@@ -45,7 +50,8 @@ export default function RootLayout({
               <div className="md:hidden">
                 <SidebarTrigger />
               </div>
-              <div className="flex flex-1 items-center justify-end">
+              <div className="flex flex-1 items-center justify-end gap-4">
+                <span className="text-sm text-muted-foreground">Welcome, {user.name} ({user.role})</span>
                 <Avatar>
                   {userAvatar && (
                     <Image
@@ -60,6 +66,12 @@ export default function RootLayout({
                     <UserCircle />
                   </AvatarFallback>
                 </Avatar>
+                <Button asChild variant="ghost" size="icon">
+                  <Link href="/login">
+                    <LogOut className="h-5 w-5" />
+                    <span className="sr-only">Logout</span>
+                  </Link>
+                </Button>
               </div>
             </header>
             <main className="flex-1 overflow-auto p-4 sm:p-6">{children}</main>

@@ -36,20 +36,22 @@ const darkStatusStyles: { [key: string]: string } = {
     Overdue: 'dark:bg-orange-900/50 dark:text-orange-300 dark:border-orange-800/60 dark:hover:bg-orange-900/50',
   };
 
-export default function LoanApplicationsTable({ loans }: { loans: Loan[] }) {
+export default function LoanApplicationsTable({ loans, userRole }: { loans: Loan[], userRole: 'lender' | 'customer' }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-headline">Recent Applications</CardTitle>
+        <CardTitle className="font-headline">
+          {userRole === 'lender' ? 'Recent Applications' : 'Your Loan History'}
+        </CardTitle>
         <CardDescription>
-          A list of recent gold loan applications.
+          {userRole === 'lender' ? 'A list of recent gold loan applications.' : 'Here is the history of your loan applications.'}
         </CardDescription>
       </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Applicant</TableHead>
+              {userRole === 'lender' && <TableHead>Applicant</TableHead>}
               <TableHead>Loan Amount</TableHead>
               <TableHead>Collateral Value</TableHead>
               <TableHead>Status</TableHead>
@@ -62,7 +64,7 @@ export default function LoanApplicationsTable({ loans }: { loans: Loan[] }) {
           <TableBody>
             {loans.map((loan) => (
               <TableRow key={loan.id}>
-                <TableCell className="font-medium">{loan.applicantName}</TableCell>
+                {userRole === 'lender' && <TableCell className="font-medium">{loan.applicantName}</TableCell>}
                 <TableCell>
                   {new Intl.NumberFormat('en-US', {
                     style: 'currency',
@@ -92,11 +94,15 @@ export default function LoanApplicationsTable({ loans }: { loans: Loan[] }) {
                     <DropdownMenuContent align="end">
                       <DropdownMenuLabel>Actions</DropdownMenuLabel>
                       <DropdownMenuItem>View</DropdownMenuItem>
-                      <DropdownMenuItem>Edit</DropdownMenuItem>
-                      <DropdownMenuItem>Approve</DropdownMenuItem>
-                      <DropdownMenuItem className="text-destructive focus:text-destructive">
-                        Reject
-                      </DropdownMenuItem>
+                      {userRole === 'lender' && (
+                        <>
+                          <DropdownMenuItem>Edit</DropdownMenuItem>
+                          <DropdownMenuItem>Approve</DropdownMenuItem>
+                          <DropdownMenuItem className="text-destructive focus:text-destructive">
+                            Reject
+                          </DropdownMenuItem>
+                        </>
+                      )}
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>
