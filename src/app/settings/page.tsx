@@ -1,11 +1,12 @@
 
 
-import { Phone, Mail, MapPin, Clock, Star, Map, MessageSquare, Instagram, Globe, KeyRound, Save } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Star, Map, MessageSquare, Instagram, Globe, KeyRound, Save, UserCog, ExternalLink, ShieldCheck } from 'lucide-react';
 import './settings.css';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export default function SettingsPage() {
   return (
@@ -71,6 +72,22 @@ export default function SettingsPage() {
                         <span>Website</span>
                     </a>
                 </div>
+            </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle className="text-2xl font-headline">Permission Management</CardTitle>
+                <CardDescription>Control user roles and what they can access.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-col items-center text-center">
+                 <ShieldCheck className="w-16 h-16 text-primary mb-4" />
+                <p className="mb-4 text-muted-foreground">Define roles and manage permissions for your staff to ensure secure access to your application features.</p>
+                <Button asChild>
+                    <Link href="/permissions">
+                       Manage Permissions <ExternalLink className="ml-2 h-4 w-4" />
+                    </Link>
+                </Button>
             </CardContent>
         </Card>
         

@@ -7,7 +7,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
-import { LayoutDashboard, Receipt, Boxes, BookCopy, BookUser, BarChart2, Settings, CreditCard, Calculator, FileQuestion, Building } from 'lucide-react';
+import { LayoutDashboard, Receipt, Boxes, BookCopy, BookUser, BarChart2, Settings, CreditCard, Calculator, FileQuestion, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 
 const menuItems = [
@@ -51,11 +51,21 @@ const menuItems = [
     label: 'Payments',
     icon: CreditCard,
   },
+    {
+    href: '/verify',
+    label: 'Verify Document',
+    icon: FileQuestion,
+  },
   {
     href: '/settings',
-    label: 'Store Info',
-    icon: Building,
+    label: 'Settings',
+    icon: Settings,
   },
+  {
+    href: '/permissions',
+    label: 'Permissions',
+    icon: ShieldCheck,
+  }
 ];
 
 export function MainNav() {
