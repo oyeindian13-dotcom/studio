@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import QRCode from 'qrcode';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -17,7 +18,18 @@ export default function PaymentPage() {
     const [upiId, setUpiId] = useState('paidrupees@sbi'); // Default UPI ID
     const [qrCodeDataUrl, setQrCodeDataUrl] = useState('');
     const [showQr, setShowQr] = useState(false);
+    const [appTitle, setAppTitle] = useState('Aman Jewellers');
+    const [accountName, setAccountName] = useState('AMAN JEWELLERS');
     const qrContainerRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const storedTitle = localStorage.getItem('appTitle');
+        if (storedTitle) {
+            setAppTitle(storedTitle);
+            setAccountName(storedTitle.toUpperCase());
+        }
+        // In a real app, UPI ID would also be fetched from settings/localStorage
+    }, []);
 
     const generateQRCode = async () => {
         const numericAmount = parseFloat(amount);
@@ -31,7 +43,7 @@ export default function PaymentPage() {
             return;
         }
 
-        const upiString = `upi://pay?pa=${upiId}&pn=AMAN JEWELLERS&am=${numericAmount}&cu=INR`;
+        const upiString = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(appTitle)}&am=${numericAmount}&cu=INR`;
 
         try {
             const dataUrl = await QRCode.toDataURL(upiString, {
@@ -104,7 +116,7 @@ export default function PaymentPage() {
                                         </div>
 
                                         <div className="qr-details-upi">
-                                            <p><strong>Merchant:</strong> AMAN JEWELLERS</p>
+                                            <p><strong>Merchant:</strong> {appTitle.toUpperCase()}</p>
                                             <p><strong>UPI ID:</strong> {upiId}</p>
                                             <p><strong>Amount:</strong> ₹ <span id="displayAmount">{amount}</span></p>
                                         </div>
@@ -273,7 +285,7 @@ export default function PaymentPage() {
                     </div>
                      <div className="bank-info-grid">
                         <div className="bank-info-item"><strong>Bank Name:</strong> <span>STATE BANK OF INDIA</span></div>
-                        <div className="bank-info-item"><strong>Account Name:</strong> <span>AMAN JEWELLERS</span></div>
+                        <div className="bank-info-item"><strong>Account Name:</strong> <span>{accountName}</span></div>
                         <div className="bank-info-item"><strong>Account No:</strong> <span>44102705816</span></div>
                         <div className="bank-info-item"><strong>IFSC Code:</strong> <span>SBINO002576</span></div>
                         <div className="bank-info-item col-span-2"><strong>Branch:</strong> <span>MANUARI BAZAR</span></div>

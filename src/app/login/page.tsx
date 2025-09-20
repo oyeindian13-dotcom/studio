@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import './login.css';
 import { Gem, Key, User, Mail, Smartphone, Lock, UserCheck, Shield } from 'lucide-react';
@@ -10,7 +11,7 @@ export default function LoginPage() {
   const [activeForm, setActiveForm] = useState('login');
   
   // Login states
-  const [loginIdentifier, setLoginIdentifier] = useState('');
+  const [loginIdentifier, setLoginIdentifier] useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [loginRole, setLoginRole] = useState('Customer');
   const [loginResponse, setLoginResponse] = useState({ message: '', isSuccess: false, show: false });
@@ -26,8 +27,16 @@ export default function LoginPage() {
   const [signupHint1, setSignupHint1] = useState('');
   const [signupHint2, setSignupHint2] = useState('');
   const [signupHint3, setSignupHint3] = useState('');
+  const [appTitle, setAppTitle] = useState('Aman Jewellers');
   
   const router = useRouter();
+
+  useEffect(() => {
+    const storedTitle = localStorage.getItem('appTitle');
+    if (storedTitle) {
+      setAppTitle(storedTitle);
+    }
+  }, []);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -98,7 +107,7 @@ export default function LoginPage() {
                 </div>
             </div>
             
-            {(signupRole === 'Admin' || signupRole === 'Customer') && (
+            {(signupRole === 'Customer') && (
               <>
                 <div className="form-group">
                     <InputWithIcon icon={<User />} type="text" placeholder="Full Name" value={signupFullName} onChange={e => setSignupFullName(e.target.value)} />
@@ -106,20 +115,30 @@ export default function LoginPage() {
                 <div className="form-group">
                     <InputWithIcon icon={<Smartphone />} type="tel" placeholder="Mobile Number" value={signupMobile} onChange={e => setSignupMobile(e.target.value)} />
                 </div>
+                 <div className="form-group">
+                    <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
+                </div>
+                <div className="form-group">
+                    <InputWithIcon icon={<Lock />} type="password" placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
+                </div>
               </>
             )}
             
-            <div className="form-group">
-                <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
-            </div>
-
              {(signupRole === 'Agent') && (
-              <div className="form-group admin-code-group">
-                <InputWithIcon icon={<Shield />} type="password" placeholder="Admin Authorization Code" value={signupAdminCode} onChange={(e) => setSignupAdminCode(e.target.value)} />
-              </div>
+                <>
+                <div className="form-group">
+                    <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
+                </div>
+                <div className="form-group admin-code-group">
+                    <InputWithIcon icon={<Shield />} type="password" placeholder="Admin Authorization Code" value={signupAdminCode} onChange={(e) => setSignupAdminCode(e.target.value)} />
+                </div>
+                <div className="form-group">
+                    <InputWithIcon icon={<Lock />} type="password" placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
+                </div>
+                </>
             )}
             
-            {signupRole === 'Admin' ? (
+            {signupRole === 'Admin' && (
                  <>
                     <div className="form-group">
                         <InputWithIcon icon={<User />} type="text" placeholder="Full Name" value={signupFullName} onChange={e => setSignupFullName(e.target.value)} />
@@ -153,16 +172,6 @@ export default function LoginPage() {
                         </div>
                     </div>
                  </>
-            ) : signupRole === 'Customer' ? (
-                <>
-                  <div className="form-group">
-                      <InputWithIcon icon={<Lock />} type="password" placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
-                  </div>
-                </>
-            ) : (
-                <div className="form-group">
-                    <InputWithIcon icon={<Lock />} type="password" placeholder="Create Password" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
-                </div>
             )}
 
             <button>Create Account</button>
@@ -246,7 +255,7 @@ export default function LoginPage() {
     <div className="auth-body">
       <div className="auth-container">
         <div className="brand-header">
-            <h1 className="brand-name"><Gem className="inline-block" /> AMAN JEWELLERS</h1>
+            <h1 className="brand-name"><Gem className="inline-block" /> {appTitle}</h1>
             <p className="brand-subtitle">PRAYAGRAJ</p>
         </div>
         <div className="form-slider-wrapper" style={{ transform: `translateX(-${getSlideIndex() * (100/3)}%)` }}>

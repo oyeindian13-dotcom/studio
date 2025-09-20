@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, useEffect } from 'react';
@@ -14,6 +15,7 @@ export default function GoldCalculatorPage() {
     const [chargeType, setChargeType] = useState("percentage");
     const [chargeValue, setChargeValue] = useState("10");
     const [gst, setGst] = useState("3");
+    const [appTitle, setAppTitle] = useState('Aman Jewellers');
     
     const [result, setResult] = useState({
         pureGoldValue: 0,
@@ -21,6 +23,13 @@ export default function GoldCalculatorPage() {
         gstAmount: 0,
         finalAmount: 0,
     });
+
+    useEffect(() => {
+        const storedTitle = localStorage.getItem('appTitle');
+        if (storedTitle) {
+            setAppTitle(storedTitle);
+        }
+    }, []);
 
     const calculateGold = () => {
         const numPurity = parseFloat(purity) || 0;
@@ -57,7 +66,7 @@ export default function GoldCalculatorPage() {
     return (
         <div className="calculator-container">
             <div className="calculator-header">
-                <h1><CalculatorIcon /> AMAN JEWELLERS GOLD CALCULATOR</h1>
+                <h1><CalculatorIcon /> {appTitle.toUpperCase()} GOLD CALCULATOR</h1>
                 <p>CALCULATE THE VALUE OF YOUR GOLD WITH PRECISION</p>
             </div>
             
@@ -145,9 +154,6 @@ export default function GoldCalculatorPage() {
                 </div>
             </div>
             
-            <div className="calculator-footer">
-                <p>ALL CALCULATIONS ARE APPROXIMATE.</p>
-            </div>
         </div>
     );
 }

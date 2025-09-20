@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Phone, Mail, MapPin, Clock, Star, Map, MessageSquare, Instagram, Globe, KeyRound, Save, UserCog, ExternalLink, ShieldCheck, CreditCard, Gem, Server, Palette, Users } from 'lucide-react';
@@ -8,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 // Helper to convert HEX to HSL string
 const hexToHslString = (hex: string): string => {
@@ -57,6 +58,44 @@ export default function SettingsPage() {
     const [primaryColor, setPrimaryColor] = useState("#1A237E");
     const [accentColor, setAccentColor] = useState("#FFD700");
     const [backgroundColor, setBackgroundColor] = useState("#E6F0FF");
+
+    // State for store info
+    const [appTitle, setAppTitle] = useState('Aman Jewellers');
+    const [contactNumbers, setContactNumbers] useState('+91-8858874858, 9336785250');
+    const [emailAddress, setEmailAddress] = useState('info@amansonar.in');
+    const [address, setAddress] = useState('Dhoomanganj, Prayagraj, Uttar Pradesh 211011');
+    const [openHours, setOpenHours] = useState('Every day 10:00 AM to 7:00 PM');
+
+    useEffect(() => {
+        const storedTitle = localStorage.getItem('appTitle');
+        if (storedTitle) setAppTitle(storedTitle);
+
+        const storedContacts = localStorage.getItem('store_contactNumbers');
+        if (storedContacts) setContactNumbers(storedContacts);
+
+        const storedEmail = localStorage.getItem('store_emailAddress');
+        if (storedEmail) setEmailAddress(storedEmail);
+
+        const storedAddress = localStorage.getItem('store_address');
+        if (storedAddress) setAddress(storedAddress);
+
+        const storedHours = localStorage.getItem('store_openHours');
+        if (storedHours) setOpenHours(storedHours);
+    }, []);
+
+    const handleSaveStoreInfo = () => {
+        localStorage.setItem('appTitle', appTitle);
+        localStorage.setItem('store_contactNumbers', contactNumbers);
+        localStorage.setItem('store_emailAddress', emailAddress);
+        localStorage.setItem('store_address', address);
+        localStorage.setItem('store_openHours', openHours);
+        toast({
+            title: "Store Info Saved",
+            description: "Your store information has been updated.",
+        });
+        // Force a reload to update title everywhere
+        window.location.reload();
+    };
 
     const handleSaveUpiId = () => {
         // In a real app, you would save this to a backend/database.
@@ -159,38 +198,39 @@ export default function SettingsPage() {
                 <CardTitle className="text-2xl font-headline">Store Information</CardTitle>
                 <CardDescription>Manage your business contact and location details.</CardDescription>
             </CardHeader>
-            <CardContent>
-                <div className="store-info-grid">
-                    <div className="info-item">
-                        <Phone />
-                        <div>
-                            <h4>Contact Numbers</h4>
-                            <p>+91-8858874858, 9336785250</p>
-                        </div>
-                    </div>
-                    <div className="info-item">
-                        <Mail />
-                        <div>
-                            <h4>Email Address</h4>
-                            <p>info@amansonar.in</p>
-                        </div>
-                    </div>
-                     <div className="info-item col-span-2">
-                        <MapPin />
-                        <div>
-                            <h4>Address</h4>
-                            <p>Dhoomanganj, Prayagraj, Uttar Pradesh 211011</p>
-                        </div>
-                    </div>
-                    <div className="info-item col-span-2">
-                        <Clock />
-                        <div>
-                            <h4>Open Hours</h4>
-                            <p>Every day 10:00 AM to 7:00 PM</p>
-                        </div>
-                    </div>
+            <CardContent className="space-y-4">
+                <div className="space-y-2">
+                    <Label htmlFor="appTitle">App Title</Label>
+                    <Input id="appTitle" value={appTitle} onChange={(e) => setAppTitle(e.target.value)} />
                 </div>
+                <div className="space-y-2">
+                    <Label htmlFor="contactNumbers">Contact Numbers</Label>
+                    <Input id="contactNumbers" value={contactNumbers} onChange={(e) => setContactNumbers(e.target.value)} />
+                </div>
+                 <div className="space-y-2">
+                    <Label htmlFor="emailAddress">Email Address</Label>
+                    <Input id="emailAddress" type="email" value={emailAddress} onChange={(e) => setEmailAddress(e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="address">Address</Label>
+                    <Input id="address" value={address} onChange={(e) => setAddress(e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="openHours">Open Hours</Label>
+                    <Input id="openHours" value={openHours} onChange={(e) => setOpenHours(e.target.value)} />
+                </div>
+                <div className="flex justify-end pt-4">
+                     <Button onClick={handleSaveStoreInfo}><Save className="mr-2"/>Save Store Info</Button>
+                </div>
+            </CardContent>
+        </Card>
 
+        <Card>
+            <CardHeader>
+                <CardTitle className="text-2xl font-headline">Social &amp; Web Links</CardTitle>
+                <CardDescription>Manage external links for your customers.</CardDescription>
+            </CardHeader>
+            <CardContent>
                 <div className="action-grid">
                     <a href="https://g.page/r/CZJtUHZ48aROEAE/review" className="action-button review-button" target="_blank" rel="noopener noreferrer">
                         <Star /> Leave a Google Review
@@ -338,7 +378,7 @@ export default function SettingsPage() {
                 </div>
                  <div className="api-section">
                     <h4 className="api-title flex items-center gap-2"><KeyRound /> DigiLocker API</h4>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2">
                         <div className="space-y-2">
                             <Label htmlFor="digilocker-client-id">Client ID</Label>
                             <Input id="digilocker-client-id" placeholder="Enter your DigiLocker Client ID" type="password" />

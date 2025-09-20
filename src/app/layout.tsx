@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { Metadata } from 'next';
@@ -21,6 +22,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
   const userAvatar = PlaceHolderImages.find(p => p.id === 'user-avatar');
   const router = useRouter();
   const [user, setUser] = useState({ role: 'Customer', name: 'Customer' });
+  const [appTitle, setAppTitle] = useState('Aman Jewellers');
 
   useEffect(() => {
     const storedRole = localStorage.getItem('userRole');
@@ -29,6 +31,12 @@ function AppLayout({ children }: { children: React.ReactNode }) {
     } else {
       // If no role, redirect to login
       router.push('/login');
+    }
+    
+    const storedTitle = localStorage.getItem('appTitle');
+    if (storedTitle) {
+      setAppTitle(storedTitle);
+      document.title = storedTitle;
     }
   }, [router]);
 
@@ -46,7 +54,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
             <div className="p-2 rounded-lg bg-accent">
               <Gem className="text-accent-foreground" />
             </div>
-            <h1 className="text-2xl font-headline font-semibold text-sidebar-primary">Aman Jewellers</h1>
+            <h1 className="text-2xl font-headline font-semibold text-sidebar-primary">{appTitle}</h1>
           </div>
         </SidebarHeader>
         <MainNav userRole={user.role} />
@@ -99,12 +107,20 @@ export default function RootLayout({
   };
   
   const pathname = usePathname();
+  const [appTitle, setAppTitle] = useState('Aman Jewellers');
+  
+   useEffect(() => {
+    const storedTitle = localStorage.getItem('appTitle');
+    if (storedTitle) {
+      setAppTitle(storedTitle);
+    }
+  }, []);
 
   if (pathname === '/login') {
     return (
       <html lang="en" className="dark">
         <head>
-          <title>Login - Aman Jewellers</title>
+          <title>Login - {appTitle}</title>
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
           <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
@@ -120,7 +136,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
-        <title>{String(metadata.title)}</title>
+        <title>{appTitle}</title>
         <meta name="description" content={String(metadata.description)} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

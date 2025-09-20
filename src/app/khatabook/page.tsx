@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -13,8 +14,15 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 export default function KhatabookPage() {
   const [customers, setCustomers] = useState<Customer[]>(initialCustomers);
   const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
-
+  const [appTitle, setAppTitle] = useState('Aman Jewellers');
   const userAvatar = PlaceHolderImages.find(p => p.id === 'user-avatar');
+
+  useEffect(() => {
+    const storedTitle = localStorage.getItem('appTitle');
+    if (storedTitle) {
+      setAppTitle(storedTitle);
+    }
+  }, []);
 
   const handleSelectCustomer = (customer: Customer) => {
     setSelectedCustomer(customer);
@@ -52,7 +60,7 @@ export default function KhatabookPage() {
             </style>
             </head>
             <body>
-                <h1>Aman Jewellers</h1>
+                <h1>${appTitle}</h1>
                 <h2>Transaction Statement for ${selectedCustomer.name}</h2>
                 <p><strong>Contact:</strong> ${selectedCustomer.phone}</p>
                 <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
@@ -92,7 +100,7 @@ export default function KhatabookPage() {
     const transactions = getCustomerTransactions();
     const balance = getCustomerBalance();
     
-    let message = `*Transaction Statement for ${selectedCustomer.name} from Aman Jewellers*\n\n`;
+    let message = `*Transaction Statement for ${selectedCustomer.name} from ${appTitle}*\n\n`;
     transactions.forEach(t => {
       const sign = t.type === 'credit' ? '+' : '-';
       message += `${t.date}: ${t.description} -> *${sign}Rs ${t.amount.toFixed(2)}*\n`;

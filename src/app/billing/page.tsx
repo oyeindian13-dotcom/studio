@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
@@ -42,10 +43,18 @@ export default function BillingPage() {
     const [customerAddress, setCustomerAddress] = useState('');
     const [itemDescription, setItemDescription] = useState('');
     const [billItems, setBillItems] = useState<BillItem[]>([]);
+    const [appTitle, setAppTitle] = useState('Aman Jewellers');
 
     // Camera State
     const [productImage, setProductImage] = useState<string | null>(null);
     const productImageInputRef = useRef<HTMLInputElement>(null);
+
+    useEffect(() => {
+        const storedTitle = localStorage.getItem('appTitle');
+        if (storedTitle) {
+            setAppTitle(storedTitle);
+        }
+    }, []);
 
     const calculateJewelry = () => {
         const weightNum = parseFloat(goldWeight) || 0;
@@ -152,7 +161,7 @@ export default function BillingPage() {
         printWindow.document.write(`
             <html>
             <head>
-                <title>Aman Jewellers - Bill</title>
+                <title>${appTitle} - Bill</title>
                 <style>
                     body { font-family: 'Segoe UI', sans-serif; padding: 20px; }
                     .header { text-align: center; margin-bottom: 20px; }
@@ -168,7 +177,7 @@ export default function BillingPage() {
             </head>
             <body>
                 <div class="header">
-                    <div class="logo">AMAN JEWELLERS</div>
+                    <div class="logo">${appTitle.toUpperCase()}</div>
                     <div class="gst-number">GSTIN: 09IKZPS3243C1ZI</div>
                     <div>GST Bill</div>
                 </div>
@@ -209,7 +218,7 @@ export default function BillingPage() {
                 </div>
                 <div class="thank-you">
                     Thank you for your business!<br>
-                    Visit us again at Aman Jewellers
+                    Visit us again at ${appTitle}
                 </div>
             </body>
             </html>
@@ -223,7 +232,7 @@ export default function BillingPage() {
         <div className="container-billing">
             <header className="header-billing">
                 <div className="gst-number">GSTIN: 09IKZPS3243C1ZI</div>
-                <div className="logo">AMAN JEWELLERS</div>
+                <div className="logo">{appTitle.toUpperCase()}</div>
                 <div className="subtitle">GST Billing Application with Product Image Capture</div>
             </header>
             

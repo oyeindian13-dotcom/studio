@@ -1,16 +1,28 @@
+
+"use client";
+
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Gem, Coins } from "lucide-react";
+import { useState, useEffect } from "react";
 
 export default function DashboardPage() {
   // Placeholder values - in a real app, these would come from an API
   const liveGoldRate = 0;
   const liveSilverRate = 0;
+  const [appTitle, setAppTitle] = useState('Aman Jewellers');
+
+  useEffect(() => {
+    const storedTitle = localStorage.getItem('appTitle');
+    if (storedTitle) {
+      setAppTitle(storedTitle);
+    }
+  }, []);
 
   return (
     <div className="space-y-6">
        <div className="flex items-center justify-between">
         <h1 className="text-3xl font-headline font-bold">
-          Welcome to Aman Jewellers
+          Welcome to {appTitle}
         </h1>
       </div>
 
