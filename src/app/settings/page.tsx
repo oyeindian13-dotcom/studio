@@ -77,7 +77,7 @@ export default function SettingsPage() {
         <Card>
             <CardHeader>
                 <CardTitle className="text-2xl font-headline">API Settings</CardTitle>
-                <CardDescription>Manage third-party API credentials for services like eNACH.</CardDescription>
+                <CardDescription>Manage third-party API credentials for integrated services.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
                 <div className="api-section">
@@ -90,6 +90,19 @@ export default function SettingsPage() {
                         <div className="space-y-2">
                             <Label htmlFor="enach-api-secret">API Secret</Label>
                             <Input id="enach-api-secret" placeholder="Enter your eNACH API Secret" type="password" />
+                        </div>
+                    </div>
+                </div>
+                 <div className="api-section">
+                    <h4 className="api-title">AEPS Service API</h4>
+                    <div className="grid md:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="aeps-api-key">API Key</Label>
+                            <Input id="aeps-api-key" placeholder="Enter your AEPS API Key" type="password" />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="aeps-api-secret">API Secret</Label>
+                            <Input id="aeps-api-secret" placeholder="Enter your AEPS API Secret" type="password" />
                         </div>
                     </div>
                 </div>

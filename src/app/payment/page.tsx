@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Landmark, Fingerprint, Banknote, Calendar as CalendarIcon, User, PlusCircle } from 'lucide-react';
+import { Landmark, Fingerprint, Banknote, Calendar as CalendarIcon, User, PlusCircle, Usb } from 'lucide-react';
 import './payment.css';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -200,10 +200,41 @@ export default function PaymentPage() {
                      <Card>
                         <CardHeader>
                             <CardTitle>Aadhaar Enabled Payment System (AEPS)</CardTitle>
-                            <CardDescription>Facilitate payments using Aadhaar authentication.</CardDescription>
+                            <CardDescription>Facilitate cash withdrawal and balance enquiry using Aadhaar authentication.</CardDescription>
                         </CardHeader>
-                        <CardContent className="flex items-center justify-center h-48">
-                            <p className="text-muted-foreground">AEPS service functionality will be here.</p>
+                        <CardContent className="space-y-6">
+                            <div className="grid md:grid-cols-2 gap-6">
+                                <div className="space-y-4">
+                                     <div className="space-y-2">
+                                        <Label htmlFor="aeps-aadhaar">Customer Aadhaar Number</Label>
+                                        <Input id="aeps-aadhaar" placeholder="Enter 12-digit Aadhaar number" />
+                                    </div>
+                                     <div className="space-y-2">
+                                        <Label htmlFor="aeps-amount">Amount (₹)</Label>
+                                        <Input id="aeps-amount" type="number" placeholder="Enter amount for withdrawal" />
+                                    </div>
+                                     <div className="space-y-2">
+                                        <Label htmlFor="aeps-type">Transaction Type</Label>
+                                        <Select>
+                                            <SelectTrigger id="aeps-type">
+                                                <SelectValue placeholder="Select transaction type" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectItem value="withdrawal">Cash Withdrawal</SelectItem>
+                                                <SelectItem value="enquiry">Balance Enquiry</SelectItem>
+                                            </SelectContent>
+                                        </Select>
+                                    </div>
+                                </div>
+                                <div className="flex flex-col items-center justify-center p-6 bg-muted rounded-lg">
+                                    <Fingerprint className="w-16 h-16 text-primary mb-4"/>
+                                    <p className="text-center text-muted-foreground mb-4">A biometric device is required for Aadhaar authentication.</p>
+                                    <Button variant="outline"><Usb className="mr-2"/> Connect Biometric Device</Button>
+                                </div>
+                            </div>
+                            <div className="flex justify-end">
+                                <Button size="lg"><Fingerprint className="mr-2"/> Initiate Transaction</Button>
+                            </div>
                         </CardContent>
                     </Card>
                 </TabsContent>
