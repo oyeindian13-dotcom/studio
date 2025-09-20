@@ -12,7 +12,7 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 import { useIdleLogout } from '@/hooks/use-idle-logout';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 
 // AppLayout needs to be a client component to use the useIdleLogout hook.
 function AppLayout({ children }: { children: React.ReactNode }) {
@@ -87,6 +87,25 @@ export default function RootLayout({
     title: 'Aman Jewellers',
     description: 'Jewellery Management Software',
   };
+  
+  const pathname = usePathname();
+
+  if (pathname === '/login') {
+    return (
+      <html lang="en" className="dark">
+        <head>
+          <title>Login - Aman Jewellers</title>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
+        </head>
+        <body className="font-body antialiased">
+            {children}
+            <Toaster />
+        </body>
+      </html>
+    )
+  }
 
   return (
     <html lang="en" className="dark">

@@ -7,10 +7,9 @@ import { Gem, Eye, Key, User, Mail, Smartphone, Lock } from 'lucide-react';
 
 export default function LoginPage() {
   const [activeForm, setActiveForm] = useState('login');
-  const [resetMethod, setResetMethod] = useState('otp');
   const [loginIdentifier, setLoginIdentifier] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
-  const [loginResponse, setLoginResponse]_useState({ message: '', isSuccess: false, show: false });
+  const [loginResponse, setLoginResponse] = useState({ message: '', isSuccess: false, show: false });
   const [isLoginLoading, setIsLoginLoading] = useState(false);
   
   const router = useRouter();
@@ -37,8 +36,8 @@ export default function LoginPage() {
     }, 1500);
   };
 
-  const renderForm = () => {
-    switch (activeForm) {
+  const renderForm = (formType: string) => {
+    switch (formType) {
       case 'signup':
         return (
           <div className="auth-form">
@@ -107,6 +106,13 @@ export default function LoginPage() {
     }
   };
 
+  const getSlideIndex = () => {
+    if (activeForm === 'login') return 0;
+    if (activeForm === 'signup') return 1;
+    if (activeForm === 'reset') return 2;
+    return 0;
+  }
+
   return (
     <div className="auth-body">
       <div className="auth-container">
@@ -114,10 +120,10 @@ export default function LoginPage() {
             <h1 className="brand-name"><Gem className="inline-block" /> AMAN JEWELLERS</h1>
             <p className="brand-subtitle">PRAYAGRAJ</p>
         </div>
-        <div className="form-slider-wrapper" style={{ transform: `translateX(-${activeForm === 'login' ? 0 : activeForm === 'signup' ? 100 : 200}%)` }}>
-          <div className="form-slide">{renderForm()}</div>
-          <div className="form-slide">{renderForm()}</div>
-          <div className="form-slide">{renderForm()}</div>
+        <div className="form-slider-wrapper" style={{ transform: `translateX(-${getSlideIndex() * (100/3)}%)` }}>
+          <div className="form-slide">{renderForm('login')}</div>
+          <div className="form-slide">{renderForm('signup')}</div>
+          <div className="form-slide">{renderForm('reset')}</div>
         </div>
       </div>
     </div>
