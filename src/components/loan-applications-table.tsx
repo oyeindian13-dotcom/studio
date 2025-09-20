@@ -70,10 +70,10 @@ export default function LoanApplicationsTable({ loans, userRole }: { loans: Loan
               <TableRow key={loan.id}>
                 {isLender && <TableCell className="font-medium">{loan.applicantName}</TableCell>}
                 <TableCell>
-                  Rs {loan.loanAmount.toLocaleString('en-IN')}
+                  ₹ {loan.loanAmount.toLocaleString('en-IN')}
                 </TableCell>
                 <TableCell>
-                  Rs {loan.collateralValue.toLocaleString('en-IN')}
+                  ₹ {loan.collateralValue.toLocaleString('en-IN')}
                 </TableCell>
                 <TableCell>
                   <Badge variant="outline" className={cn(statusStyles[loan.status], darkStatusStyles[loan.status])}>
