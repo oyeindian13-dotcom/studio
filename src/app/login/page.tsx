@@ -3,12 +3,14 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import './login.css';
-import { Gem, Eye, Key, User, Mail, Smartphone, Lock } from 'lucide-react';
+import { Gem, Eye, Key, User, Mail, Smartphone, Lock, UserCheck } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function LoginPage() {
   const [activeForm, setActiveForm] = useState('login');
   const [loginIdentifier, setLoginIdentifier] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
+  const [loginRole, setLoginRole] = useState('Customer');
   const [loginResponse, setLoginResponse] = useState({ message: '', isSuccess: false, show: false });
   const [isLoginLoading, setIsLoginLoading] = useState(false);
   
@@ -20,7 +22,7 @@ export default function LoginPage() {
     setLoginResponse({ message: '', isSuccess: false, show: false });
 
     // Dummy validation
-    if (!loginIdentifier || !loginPassword) {
+    if (!loginIdentifier || !loginPassword || !loginRole) {
       setLoginResponse({ message: 'All fields are required', isSuccess: false, show: true });
       setIsLoginLoading(false);
       return;
@@ -79,6 +81,21 @@ export default function LoginPage() {
           <div className="auth-form">
             <h2>Login to Your Account</h2>
             <form onSubmit={handleLogin}>
+                 <div className="form-group">
+                    <div className="input-with-icon">
+                        <span className="input-icon"><UserCheck /></span>
+                        <Select value={loginRole} onValueChange={setLoginRole}>
+                            <SelectTrigger className="pl-11">
+                                <SelectValue placeholder="Select your role" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="Admin">Admin</SelectItem>
+                                <SelectItem value="Agent">Agent</SelectItem>
+                                <SelectItem value="Customer">Customer</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                </div>
                 <div className="form-group">
                     <InputWithIcon icon={<User />} type="text" placeholder="Email or Mobile" value={loginIdentifier} onChange={(e) => setLoginIdentifier(e.target.value)} required />
                 </div>
