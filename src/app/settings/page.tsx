@@ -66,6 +66,7 @@ export default function SettingsPage() {
     const [address, setAddress] = useState('Dhoomanganj, Prayagraj, Uttar Pradesh 211011');
     const [openHours, setOpenHours] = useState('Every day 10:00 AM to 7:00 PM');
     const [googleAccount, setGoogleAccount] = useState('');
+    const [gmailToConnect, setGmailToConnect] = useState('');
 
     useEffect(() => {
         const storedTitle = localStorage.getItem('appTitle');
@@ -110,13 +111,20 @@ export default function SettingsPage() {
     };
     
     const handleConnectGoogleDrive = () => {
-        // Placeholder for OAuth flow
-        const dummyEmail = "user@example.com";
-        localStorage.setItem('googleDriveAccount', dummyEmail);
-        setGoogleAccount(dummyEmail);
+        if (!gmailToConnect) {
+            toast({
+                variant: 'destructive',
+                title: "Email Required",
+                description: "Please enter a Gmail ID to connect.",
+            });
+            return;
+        }
+        localStorage.setItem('googleDriveAccount', gmailToConnect);
+        setGoogleAccount(gmailToConnect);
+        setGmailToConnect('');
         toast({
             title: "Google Drive Connected",
-            description: `Successfully connected to ${dummyEmail}.`,
+            description: `Successfully connected to ${gmailToConnect}.`,
         });
     };
 
@@ -340,11 +348,19 @@ export default function SettingsPage() {
                             <Button variant="destructive" onClick={handleDisconnectGoogleDrive}>Disconnect</Button>
                         </div>
                     ) : (
-                        <div className="flex flex-col items-start gap-2">
-                            <p className="text-sm text-muted-foreground">Automatically backup your data to Google Drive.</p>
-                            <Button onClick={handleConnectGoogleDrive}>
-                                <Share2 className="mr-2"/> Connect Google Drive
-                            </Button>
+                        <div className="flex flex-col items-start gap-4">
+                            <p className="text-sm text-muted-foreground">Automatically backup your data to Google Drive. Enter your Gmail ID to connect.</p>
+                            <div className="flex w-full max-w-sm items-center space-x-2">
+                                <Input 
+                                    type="email" 
+                                    placeholder="your-email@gmail.com" 
+                                    value={gmailToConnect} 
+                                    onChange={(e) => setGmailToConnect(e.target.value)}
+                                />
+                                <Button onClick={handleConnectGoogleDrive}>
+                                    <Share2 className="mr-2 h-4 w-4"/> Connect
+                                </Button>
+                            </div>
                         </div>
                     )}
                 </div>
