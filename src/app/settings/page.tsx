@@ -1,6 +1,6 @@
 "use client";
 
-import { Phone, Mail, MapPin, Clock, Star, Map, MessageSquare, Instagram, Globe, KeyRound, Save, UserCog, ExternalLink, ShieldCheck, CreditCard, Gem } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Star, Map, MessageSquare, Instagram, Globe, KeyRound, Save, UserCog, ExternalLink, ShieldCheck, CreditCard, Gem, Server } from 'lucide-react';
 import './settings.css';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -125,6 +125,10 @@ export default function SettingsPage() {
                  <div className="api-section">
                     <h4 className="api-title flex items-center gap-2"><Gem /> Metal Rates API</h4>
                      <div className="grid md:grid-cols-2 gap-4 items-end">
+                        <div className="space-y-2">
+                            <Label htmlFor="rates-api-url">API URL</Label>
+                            <Input id="rates-api-url" placeholder="Enter your Metal Rates API URL" />
+                        </div>
                         <div className="space-y-2">
                             <Label htmlFor="rates-api-key">API Key</Label>
                             <Input id="rates-api-key" placeholder="Enter your Metal Rates API Key" type="password" />
