@@ -323,6 +323,19 @@ export default function SettingsPage() {
                         </div>
                     </div>
                 </div>
+                <div className="api-section">
+                    <h4 className="api-title flex items-center gap-2"><Server /> Authentication API</h4>
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+                        <div className="space-y-2">
+                            <Label htmlFor="auth-api-url">API URL</Label>
+                            <Input id="auth-api-url" placeholder="Enter Authentication API URL" />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="auth-api-key">API Key</Label>
+                            <Input id="auth-api-key" placeholder="Enter Authentication API Key" type="password" />
+                        </div>
+                    </div>
+                </div>
                  <div className="api-section">
                     <h4 className="api-title flex items-center gap-2"><KeyRound /> DigiLocker API</h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
