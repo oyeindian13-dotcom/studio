@@ -70,16 +70,10 @@ export default function LoanApplicationsTable({ loans, userRole }: { loans: Loan
               <TableRow key={loan.id}>
                 {isLender && <TableCell className="font-medium">{loan.applicantName}</TableCell>}
                 <TableCell>
-                  {new Intl.NumberFormat('en-IN', {
-                    style: 'currency',
-                    currency: 'INR',
-                  }).format(loan.loanAmount)}
+                  Rs {loan.loanAmount.toLocaleString('en-IN')}
                 </TableCell>
                 <TableCell>
-                  {new Intl.NumberFormat('en-IN', {
-                    style: 'currency',
-                    currency: 'INR',
-                  }).format(loan.collateralValue)}
+                  Rs {loan.collateralValue.toLocaleString('en-IN')}
                 </TableCell>
                 <TableCell>
                   <Badge variant="outline" className={cn(statusStyles[loan.status], darkStatusStyles[loan.status])}>

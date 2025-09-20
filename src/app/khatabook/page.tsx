@@ -70,14 +70,14 @@ export default function KhatabookPage() {
                             <tr>
                                 <td>${t.date}</td>
                                 <td>${t.description}</td>
-                                <td class="debit">${t.type === 'debit' ? `₹${t.amount.toFixed(2)}` : '-'}</td>
-                                <td class="credit">${t.type === 'credit' ? `₹${t.amount.toFixed(2)}` : '-'}</td>
+                                <td class="debit">${t.type === 'debit' ? `Rs ${t.amount.toFixed(2)}` : '-'}</td>
+                                <td class="credit">${t.type === 'credit' ? `Rs ${t.amount.toFixed(2)}` : '-'}</td>
                             </tr>
                         `).join('')}
                     </tbody>
                 </table>
                 <div class="balance">
-                    Final Balance: ₹${balance.toFixed(2)}
+                    Final Balance: Rs ${balance.toFixed(2)}
                 </div>
             </body>
         </html>
@@ -95,9 +95,9 @@ export default function KhatabookPage() {
     let message = `*Transaction Statement for ${selectedCustomer.name} from Aman Jewellers*\n\n`;
     transactions.forEach(t => {
       const sign = t.type === 'credit' ? '+' : '-';
-      message += `${t.date}: ${t.description} -> *${sign}₹${t.amount.toFixed(2)}*\n`;
+      message += `${t.date}: ${t.description} -> *${sign}Rs ${t.amount.toFixed(2)}*\n`;
     });
-    message += `\n*Final Balance: ₹${balance.toFixed(2)}*`;
+    message += `\n*Final Balance: Rs ${balance.toFixed(2)}*`;
     
     const whatsappUrl = `https://wa.me/${selectedCustomer.phone}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
@@ -177,7 +177,7 @@ export default function KhatabookPage() {
                             "text-3xl font-bold",
                             getCustomerBalance() >= 0 ? "text-green-600" : "text-red-600"
                         )}>
-                            ₹{getCustomerBalance().toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            Rs {getCustomerBalance().toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </p>
                     </div>
                 </CardHeader>
@@ -203,7 +203,7 @@ export default function KhatabookPage() {
                                 <TableCell>{t.date}</TableCell>
                                 <TableCell>{t.description}</TableCell>
                                 <TableCell className={cn("text-right font-medium", t.type === 'credit' ? 'text-green-600' : 'text-red-600')}>
-                                {t.type === 'credit' ? '+' : '-'} ₹{t.amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                {t.type === 'credit' ? '+' : '-'} Rs {t.amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </TableCell>
                             </TableRow>
                             ))}

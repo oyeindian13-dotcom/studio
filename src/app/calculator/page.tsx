@@ -83,7 +83,7 @@ export default function GoldCalculatorPage() {
                 </div>
                 
                 <div className="form-group">
-                    <label htmlFor="goldPrice"><Tag className="inline-block mr-2" /> GOLD PRICE (₹ PER GRAM)</label>
+                    <label htmlFor="goldPrice"><Tag className="inline-block mr-2" /> GOLD PRICE (Rs PER GRAM)</label>
                     <Input type="number" id="goldPrice" placeholder="ENTER CURRENT GOLD PRICE" value={price} onChange={e => setPrice(e.target.value)} min="0" step="1" />
                 </div>
                 
@@ -121,25 +121,25 @@ export default function GoldCalculatorPage() {
                 
                 <div className="calc-result">
                     <h3><Coins /> TOTAL VALUE</h3>
-                    <div className="result-amount">₹ {result.finalAmount.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</div>
+                    <div className="result-amount">Rs {result.finalAmount.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</div>
                     <p>INCLUDING MAKING CHARGES AND GST</p>
                     
                     <div className="breakdown">
                         <div className="breakdown-item">
                             <span>GOLD VALUE:</span>
-                            <span>₹ {result.pureGoldValue.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                            <span>Rs {result.pureGoldValue.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
                         </div>
                         <div className="breakdown-item">
                             <span>MAKING CHARGES:</span>
-                            <span>₹ {result.makingCharges.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                            <span>Rs {result.makingCharges.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
                         </div>
                         <div className="breakdown-item">
                             <span>GST:</span>
-                            <span>₹ {result.gstAmount.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                            <span>Rs {result.gstAmount.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
                         </div>
                         <div className="breakdown-item">
                             <span>TOTAL AMOUNT:</span>
-                            <span>₹ {result.finalAmount.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                            <span>Rs {result.finalAmount.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
                         </div>
                     </div>
                 </div>

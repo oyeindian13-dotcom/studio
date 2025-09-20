@@ -163,10 +163,7 @@ export default function LoanbookPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="text-2xl font-bold">
-                        {new Intl.NumberFormat('en-IN', {
-                            style: 'currency',
-                            currency: 'INR',
-                        }).format(totalLoanAmount)}
+                        Rs {totalLoanAmount.toLocaleString('en-IN')}
                     </div>
                     <p className="text-xs text-muted-foreground">Sum of all loans</p>
                 </CardContent>
