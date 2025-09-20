@@ -47,11 +47,6 @@ const menuItems = [
     icon: BarChart2,
   },
   {
-    href: '/agreement',
-    label: 'Loan Agreement',
-    icon: FileQuestion,
-  },
-  {
     href: '/upi',
     label: 'UPI Payment',
     icon: QrCode,
