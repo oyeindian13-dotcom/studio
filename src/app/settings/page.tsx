@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Phone, Mail, MapPin, Clock, Star, Map, MessageSquare, Instagram, Globe, KeyRound, Save, UserCog, ExternalLink, ShieldCheck, CreditCard, Gem, Server, Palette, Users, Cloud, Share2 } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Star, Map, MessageSquare, Instagram, Globe, KeyRound, Save, UserCog, ExternalLink, ShieldCheck, CreditCard, Gem, Server, Palette, Users, Cloud, Share2, Hash } from 'lucide-react';
 import './settings.css';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -61,6 +61,7 @@ export default function SettingsPage() {
 
     // State for store info
     const [appTitle, setAppTitle] = useState('Aman Jewellers');
+    const [gstNumber, setGstNumber] = useState('09IKZPS3243C1ZI');
     const [contactNumbers, setContactNumbers] = useState('+91-8858874858, 9336785250');
     const [emailAddress, setEmailAddress] = useState('info@amansonar.in');
     const [address, setAddress] = useState('Dhoomanganj, Prayagraj, Uttar Pradesh 211011');
@@ -71,6 +72,9 @@ export default function SettingsPage() {
     useEffect(() => {
         const storedTitle = localStorage.getItem('appTitle');
         if (storedTitle) setAppTitle(storedTitle);
+
+        const storedGst = localStorage.getItem('store_gstNumber');
+        if(storedGst) setGstNumber(storedGst);
 
         const storedContacts = localStorage.getItem('store_contactNumbers');
         if (storedContacts) setContactNumbers(storedContacts);
@@ -90,6 +94,7 @@ export default function SettingsPage() {
 
     const handleSaveStoreInfo = () => {
         localStorage.setItem('appTitle', appTitle);
+        localStorage.setItem('store_gstNumber', gstNumber);
         localStorage.setItem('store_contactNumbers', contactNumbers);
         localStorage.setItem('store_emailAddress', emailAddress);
         localStorage.setItem('store_address', address);
@@ -234,6 +239,10 @@ export default function SettingsPage() {
                 <div className="space-y-2">
                     <Label htmlFor="appTitle">App Title</Label>
                     <Input id="appTitle" value={appTitle} onChange={(e) => setAppTitle(e.target.value)} />
+                </div>
+                 <div className="space-y-2">
+                    <Label htmlFor="gstNumber">GST Number</Label>
+                    <Input id="gstNumber" value={gstNumber} onChange={(e) => setGstNumber(e.target.value)} />
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="contactNumbers">Contact Numbers</Label>
@@ -483,8 +492,7 @@ export default function SettingsPage() {
                             <Input id="enach-api-key" placeholder="Enter your eNACH API Key" type="password" />
                         </div>
                         <div className="space-y-2">
-                            <Label htmlFor="enach-api-secret">API Secret</Label>
-                            <Input id="enach-api-secret" placeholder="Enter your eNACH API Secret" type="password" />
+                            <Label htmlFor="enach-api-secret">API Secret</Label>                            <Input id="enach-api-secret" placeholder="Enter your eNACH API Secret" type="password" />
                         </div>
                     </div>
                 </div>
@@ -513,3 +521,5 @@ export default function SettingsPage() {
     </div>
   );
 }
+
+    

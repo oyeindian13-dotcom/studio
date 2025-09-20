@@ -44,6 +44,7 @@ export default function BillingPage() {
     const [itemDescription, setItemDescription] = useState('');
     const [billItems, setBillItems] = useState<BillItem[]>([]);
     const [appTitle, setAppTitle] = useState('Aman Jewellers');
+    const [gstNumber, setGstNumber] = useState('09IKZPS3243C1ZI');
 
     // Camera State
     const [productImage, setProductImage] = useState<string | null>(null);
@@ -53,6 +54,10 @@ export default function BillingPage() {
         const storedTitle = localStorage.getItem('appTitle');
         if (storedTitle) {
             setAppTitle(storedTitle);
+        }
+        const storedGst = localStorage.getItem('store_gstNumber');
+        if (storedGst) {
+            setGstNumber(storedGst);
         }
     }, []);
 
@@ -178,7 +183,7 @@ export default function BillingPage() {
             <body>
                 <div class="header">
                     <div class="logo">${appTitle.toUpperCase()}</div>
-                    <div class="gst-number">GSTIN: 09IKZPS3243C1ZI</div>
+                    <div class="gst-number">GSTIN: ${gstNumber}</div>
                     <div>GST Bill</div>
                 </div>
                 <div><strong>Customer:</strong> ${customerName}</div>
@@ -231,7 +236,7 @@ export default function BillingPage() {
     return (
         <div className="container-billing">
             <header className="header-billing">
-                <div className="gst-number">GSTIN: 09IKZPS3243C1ZI</div>
+                <div className="gst-number">GSTIN: ${gstNumber}</div>
                 <div className="logo">{appTitle.toUpperCase()}</div>
                 <div className="subtitle">GST Billing Application with Product Image Capture</div>
             </header>
@@ -359,5 +364,7 @@ export default function BillingPage() {
         </div>
     );
 }
+
+    
 
     
