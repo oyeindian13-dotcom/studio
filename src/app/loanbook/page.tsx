@@ -44,6 +44,8 @@ export default function LoanbookPage() {
     const [aadhaarFront, setAadhaarFront] = useState<UploadState>({ files: [], previews: [] });
     const [aadhaarBack, setAadhaarBack] = useState<UploadState>({ files: [], previews: [] });
     const [goodsImages, setGoodsImages] = useState<UploadState>({ files: [], previews: [] });
+    const [otpSent, setOtpSent] = useState(false);
+    const [otpVerified, setOtpVerified] = useState(false);
 
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, setter: React.Dispatch<React.SetStateAction<UploadState>>, isMultiple: boolean) => {
         const newFiles = Array.from(e.target.files || []);
@@ -303,8 +305,8 @@ export default function LoanbookPage() {
                   <ArrowLeft className="mr-2" /> Back to Dashboard
               </Button>
             </div>
-            <h1>Gold Loan Application Form</h1>
-            <p className="subtitle">Please fill out the form below to apply for a gold loan</p>
+            <h1>Loan Application Form</h1>
+            <p className="subtitle">Please fill out the form below to apply for a loan</p>
         </header>
         <div className="form-container">
             <div className="form-section">
@@ -382,15 +384,41 @@ export default function LoanbookPage() {
                 </div>
                 
                 <div className="form-row">
-                    <div className="form-group">
+                     <div className="form-group">
                         <label htmlFor="aadhaarNumber">Aadhaar Card Number</label>
                         <Input type="text" id="aadhaarNumber" placeholder="Enter 12-digit number" />
                     </div>
                     <div className="form-group">
                         <label htmlFor="mobile">Mobile Number</label>
-                        <Input type="tel" id="mobile" placeholder="Enter 10-digit number" />
+                        <div className="flex items-center gap-2">
+                             <Input type="tel" id="mobile" placeholder="Enter 10-digit number" className="flex-1" disabled={otpVerified} />
+                             <Button onClick={() => setOtpSent(true)} disabled={otpSent}>Send OTP</Button>
+                        </div>
                     </div>
                 </div>
+
+                {otpSent && !otpVerified && (
+                     <div className="form-row">
+                        <div className="form-group full-width">
+                            <label htmlFor="otp">Enter OTP</label>
+                            <div className="flex items-center gap-2">
+                                <Input type="text" id="otp" placeholder="Enter 6-digit OTP" />
+                                <Button onClick={() => setOtpVerified(true)} variant="secondary">Verify OTP</Button>
+                            </div>
+                            <p className="text-xs text-muted-foreground mt-1">An OTP has been sent to your mobile number.</p>
+                        </div>
+                    </div>
+                )}
+                 {otpVerified && (
+                    <div className="form-row">
+                        <div className="form-group full-width">
+                            <div className="flex items-center gap-2 p-2 rounded-md bg-green-50 text-green-700 border border-green-200 dark:bg-green-900/20 dark:text-green-300 dark:border-green-800">
+                                <CheckCircle className="h-5 w-5" />
+                                <p>Mobile number verified successfully.</p>
+                            </div>
+                        </div>
+                    </div>
+                )}
                 
                 <div className="form-row">
                     <div className="form-group full-width">
@@ -441,7 +469,7 @@ export default function LoanbookPage() {
                 </Dialog>
 
                  <div className="mt-6">
-                    {renderUploadArea("Gold Items Images", "Upload clear images from multiple angles", goodsImages, setGoodsImages, true, "goodsInput")}
+                    {renderUploadArea("Item Images", "Upload clear images from multiple angles", goodsImages, setGoodsImages, true, "goodsInput")}
                  </div>
             </div>
 

@@ -419,6 +419,23 @@ export default function SettingsPage() {
                         </Button>
                     </div>
                 </div>
+                <div className="api-section">
+                    <h4 className="api-title flex items-center gap-2"><MessageSquare /> SMS/OTP Service API</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="otp-api-url">API URL</Label>
+                            <Input id="otp-api-url" placeholder="Enter OTP API URL" />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="otp-api-key">API Key</Label>
+                            <Input id="otp-api-key" placeholder="Enter OTP API Key" type="password" />
+                        </div>
+                        <div className="space-y-2 md:col-span-2">
+                             <Label htmlFor="otp-sender-id">Sender ID</Label>
+                            <Input id="otp-sender-id" placeholder="Enter Sender ID (e.g., a 6-character string)" />
+                        </div>
+                    </div>
+                </div>
                  <div className="api-section">
                     <h4 className="api-title flex items-center gap-2"><Gem /> Metal Rates API</h4>
                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
