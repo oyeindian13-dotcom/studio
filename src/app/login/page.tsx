@@ -76,9 +76,9 @@ export default function LoginPage() {
                             <SelectValue placeholder="Select your role" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="Customer">Customer</SelectItem>
-                            <SelectItem value="Agent">Agent</SelectItem>
                             <SelectItem value="Admin">Admin</SelectItem>
+                            <SelectItem value="Agent">Agent</SelectItem>
+                            <SelectItem value="Customer">Customer</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>
@@ -94,7 +94,7 @@ export default function LoginPage() {
             <div className="form-group">
               <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
             </div>
-             {(signupRole === 'Agent' || signupRole === 'Admin') && (
+             {(signupRole === 'Agent') && (
               <div className="form-group admin-code-group">
                 <InputWithIcon icon={<Shield />} type="password" placeholder="Admin Authorization Code" value={signupAdminCode} onChange={(e) => setSignupAdminCode(e.target.value)} />
               </div>
