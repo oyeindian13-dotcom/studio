@@ -21,7 +21,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
   useIdleLogout(5 * 60 * 1000); // 5 minutes
   const userAvatar = PlaceHolderImages.find(p => p.id === 'user-avatar');
   const router = useRouter();
-  const [user, setUser] = useState({ role: 'Customer', name: 'Customer' });
+  const [user, setUser] = useState<{ role: string; name: string } | null>(null);
   const [appTitle, setAppTitle] = useState('Aman Jewellers');
 
   useEffect(() => {
@@ -43,8 +43,18 @@ function AppLayout({ children }: { children: React.ReactNode }) {
   const handleLogout = () => {
     // In a real app, you'd clear the user session here
     localStorage.removeItem('userRole');
+    setUser(null);
     router.push('/login');
   };
+
+  if (!user) {
+    return (
+        <div className="flex h-screen items-center justify-center">
+            {/* You can add a loader here */}
+            <p>Loading...</p>
+        </div>
+    );
+  }
 
   return (
     <SidebarProvider>
