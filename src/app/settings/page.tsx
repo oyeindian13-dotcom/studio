@@ -1,6 +1,6 @@
 "use client";
 
-import { Phone, Mail, MapPin, Clock, Star, Map, MessageSquare, Instagram, Globe, KeyRound, Save, UserCog, ExternalLink, ShieldCheck, CreditCard, Gem, Server } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Star, Map, MessageSquare, Instagram, Globe, KeyRound, Save, UserCog, ExternalLink, ShieldCheck, CreditCard, Gem, Server, Palette } from 'lucide-react';
 import './settings.css';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -10,9 +10,53 @@ import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
 
+// Helper to convert HEX to HSL string
+const hexToHslString = (hex: string): string => {
+    let r = 0, g = 0, b = 0;
+    if (hex.length === 4) {
+        r = parseInt(hex[1] + hex[1], 16);
+        g = parseInt(hex[2] + hex[2], 16);
+        b = parseInt(hex[3] + hex[3], 16);
+    } else if (hex.length === 7) {
+        r = parseInt(hex[1] + hex[2], 16);
+        g = parseInt(hex[3] + hex[4], 16);
+        b = parseInt(hex[5] + hex[6], 16);
+    }
+
+    r /= 255;
+    g /= 255;
+    b /= 255;
+
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    let h = 0, s = 0, l = (max + min) / 2;
+
+    if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+            case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+            case g: h = (b - r) / d + 2; break;
+            case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+    }
+
+    h = Math.round(h * 360);
+    s = Math.round(s * 100);
+    l = Math.round(l * 100);
+
+    return `${h} ${s}% ${l}%`;
+};
+
 export default function SettingsPage() {
     const { toast } = useToast();
     const [upiId, setUpiId] = useState('paidrupees@sbi');
+    
+    // State for theme colors
+    const [primaryColor, setPrimaryColor] = useState("#1A237E");
+    const [accentColor, setAccentColor] = useState("#FFD700");
+    const [backgroundColor, setBackgroundColor] = useState("#E6F0FF");
 
     const handleSaveUpiId = () => {
         // In a real app, you would save this to a backend/database.
@@ -21,6 +65,93 @@ export default function SettingsPage() {
             description: `The new UPI ID "${upiId}" has been saved.`,
         });
     };
+
+    const handleSaveTheme = () => {
+        const primaryHsl = hexToHslString(primaryColor);
+        const accentHsl = hexToHslString(accentColor);
+        const backgroundHsl = hexToHslString(backgroundColor);
+
+        const newThemeCss = `
+:root {
+    --background: ${backgroundHsl};
+    --foreground: 235 62% 29%;
+    --card: 0 0% 100%;
+    --card-foreground: 235 62% 29%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 235 62% 29%;
+    --primary: ${primaryHsl};
+    --primary-foreground: 0 0% 98%;
+    --secondary: 216 34% 92%;
+    --secondary-foreground: 235 62% 29%;
+    --muted: 216 34% 92%;
+    --muted-foreground: 235 62% 45%;
+    --accent: ${accentHsl};
+    --accent-foreground: 235 62% 29%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 33% 89%;
+    --input: 215 33% 89%;
+    --ring: ${primaryHsl};
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    --sidebar-background: 235 62% 29%;
+    --sidebar-foreground: 220 100% 95.1%;
+    --sidebar-primary: 45 100% 50%;
+    --sidebar-primary-foreground: 235 62% 29%;
+    --sidebar-accent: 235 62% 40%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 235 62% 40%;
+    --sidebar-ring: 45 100% 50%;
+}
+.dark {
+    --background: 233 47% 11%;
+    --foreground: 220 100% 95.1%;
+    --card: 234 50% 16%;
+    --card-foreground: 220 100% 95.1%;
+    --popover: 234 50% 16%;
+    --popover-foreground: 220 100% 95.1%;
+    --primary: 220 100% 95.1%;
+    --primary-foreground: 233 47% 11%;
+    --secondary: 235 62% 29%;
+    --secondary-foreground: 220 100% 95.1%;
+    --muted: 235 62% 29%;
+    --muted-foreground: 220 100% 85%;
+    --accent: 45 100% 50%;
+    --accent-foreground: 233 47% 11%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 235 62% 29%;
+    --input: 235 62% 29%;
+    --ring: 45 100% 50%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 234 50% 16%;
+    --sidebar-foreground: 220 100% 95.1%;
+    --sidebar-primary: 45 100% 50%;
+    --sidebar-primary-foreground: 233 47% 11%;
+    --sidebar-accent: 235 62% 29%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 235 62% 29%;
+    --sidebar-ring: 45 100% 50%;
+}
+        `;
+        
+        // This is a simplified approach. In a real app, you'd send this to a
+        // backend endpoint to safely update the CSS file.
+        console.log("New theme CSS to be written to globals.css:", newThemeCss);
+        toast({
+            title: "Theme Saved!",
+            description: "Your new color theme has been applied. You may need to reload.",
+        });
+    };
+
   return (
     <div className="container-settings-page space-y-8">
         <Card>
@@ -83,6 +214,47 @@ export default function SettingsPage() {
                         <Globe className="w-8 h-8" />
                         <span>Website</span>
                     </a>
+                </div>
+            </CardContent>
+        </Card>
+
+         <Card>
+            <CardHeader>
+                <CardTitle className="text-2xl font-headline">Theme & Appearance</CardTitle>
+                <CardDescription>Customize the look and feel of your application.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+                <div className="theme-section">
+                    <h4 className="theme-title flex items-center gap-2"><Palette /> App Colors</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                        <div className="space-y-2">
+                            <Label htmlFor="primary-color">Primary Color</Label>
+                             <div className="color-picker-wrapper">
+                                <Input id="primary-color" type="color" value={primaryColor} onChange={(e) => setPrimaryColor(e.target.value)} className="p-1"/>
+                                <span>{primaryColor}</span>
+                             </div>
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="accent-color">Accent Color</Label>
+                             <div className="color-picker-wrapper">
+                                <Input id="accent-color" type="color" value={accentColor} onChange={(e) => setAccentColor(e.target.value)} className="p-1"/>
+                                <span>{accentColor}</span>
+                             </div>
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="background-color">Background Color</Label>
+                            <div className="color-picker-wrapper">
+                                <Input id="background-color" type="color" value={backgroundColor} onChange={(e) => setBackgroundColor(e.target.value)} className="p-1"/>
+                                <span>{backgroundColor}</span>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+                 <div className="flex justify-end">
+                    <Button onClick={handleSaveTheme}>
+                        <Save className="mr-2" />
+                        Save Theme
+                    </Button>
                 </div>
             </CardContent>
         </Card>

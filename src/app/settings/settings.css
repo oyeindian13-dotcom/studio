@@ -158,3 +158,43 @@
     align-items: center;
     gap: 0.5rem;
 }
+
+.theme-section {
+    padding: 1.5rem;
+    background-color: hsl(var(--muted) / 0.4);
+    border-radius: var(--radius);
+    border: 1px solid hsl(var(--border));
+}
+
+.theme-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.color-picker-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid hsl(var(--input));
+    background-color: hsl(var(--background));
+    border-radius: var(--radius);
+    padding-right: 0.75rem;
+}
+
+.color-picker-wrapper input[type="color"] {
+    width: 2.5rem;
+    height: 2.2rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.color-picker-wrapper span {
+    font-family: monospace;
+    font-size: 0.9rem;
+}
