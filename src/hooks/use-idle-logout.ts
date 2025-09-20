@@ -39,4 +39,6 @@ export function useIdleLogout(timeout: number) {
       });
     };
   }, [resetTimer]);
+
+  return;
 }
