@@ -7,7 +7,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
-import { LayoutDashboard, Receipt, Boxes, BookCopy, BookUser, BarChart2, Settings, CreditCard, Calculator, FileQuestion, ShieldCheck } from 'lucide-react';
+import { LayoutDashboard, Receipt, Boxes, BookCopy, BookUser, BarChart2, Settings, CreditCard, Calculator, FileQuestion, ShieldCheck, Wand2 } from 'lucide-react';
 import Link from 'next/link';
 import { initialPermissionsState, type Permission, features, FeatureId } from '@/lib/permissions';
 
@@ -28,6 +28,7 @@ const allMenuItems: MenuItem[] = [
   { href: '/reports', label: 'Reports', icon: BarChart2, featureId: 'reports' },
   { href: '/payment', label: 'Payments', icon: CreditCard, featureId: 'payment' },
   { href: '/verify', label: 'Verify Document', icon: FileQuestion, featureId: 'verify' },
+  { href: '/ai-models', label: 'AI Models', icon: Wand2, featureId: 'aiModels' },
   { href: '/settings', label: 'Settings', icon: Settings, featureId: 'settings' },
   { href: '/permissions', label: 'Permissions', icon: ShieldCheck, featureId: 'permissions' },
 ];
