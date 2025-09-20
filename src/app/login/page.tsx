@@ -2,90 +2,144 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Gem, User } from 'lucide-react';
+import './login.css';
+import { Gem, Eye, Key, User, Mail, Smartphone, Lock } from 'lucide-react';
 
 export default function LoginPage() {
+  const [activeForm, setActiveForm] = useState('login');
+  const [resetMethod, setResetMethod] = useState('otp');
+  const [loginIdentifier, setLoginIdentifier] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [loginResponse, setLoginResponse] = useState({ message: '', isSuccess: false, show: false });
+  const [isLoginLoading, setIsLoginLoading] = useState(false);
+  
   const router = useRouter();
-  const [role, setRole] = useState('customer');
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, you would handle authentication here.
-    // We'll just redirect to the dashboard.
-    // The role will be "persisted" by the logic in `app/page.tsx` for now.
-    router.push('/');
+    setIsLoginLoading(true);
+    setLoginResponse({ message: '', isSuccess: false, show: false });
+
+    // Dummy validation
+    if (!loginIdentifier || !loginPassword) {
+      setLoginResponse({ message: 'All fields are required', isSuccess: false, show: true });
+      setIsLoginLoading(false);
+      return;
+    }
+    
+    // Simulate API call
+    setTimeout(() => {
+        setLoginResponse({ message: 'Login successful!', isSuccess: true, show: true });
+        setIsLoginLoading(false);
+        setTimeout(() => {
+            router.push('/');
+        }, 1000);
+    }, 1500);
+  };
+
+  const renderForm = () => {
+    switch (activeForm) {
+      case 'signup':
+        return (
+          <div className="auth-form">
+            <h2>Create New Account</h2>
+            <div className="form-group">
+              <InputWithIcon icon={<User />} type="text" placeholder="Full Name" />
+            </div>
+            <div className="form-group">
+              <InputWithIcon icon={<Smartphone />} type="text" placeholder="Mobile Number" />
+            </div>
+            <div className="form-group">
+              <InputWithIcon icon={<Mail />} type="email" placeholder="Email Address" />
+            </div>
+            <div className="form-group">
+              <PasswordInput placeholder="Create Password" />
+            </div>
+            <button>Create Account</button>
+            <div className="form-toggle">
+              Already have an account? <a onClick={() => setActiveForm('login')}>Sign In</a>
+            </div>
+          </div>
+        );
+      case 'reset':
+        return (
+          <div className="auth-form">
+            <h2>Reset Your Password</h2>
+            <div className="form-group">
+              <InputWithIcon icon={<Mail />} type="email" placeholder="Enter your email" />
+            </div>
+             <div className="form-toggle">
+              <a onClick={() => setActiveForm('login')}>Back to Login</a>
+            </div>
+            <button>Send Reset Link</button>
+          </div>
+        );
+      case 'login':
+      default:
+        return (
+          <div className="auth-form">
+            <h2>Login to Your Account</h2>
+            <form onSubmit={handleLogin}>
+                <div className="form-group">
+                    <InputWithIcon icon={<User />} type="text" placeholder="Email or Mobile" value={loginIdentifier} onChange={(e) => setLoginIdentifier(e.target.value)} required />
+                </div>
+                <div className="form-group">
+                    <PasswordInput placeholder="Password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} required />
+                </div>
+                <div className="form-toggle">
+                <a onClick={() => setActiveForm('reset')}>Forgot Password?</a>
+                </div>
+                <button type="submit" disabled={isLoginLoading}>
+                    {isLoginLoading && <div className="spinner"></div>}
+                    Sign In
+                </button>
+            </form>
+            <div className="form-toggle">
+              Don't have an account? <a onClick={() => setActiveForm('signup')}>Sign Up</a>
+            </div>
+             {loginResponse.show && (
+                <div className={`response ${loginResponse.isSuccess ? 'success' : 'error'}`}>
+                    {loginResponse.message}
+                </div>
+            )}
+          </div>
+        );
+    }
   };
 
   return (
-    <div className="flex items-center justify-center min-h-full bg-background">
-      <Card className="w-full max-w-sm">
-        <CardHeader className="text-center">
-            <div className="flex items-center justify-center gap-3 mb-4">
-                <div className="p-3 rounded-lg bg-primary">
-                    <Gem className="text-primary-foreground h-7 w-7" />
-                </div>
-            </div>
-          <CardTitle className="text-2xl font-headline">Welcome to Aman Jewellers</CardTitle>
-          <CardDescription>Select your role and sign in to continue.</CardDescription>
-        </CardHeader>
-        <form onSubmit={handleLogin}>
-          <CardContent className="space-y-6">
-            <div className="space-y-4">
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" placeholder="m@example.com" required />
-            </div>
-            <div className="space-y-4">
-              <Label htmlFor="password">Password</Label>
-              <Input id="password" type="password" required />
-            </div>
-            <div className="space-y-4">
-              <Label>Role</Label>
-              <RadioGroup
-                defaultValue="customer"
-                className="grid grid-cols-2 gap-4"
-                value={role}
-                onValueChange={setRole}
-              >
-                <div>
-                  <RadioGroupItem value="customer" id="customer" className="peer sr-only" />
-                  <Label
-                    htmlFor="customer"
-                    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
-                  >
-                    <User className="mb-3 h-6 w-6" />
-                    Customer
-                  </Label>
-                </div>
-                <div>
-                  <RadioGroupItem value="lender" id="lender" className="peer sr-only" />
-                  <Label
-                    htmlFor="lender"
-                    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
-                  >
-                    <Gem className="mb-3 h-6 w-6" />
-                    Admin
-                  </Label>
-                </div>
-              </RadioGroup>
-            </div>
-          </CardContent>
-          <CardFooter>
-            <Button className="w-full" type="submit">Sign In</Button>
-          </CardFooter>
-        </form>
-      </Card>
+    <div className="auth-body">
+      <div className="auth-container">
+        <div className="brand-header">
+            <h1 className="brand-name"><Gem className="inline-block" /> AMAN JEWELLERS</h1>
+            <p className="brand-subtitle">PRAYAGRAJ</p>
+        </div>
+        <div className="form-slider-wrapper" style={{ transform: `translateX(-${activeForm === 'login' ? 0 : activeForm === 'signup' ? 100 : 200}%)` }}>
+          <div className="form-slide">{renderForm()}</div>
+          <div className="form-slide">{renderForm()}</div>
+          <div className="form-slide">{renderForm()}</div>
+        </div>
+      </div>
     </div>
   );
 }
+
+const InputWithIcon = ({ icon, ...props }: React.InputHTMLAttributes<HTMLInputElement> & { icon: React.ReactNode }) => (
+    <div className="input-with-icon">
+        <span className="input-icon">{icon}</span>
+        <input {...props} />
+    </div>
+);
+
+
+const PasswordInput = (props: React.InputHTMLAttributes<HTMLInputElement>) => {
+    const [show, setShow] = useState(false);
+    return (
+        <div className="password-container">
+            <InputWithIcon icon={<Lock />} type={show ? "text" : "password"} {...props} />
+            <button type="button" className="toggle-password" onClick={() => setShow(!show)}>
+                <Eye size={18} />
+            </button>
+        </div>
+    );
+};

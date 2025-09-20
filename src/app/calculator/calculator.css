@@ -1,6 +1,6 @@
 :root {
     --calc-primary-bg-start: hsl(var(--primary));
-    --calc-primary-bg-end: hsl(212, 100%, 48%);
+    --calc-primary-bg-end: #004e92;
     --calc-text-light: hsl(var(--primary-foreground));
     --calc-accent-start: hsl(var(--accent));
     --calc-accent-end: #FFA500;
@@ -14,6 +14,7 @@
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     overflow: hidden;
     border: 1px solid hsl(var(--border));
+    margin: 20px auto;
 }
 
 .calculator-header {
