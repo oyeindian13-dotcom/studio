@@ -7,7 +7,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
-import { LayoutDashboard, Receipt, Boxes, BookCopy, BookUser, BarChart2, Settings, QrCode } from 'lucide-react';
+import { LayoutDashboard, Receipt, Boxes, BookCopy, BookUser, BarChart2, Settings, QrCode, Calculator, FileQuestion } from 'lucide-react';
 import Link from 'next/link';
 
 const menuItems = [
@@ -20,6 +20,11 @@ const menuItems = [
     href: '/billing',
     label: 'Billing',
     icon: Receipt,
+  },
+    {
+    href: '/calculator',
+    label: 'Calculator',
+    icon: Calculator,
   },
   {
     href: '/inventory',
@@ -44,7 +49,7 @@ const menuItems = [
   {
     href: '/agreement',
     label: 'Loan Agreement',
-    icon: BookCopy,
+    icon: FileQuestion,
   },
   {
     href: '/upi',
